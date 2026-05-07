@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>কৃষি তথ্য কেন্দ্র</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- নেভিগেশন -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#home">
+                <span class="fs-4">🌾</span> কৃষিহাব
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <nav class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">হোম</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#guides">চাষের নির্দেশিকা</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#crops">ফসলের বিবরণ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#pest">কীটপতঙ্গ নিয়ন্ত্রণ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">যোগাযোগ</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </nav>
+
+    <!-- হিরো সেকশন -->
+    <header id="home" class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content text-center text-white">
+            <span class="display-4 mb-3 d-block">🌱</span>
+            <h1 class="display-4 fw-bold mb-3">কৃষি তথ্য কেন্দ্র</h1>
+            <p class="lead mb-4 mx-auto" style="max-width: 700px;">
+                চাষের নির্দেশিকা, ফসলের তথ্য, কীটপতঙ্গ নিয়ন্ত্রণ কৌশল এবং বিশেষজ্ঞ কৃষি
+                পরামর্শের জন্য আপনার সম্পূর্ণ সম্পদ। উন্নত ফলন এবং টেকসই চাষাবাদের জন্য
+                কৃষকদের জ্ঞান দিয়ে ক্ষমতায়ন।
+            </p>
+            <div class="d-flex flex-wrap gap-3 justify-content-center">
+                <a href="#guides" class="btn btn-success btn-lg">📖 নির্দেশিকা দেখুন</a>
+                <a href="#crops" class="btn btn-outline-light btn-lg">🌾 ফসল দেখুন</a>
+                <a href="#contact" class="btn btn-warning btn-lg">✉️ বিশেষজ্ঞের সাথে যোগাযোগ</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- বৈশিষ্ট্যযুক্ত বিভাগসমূহ -->
+    <section class="py-5 bg-white">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">এখানে আপনি যা পাবেন</h2>
+                <p class="text-muted mx-auto" style="max-width: 600px;">
+                    সকল স্তরের কৃষকদের সাফল্যে সহায়তা করার জন্য আমাদের কৃষি সম্পদের
+                    বিস্তৃত সংগ্রহ অন্বেষণ করুন।
+                </p>
+            </div>
+            <div class="row g-4">
+                <div class="col-sm-6 col-lg-3">
+                    <a href="#guides" class="card feature-card h-100 text-decoration-none border-success">
+                        <div class="card-body">
+                            <div class="feature-icon bg-success-subtle text-success">📖</div>
+                            <h5 class="card-title fw-bold">চাষের নির্দেশিকা</h5>
+                            <p class="card-text text-muted small">
+                                মাটি প্রস্তুতি, সেচ, কম্পোস্টিং এবং আধুনিক চাষ পদ্ধতির ধাপে ধাপে টিউটোরিয়াল।
+                            </p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <a href="#crops" class="card feature-card h-100 text-decoration-none border-warning">
+                        <div class="card-body">
+                            <div class="feature-icon bg-warning-subtle text-warning">🌾</div>
+                            <h5 class="card-title fw-bold">ফসলের বিবরণ</h5>
+                            <p class="card-text text-muted small">
+                                শস্য, ফল, সবজি এবং অর্থকরী ফসলের চাষ পদ্ধতিসহ বিস্তারিত তথ্য।
+                            </p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <a href="#pest" class="card feature-card h-100 text-decoration-none border-danger">
+                        <div class="card-body">
+                            <div class="feature-icon bg-danger-subtle text-danger">🐛</div>
+                            <h5 class="card-title fw-bold">কীটপতঙ্গ নিয়ন্ত্রণ</h5>
+                            <p class="card-text text-muted small">
+                                জৈবিক নিয়ন্ত্রণ, জৈব প্রতিকার এবং প্রতিরোধ পরামর্শসহ সমন্বিত কীটপতঙ্গ ব্যবস্থাপনা।
+                            </p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <a href="#contact" class="card feature-card h-100 text-decoration-none border-primary">
+                        <div class="card-body">
+                            <div class="feature-icon bg-primary-subtle text-primary">👨‍🌾</div>
+                            <h5 class="card-title fw-bold">বিশেষজ্ঞ পরামর্শ</h5>
+                            <p class="card-text text-muted small">
+                                ব্যক্তিগত নির্দেশনা এবং সহায়তার জন্য কৃষি বিশেষজ্ঞদের সাথে সংযোগ করুন।
+                            </p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- পরিসংখ্যান বিভাগ -->
+    <section class="py-4 bg-success text-white">
+        <div class="container">
+            <div class="row text-center g-4">
+                <div class="col-6 col-md-3">
+                    <span class="fs-2 d-block">📖</span>
+                    <h3 class="fw-bold mb-0">৬+</h3>
+                    <small class="text-white-50">চাষের নির্দেশিকা</small>
+                </div>
+                <div class="col-6 col-md-3">
+                    <span class="fs-2 d-block">🌾</span>
+                    <h3 class="fw-bold mb-0">৬+</h3>
+                    <small class="text-white-50">ফসলের প্রোফাইল</small>
+                </div>
+                <div class="col-6 col-md-3">
+                    <span class="fs-2 d-block">🐛</span>
+                    <h3 class="fw-bold mb-0">৫+</h3>
+                    <small class="text-white-50">কীটপতঙ্গ কৌশল</small>
+                </div>
+                <div class="col-6 col-md-3">
+                    <span class="fs-2 d-block">👨‍🌾</span>
+                    <h3 class="fw-bold mb-0">২৪/৭</h3>
+                    <small class="text-white-50">বিশেষজ্ঞ সহায়তা</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- চাষের নির্দেশিকা বিভাগ -->
+    <section id="guides" class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="fs-1 d-block mb-2">📖</span>
+                <h2 class="fw-bold">চাষের নির্দেশিকা</h2>
+                <p class="text-muted mx-auto" style="max-width: 600px;">
+                    চাষাবাদের বিভিন্ন পদ্ধতি, কৌশল এবং প্রযুক্তি সম্পর্কে বিস্তৃত নির্দেশিকা।
+                </p>
+            </div>
+
+            <!-- ফিল্টার -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h6 class="text-muted text-uppercase small mb-3">নির্দেশিকা ফিল্টার করুন</h6>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label for="filterCategory" class="form-label small fw-medium">ফসলের ধরন</label>
+                            <select id="filterCategory" class="form-select">
+                                <option value="All">সকল</option>
+                                <option value="Grains">শস্য</option>
+                                <option value="Vegetables">সবজি</option>
+                                <option value="All Crops">সকল ফসল</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="filterSeason" class="form-label small fw-medium">মৌসুম</label>
+                            <select id="filterSeason" class="form-select">
+                                <option value="All">সকল</option>
+                                <option value="Spring">বসন্ত</option>
+                                <option value="All Seasons">সকল মৌসুম</option>
+                                <option value="Pre-Season">প্রাক-মৌসুম</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="filterMethod" class="form-label small fw-medium">পদ্ধতি</label>
+                            <select id="filterMethod" class="form-select">
+                                <option value="All">সকল</option>
+                                <option value="Conventional">প্রচলিত</option>
+                                <option value="Modern">আধুনিক</option>
+                                <option value="Organic">জৈব</option>
+                                <option value="Traditional">ঐতিহ্যবাহী</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- নির্দেশিকা কার্ডসমূহ -->
+            <div class="row g-4" id="guidesContainer">
+                <!-- নির্দেশিকা ১ -->
+                <div class="col-md-6 col-lg-4 guide-card" data-category="Grains" data-season="Spring" data-method="Conventional">
+                    <article class="card h-100">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <span class="fs-2">🌾</span>
+                                <span class="badge bg-primary-subtle text-primary">প্রচলিত</span>
+                            </div>
+                            <h5 class="card-title fw-bold">রোপণের জন্য মাটি প্রস্তুতি</h5>
+                            <div class="mb-2">
+                                <span class="badge bg-light text-dark me-1">📂 শস্য</span>
+                                <span class="badge bg-light text-dark">🗓️ বসন্ত</span>
+                            </div>
+                            <p class="card-text text-muted small">
+                                সুস্থ ফসল এবং সর্বোচ্চ ফলনের জন্য রোপণের আগে কীভাবে মাটি সঠিকভাবে প্রস্তুত করতে হয় তা শিখুন।
+                            </p>
+                            <button class="btn btn-success w-100" data-bs-toggle="modal" data-bs-target="#guideModal1">
+                                সম্পূর্ণ নির্দেশিকা পড়ুন →
+                            </button>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- নির্দেশিকা ২ -->
+                <div class="col-md-6 col-lg-4 guide-card" data-category="Vegetables" data-season="All Seasons" data-method="Modern">
+                    <article class="card h-100">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <span class="fs-2">🥬</span>
+                                <span class="badge bg-purple-subtle text-purple">আধুনিক</span>
+                            </div>
+                            <h5 class="card-title fw-bold">ড্রিপ সেচ স্থাপন নির্দেশিকা</h5>
+                            <div class="mb-2">
+                                <span class="badge bg-light text-dark me-1">📂 সবজি</span>
+                                <span class="badge bg-light text-dark">🗓️ সকল মৌসুম</span>
+                            </div>
+                            <p class="card-text text-muted small">
+                                দক্ষ পানি ব্যবহার এবং উন্নত ফসল ফলনের জন্য ড্রিপ সেচ ব্যবস্থা স্থাপনের সম্পূর্ণ নির্দেশিকা।
+                            </p>
+                            <button class="btn btn-success w-100" data-bs-toggle="modal" data-bs-target="#guideModal2">
+                                সম্পূর্ণ নির্দেশিকা পড়ুন →
+                            </button>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- নির্দেশিকা ৩ -->
+                <div class="col-md-6 col-lg-4 guide-card" data-category="All Crops" data-season="All Seasons" data-method="Organic">
+                    <article class="card h-100">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <span class="fs-2">🌿</span>
+                                <span class="badge bg-success-subtle text-success">জৈব</span>
+                            </div>
+                            <h5 class="card-title fw-bold">জৈব কম্পোস্ট তৈরির কৌশল</h5>
+                            <div class="mb-2">
+                                <span class="badge bg-light text-dark me-1">📂 সকল ফসল</span>
+                                <span class="badge bg-light text-dark">🗓️ সকল মৌসুম</span>
+                            </div>
+                            <p class="card-text text-muted small">
+                                আপনার খামারের জন্য পুষ্টি সমৃদ্ধ জৈব সার তৈরির কৌশল আয়ত্ত করুন।
+                            </p>
+                            <button class="btn btn-success w-100" data-bs-toggle="modal" data-bs-target="#guideModal3">
+                                সম্পূর্ণ নির্দেশিকা পড়ুন →
+                            </button>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- নির্দেশিকা ৪ -->
+                <div class="col-md-6 col-lg-4 guide-card" data-category="Grains" data-season="Pre-Season" data-method="Conventional">
+                    <article class="card h-100">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <span class="fs-2">🌾</span>
+                                <span class="badge bg-primary-subtle text-primary">প্রচলিত</span>
+                            </div>
+                            <h5 class="card-title fw-bold">বীজ নির্বাচন ও শোধন</h5>
+                            <div class="mb-2">
+                                <span class="badge bg-light text-dark me-1">📂 শস্য</span>
+                                <span class="badge bg-light text-dark">🗓️ প্রাক-মৌসুম</span>
+                            </div>
+                            <p class="card-text text-muted small">
+                                অঙ্কুরোদগমের হার বাড়াতে সঠিক বীজ নির্বাচন ও শোধন করুন।
+                            </p>
+                            <button class="btn btn-success w-100" data-bs-toggle="modal" data-bs-target="#guideModal4">
+                                সম্পূর্ণ নির্দেশিকা পড়ুন →
+                            </button>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- নির্দেশিকা ৫ -->
+                <div class="col-md-6 col-lg-4 guide-card" data-category="Vegetables" data-season="Spring" data-method="Organic">
+                    <article class="card h-100">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <span class="fs-2">🥬</span>
+                                <span class="badge bg-success-subtle text-success">জৈব</span>
+                            </div>
+                            <h5 class="card-title fw-bold">উঁচু বেডে সবজি চাষ</h5>
+                            <div class="mb-2">
+                                <span class="badge bg-light text-dark me-1">📂 সবজি</span>
+                                <span class="badge bg-light text-dark">🗓️ বসন্ত</span>
+                            </div>
+                            <p class="card-text text-muted small">
+                                উন্নত নিষ্কাশনসহ সবজি চাষের জন্য উঁচু বেড তৈরি ও রক্ষণাবেক্ষণ করুন।
+                            </p>
+                            <button class="btn btn-success w-100" data-bs-toggle="modal" data-bs-target="#guideModal5">
+                                সম্পূর্ণ নির্দেশিকা পড়ুন →
+                            </button>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- নির্দেশিকা ৬ -->
+                <div class="col-md-6 col-lg-4 guide-card" data-category="All Crops" data-season="All Seasons" data-method="Traditional">
+                    <article class="card h-100">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <span class="fs-2">🌿</span>
+                                <span class="badge bg-warning-subtle text-warning">ঐতিহ্যবাহী</span>
+                            </div>
+                            <h5 class="card-title fw-bold">মৌসুমি ফসল পরিকল্পনা ক্যালেন্ডার</h5>
+                            <div class="mb-2">
+                                <span class="badge bg-light text-dark me-1">📂 সকল ফসল</span>
+                                <span class="badge bg-light text-dark">🗓️ সকল মৌসুম</span>
+                            </div>
+                            <p class="card-text text-muted small">
+                                সারা বছর আপনার রোপণ, বৃদ্ধি এবং ফসল কাটার সময়সূচি পরিকল্পনা করুন।
+                            </p>
+                            <button class="btn btn-success w-100" data-bs-toggle="modal" data-bs-target="#guideModal6">
+                                সম্পূর্ণ নির্দেশিকা পড়ুন →
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <!-- কোনো ফলাফল নেই বার্তা -->
+            <div id="noGuidesMessage" class="text-center py-5 d-none">
+                <span class="fs-1 d-block mb-2">🔍</span>
+                <p class="text-muted">আপনার ফিল্টারের সাথে কোনো নির্দেশিকা মেলেনি। উপরের মানদণ্ড পরিবর্তন করে দেখুন।</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- নির্দেশিকা মোডালসমূহ -->
+    <!-- মোডাল ১ -->
+    <div class="modal fade" id="guideModal1" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <div>
+                        <h5 class="modal-title fw-bold">রোপণের জন্য মাটি প্রস্তুতি</h5>
+                        <small>📂 শস্য • 🗓️ বসন্ত • ⚙️ প্রচলিত</small>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="text-muted mb-4">সুস্থ ফসল ও সর্বোচ্চ ফলনের জন্য রোপণের আগে কীভাবে মাটি সঠিকভাবে প্রস্তুত করতে হয় তা শিখুন।</p>
+                    
+                    <h6 class="fw-bold mb-3">📋 ধাপে ধাপে নির্দেশনা</h6>
+                    <ol class="list-group list-group-numbered mb-4">
+                        <li class="list-group-item">মাটি পরীক্ষার কিট ব্যবহার করে মাটির পিএইচ ও পুষ্টি মাত্রা পরীক্ষা করুন।</li>
+                        <li class="list-group-item">জমি থেকে আগাছা, পাথর ও ধ্বংসাবশেষ পরিষ্কার করুন।</li>
+                        <li class="list-group-item">কম্পোস্ট বা পচা গোবর সার যোগ করুন।</li>
+                        <li class="list-group-item">মাটি ৮-১২ ইঞ্চি গভীরতা পর্যন্ত চাষ করে আলগা করুন।</li>
+                        <li class="list-group-item">জমি সমতল করুন এবং সঠিক নিষ্কাশন নালা তৈরি করুন।</li>
+                        <li class="list-group-item">মাটি পরীক্ষার ফলাফল অনুযায়ী সুপারিশকৃত সার প্রয়োগ করুন।</li>
+                        <li class="list-group-item">রোপণের আগে মাটিকে ১-২ সপ্তাহ বসতে দিন।</li>
+                    </ol>
+
+                    <h6 class="fw-bold mb-3">💡 পরামর্শ ও সর্বোত্তম অনুশীলন</h6>
+                    <ul class="list-group">
+                        <li class="list-group-item">✦ মাটি বেশি ভেজা থাকলে চাষ করবেন না, এতে মাটি শক্ত হয়ে যায়।</li>
+                        <li class="list-group-item">✦ মাটির স্বাস্থ্য রক্ষায় প্রতি বছর ফসল পরিবর্তন করুন।</li>
+                        <li class="list-group-item">✦ ক্ষয় রোধে অমৌসুমে আবরণ ফসল ব্যবহার করুন।</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">নির্দেশিকা বন্ধ করুন</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- মোডাল ২ -->
+    <div class="modal fade" id="guideModal2" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <div>
+                        <h5 class="modal-title fw-bold">ড্রিপ সেচ স্থাপন নির্দেশিকা</h5>
+                        <small>📂 সবজি • 🗓️ সকল মৌসুম • ⚙️ আধুনিক</small>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="text-muted mb-4">দক্ষ পানি ব্যবহার ও উন্নত ফসল ফলনের জন্য ড্রিপ সেচ ব্যবস্থা স্থাপনের সম্পূর্ণ নির্দেশিকা।</p>
+                    
+                    <h6 class="fw-bold mb-3">📋 ধাপে ধাপে নির্দেশনা</h6>
+                    <ol class="list-group list-group-numbered mb-4">
+                        <li class="list-group-item">আপনার জমির আকার ও ফসলের সারি অনুযায়ী নকশা পরিকল্পনা করুন।</li>
+                        <li class="list-group-item">প্রধান পানি সরবরাহ লাইন স্থাপন করুন এবং পানির উৎসের সাথে সংযোগ করুন।</li>
+                        <li class="list-group-item">বন্ধ হওয়া রোধে প্রেশার রেগুলেটর ও ফিল্টার লাগান।</li>
+                        <li class="list-group-item">ফসলের সারি বরাবর গাছের গোড়ায় ড্রিপ লাইন বিছিয়ে দিন।</li>
+                        <li class="list-group-item">আপনার ফসলের ধরন অনুযায়ী উপযুক্ত দূরত্বে ইমিটার স্থাপন করুন।</li>
+                        <li class="list-group-item">সমান পানি বিতরণের জন্য সিস্টেম পরীক্ষা করুন।</li>
+                        <li class="list-group-item">স্বয়ংক্রিয় পানি দেওয়ার সময়সূচির জন্য টাইমার সেট করুন।</li>
+                    </ol>
+
+                    <h6 class="fw-bold mb-3">💡 পরামর্শ ও সর্বোত্তম অনুশীলন</h6>
+                    <ul class="list-group">
+                        <li class="list-group-item">✦ পানির প্রবাহ বজায় রাখতে নিয়মিত ফিল্টার পরিষ্কার করুন।</li>
+                        <li class="list-group-item">✦ বন্ধ হওয়ার জন্য সময়ে সময়ে ইমিটার পরীক্ষা করুন।</li>
+                        <li class="list-group-item">✦ আবহাওয়ার অবস্থা অনুযায়ী পানি দেওয়ার পরিমাণ সামঞ্জস্য করুন।</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">নির্দেশিকা বন্ধ করুন</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- মোডাল ৩ -->
+    <div class="modal fade" id="guideModal3" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <div>
+                        <h5 class="modal-title fw-bold">জৈব কম্পোস্ট তৈরির কৌশল</h5>
+                        <small>📂 সকল ফসল • 🗓️ সকল মৌসুম • ⚙️ জৈব</small>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="text-muted mb-4">আপনার খামারের জন্য পুষ্টি সমৃদ্ধ জৈব সার তৈরির কৌশল আয়ত্ত করুন, বর্জ্য কমান এবং মাটির স্বাস্থ্য উন্নত করুন।</p>
+                    
+                    <h6 class="fw-bold mb-3">📋 ধাপে ধাপে নির্দেশনা</h6>
+                    <ol class="list-group list-group-numbered mb-4">
+                        <li class="list-group-item">আপনার কম্পোস্টের স্তূপের জন্য একটি ছায়াযুক্ত, সুনিষ্কাশিত স্থান নির্বাচন করুন।</li>
+                        <li class="list-group-item">সবুজ উপাদান (রান্নাঘরের বর্জ্য, ঘাস) ও বাদামি উপাদান (পাতা, খড়) স্তরে স্তরে রাখুন।</li>
+                        <li class="list-group-item">মোটামুটি ৩ ভাগ বাদামি ও ১ ভাগ সবুজ উপাদানের অনুপাত বজায় রাখুন।</li>
+                        <li class="list-group-item">স্তূপটি আর্দ্র রাখুন কিন্তু পানিতে ডুবিয়ে রাখবেন না — ভেজা স্পঞ্জের মতো।</li>
+                        <li class="list-group-item">বায়ু চলাচলের জন্য প্রতি ২-৩ সপ্তাহে কম্পোস্ট উল্টে দিন।</li>
+                        <li class="list-group-item">তাপমাত্রা পর্যবেক্ষণ করুন — অভ্যন্তরীণ তাপমাত্রা ১৩০-১৬০°ফা হওয়া উচিত।</li>
+                        <li class="list-group-item">কম্পোস্ট তৈরি হলে এটি গাঢ়, ঝুরঝুরে ও মাটির গন্ধযুক্ত হবে (৮-১২ সপ্তাহ)।</li>
+                    </ol>
+
+                    <h6 class="fw-bold mb-3">💡 পরামর্শ ও সর্বোত্তম অনুশীলন</h6>
+                    <ul class="list-group">
+                        <li class="list-group-item">✦ কম্পোস্টে মাংস, দুগ্ধ বা তৈলাক্ত খাবার যোগ করবেন না।</li>
+                        <li class="list-group-item">✦ দ্রুত পচনের জন্য উপাদান ছোট টুকরো করে কাটুন।</li>
+                        <li class="list-group-item">✦ প্রক্রিয়া দ্রুত করতে কম্পোস্ট অ্যাক্টিভেটর যোগ করুন।</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">নির্দেশিকা বন্ধ করুন</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- মোডাল ৪ -->
+    <div class="modal fade" id="guideModal4" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <div>
+                        <h5 class="modal-title fw-bold">বীজ নির্বাচন ও শোধন</h5>
+                        <small>📂 শস্য • 🗓️ প্রাক-মৌসুম • ⚙️ প্রচলিত</small>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="text-muted mb-4">অঙ্কুরোদগমের হার উন্নত করতে এবং রোগ থেকে চারা রক্ষা করতে সঠিক বীজ নির্বাচন ও শোধন করুন।</p>
+                    
+                    <h6 class="fw-bold mb-3">📋 ধাপে ধাপে নির্দেশনা</h6>
+                    <ol class="list-group list-group-numbered mb-4">
+                        <li class="list-group-item">বিশ্বস্ত সরবরাহকারীদের কাছ থেকে প্রত্যয়িত বীজ নির্বাচন করুন।</li>
+                        <li class="list-group-item">আপনার স্থানীয় জলবায়ু ও মাটির ধরনের উপযোগী জাত বেছে নিন।</li>
+                        <li class="list-group-item">বীজে শারীরিক ক্ষতি, বিবর্ণতা বা ছাতাপড়া পরীক্ষা করুন।</li>
+                        <li class="list-group-item">ভেজা টিস্যু পেপারে ১০টি বীজ অঙ্কুরিত করে অঙ্কুরোদগম পরীক্ষা করুন।</li>
+                        <li class="list-group-item">সুপারিশকৃত ছত্রাকনাশক বা জৈব উপাদান দিয়ে বীজ শোধন করুন।</li>
+                        <li class="list-group-item">প্রয়োজনে রোপণের আগে ১২-২৪ ঘণ্টা কুসুম গরম পানিতে বীজ ভিজিয়ে রাখুন।</li>
+                        <li class="list-group-item">অব্যবহৃত বীজ ঠান্ডা, শুকনো জায়গায় বায়ুরোধী পাত্রে সংরক্ষণ করুন।</li>
+                    </ol>
+
+                    <h6 class="fw-bold mb-3">💡 পরামর্শ ও সর্বোত্তম অনুশীলন</h6>
+                    <ul class="list-group">
+                        <li class="list-group-item">✦ কেনার আগে সর্বদা বীজের মেয়াদ পরীক্ষা করুন।</li>
+                        <li class="list-group-item">✦ যখনই সম্ভব রোগ প্রতিরোধী জাত ব্যবহার করুন।</li>
+                        <li class="list-group-item">✦ ভবিষ্যৎ মৌসুমের জন্য বীজের কার্যকারিতার রেকর্ড রাখুন।</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">নির্দেশিকা বন্ধ করুন</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- মোডাল ৫ -->
+    <div class="modal fade" id="guideModal5" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <div>
+                        <h5 class="modal-title fw-bold">উঁচু বেডে সবজি চাষ</h5>
+                        <small>📂 সবজি • 🗓️ বসন্ত • ⚙️ জৈব</small>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="text-muted mb-4">উন্নত নিষ্কাশন, সহজ আগাছা নিয়ন্ত্রণ এবং বেশি ফলনের জন্য উঁচু বেড তৈরি ও রক্ষণাবেক্ষণ করুন।</p>
+                    
+                    <h6 class="fw-bold mb-3">📋 ধাপে ধাপে নির্দেশনা</h6>
+                    <ol class="list-group list-group-numbered mb-4">
+                        <li class="list-group-item">প্রতিদিন কমপক্ষে ৬-৮ ঘণ্টা সূর্যালোক পায় এমন স্থান নির্বাচন করুন।</li>
+                        <li class="list-group-item">অপরিশোধিত কাঠ, ইট বা গ্যালভানাইজড ধাতু দিয়ে ফ্রেম তৈরি করুন (৪ ফুট চওড়া)।</li>
+                        <li class="list-group-item">আগাছা দমনে নিচে কার্ডবোর্ড বা ল্যান্ডস্কেপ ফ্যাব্রিক বিছিয়ে দিন।</li>
+                        <li class="list-group-item">উপরের মাটি, কম্পোস্ট এবং পার্লাইট বা ভার্মিকুলাইটের মিশ্রণ দিয়ে বেড ভরুন।</li>
+                        <li class="list-group-item">বর্গ ফুট বাগান পদ্ধতি ব্যবহার করে রোপণ পরিকল্পনা করুন।</li>
+                        <li class="list-group-item">টমেটো ও শিমের মতো লতানো সবজির জন্য সাপোর্ট স্থাপন করুন।</li>
+                        <li class="list-group-item">আর্দ্রতা ধরে রাখতে ও আগাছা দমনে মালচ দিন।</li>
+                    </ol>
+
+                    <h6 class="fw-bold mb-3">💡 পরামর্শ ও সর্বোত্তম অনুশীলন</h6>
+                    <ul class="list-group">
+                        <li class="list-group-item">✦ বেড ৪ ফুটের বেশি চওড়া রাখবেন না যাতে দুই পাশ থেকে মাঝখানে পৌঁছাতে পারেন।</li>
+                        <li class="list-group-item">✦ প্রতিটি ফসলের মৌসুমের শুরুতে কম্পোস্ট দিয়ে মাটি সতেজ করুন।</li>
+                        <li class="list-group-item">✦ প্রাকৃতিকভাবে কীটপতঙ্গ দমনে সঙ্গী ফসল রোপণ করুন।</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">নির্দেশিকা বন্ধ করুন</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- মোডাল ৬ -->
+    <div class="modal fade" id="guideModal6" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <div>
+                        <h5 class="modal-title fw-bold">মৌসুমি ফসল পরিকল্পনা ক্যালেন্ডার</h5>
+                        <small>📂 সকল ফসল • 🗓️ সকল মৌসুম • ⚙️ ঐতিহ্যবাহী</small>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="text-muted mb-4">সর্বোচ্চ উৎপাদনশীলতা ও ধারাবাহিক ফসলের জন্য সারা বছর আপনার রোপণ, বৃদ্ধি ও ফসল কাটার সময়সূচি পরিকল্পনা করুন।</p>
+                    
+                    <h6 class="fw-bold mb-3">📋 ধাপে ধাপে নির্দেশনা</h6>
+                    <ol class="list-group list-group-numbered mb-4">
+                        <li class="list-group-item">আপনার স্থানীয় জলবায়ু অঞ্চল ও তুষারপাতের তারিখ নির্ধারণ করুন।</li>
+                        <li class="list-group-item">আপনি যে ফসল চাষ করতে চান এবং তাদের পরিপক্বতার দিন তালিকাভুক্ত করুন।</li>
+                        <li class="list-group-item">ফসল কাটার তারিখ থেকে পিছনে গিয়ে মাসভিত্তিক রোপণ ক্যালেন্ডার তৈরি করুন।</li>
+                        <li class="list-group-item">ধারাবাহিক ফসলের জন্য প্রতি ২-৩ সপ্তাহে পর্যায়ক্রমিক রোপণ পরিকল্পনা করুন।</li>
+                        <li class="list-group-item">প্রতিটি রোপণের তারিখের ২-৪ সপ্তাহ আগে মাটি প্রস্তুতির সময় নির্ধারণ করুন।</li>
+                        <li class="list-group-item">পতিত মৌসুমে আবরণ ফসলের সময়কাল অন্তর্ভুক্ত করুন।</li>
+                        <li class="list-group-item">ফলাফলের ভিত্তিতে প্রতি বছর পরিকল্পনা পর্যালোচনা ও সামঞ্জস্য করুন।</li>
+                    </ol>
+
+                    <h6 class="fw-bold mb-3">💡 পরামর্শ ও সর্বোত্তম অনুশীলন</h6>
+                    <ul class="list-group">
+                        <li class="list-group-item">✦ সংগঠিত থাকতে স্প্রেডশিট বা বাগান পরিকল্পনা অ্যাপ ব্যবহার করুন।</li>
+                        <li class="list-group-item">✦ মাটির ক্ষয় রোধে ফসল পরিবর্তন বিবেচনা করুন।</li>
+                        <li class="list-group-item">✦ আবহাওয়ার ধরন ও ফসলের কার্যকারিতা রেকর্ড করতে জার্নাল রাখুন।</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">নির্দেশিকা বন্ধ করুন</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ফসলের বিবরণ বিভাগ -->
+    <section id="crops" class="py-5 bg-white">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="fs-1 d-block mb-2">🌾</span>
+                <h2 class="fw-bold">ফসলের বিবরণ</h2>
+                <p class="text-muted mx-auto" style="max-width: 600px;">
+                    বিভিন্ন ফসলের জাত, চাষ পদ্ধতি, মাটির প্রয়োজনীয়তা এবং ফসল কাটার কৌশলসহ বিস্তৃত তথ্য।
+                </p>
+            </div>
+
+            <!-- বিভাগ ট্যাবসমূহ -->
+            <div class="d-flex flex-wrap justify-content-center gap-2 mb-4">
+                <button class="btn btn-success crop-filter active" data-category="All">🌍 সকল</button>
+                <button class="btn btn-outline-secondary crop-filter" data-category="Grains">🌾 শস্য</button>
+                <button class="btn btn-outline-secondary crop-filter" data-category="Fruits">🍎 ফল</button>
+                <button class="btn btn-outline-secondary crop-filter" data-category="Vegetables">🥬 সবজি</button>
+                <button class="btn btn-outline-secondary crop-filter" data-category="Cash Crops">💰 অর্থকরী ফসল</button>
+            </div>
+
+            <!-- ফসল কার্ডসমূহ -->
+            <div class="row g-4" id="cropsContainer">
+                <!-- গম -->
+                <div class="col-sm-6 col-lg-4 crop-card" data-category="Grains">
+                    <article class="card h-100">
+                        <img src="/images/wheat.jpg" class="card-img-top crop-image" alt="গম">
+                        <span class="badge bg-warning position-absolute top-0 end-0 m-2">শস্য</span>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">গম</h5>
+                            <div class="mb-2">
+                                <span class="badge bg-light text-dark me-1">🗓️ শীত / বসন্ত</span>
+                                <span class="badge bg-info-subtle text-info">💧 ৪৫০–৬৫০ মিমি</span>
+                            </div>
+                            <p class="card-text text-muted small">গম সারিবদ্ধভাবে বীজ ড্রিলের মাধ্যমে ১-২ ইঞ্চি গভীরতায় বপন করা হয়...</p>
+                            <div class="mb-3">
+                                <small class="text-muted">জাতসমূহ:</small>
+                                <div class="d-flex flex-wrap gap-1 mt-1">
+                                    <span class="badge bg-success-subtle text-success">হার্ড রেড উইন্টার</span>
+                                    <span class="badge bg-success-subtle text-success">সফট হোয়াইট</span>
+                                    <span class="badge bg-success-subtle text-success">ডুরাম</span>
+                                </div>
+                            </div>
+                            <button class="btn btn-success w-100" data-bs-toggle="modal" data-bs-target="#cropModal1">
+                                সম্পূর্ণ বিবরণ দেখুন →
+                            </button>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- ধান -->
+                <div class="col-sm-6 col-lg-4 crop-card" data-category="Grains">
+                    <article class="card h-100">
+                        <img src="/images/rice.jpg" class="card-img-top crop-image" alt="ধান">
+                        <span class="badge bg-warning position-absolute top-0 end-0 m-2">শস্য</span>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">ধান</h5>
+                            <div class="mb-2">
+                                <span class="badge bg-light text-dark me-1">🗓️ গ্রীষ্ম (বর্ষা)</span>
+                                <span class="badge bg-info-subtle text-info">💧 ১২০০–২০০০ মিমি</span>
+                            </div>
+                            <p class="card-text text-muted small">ধান জলমগ্ন ক্ষেতে বা বৃষ্টি নির্ভর জমিতে চাষ করা হয়...</p>
+                            <div class="mb-3">
+                                <small class="text-muted">জাতসমূহ:</small>
+                                <div class="d-flex flex-wrap gap-1 mt-1">
+                                    <span class="badge bg-success-subtle text-success">বাসমতি</span>
+                                    <span class="badge bg-success-subtle text-success">জেসমিন</span>
+                                    <span class="badge bg-success-subtle text-success">আরবোরিও</span>
+                                </div>
+                            </div>
+                            <button class="btn btn-success w-100" data-bs-toggle="modal" data-bs-target="#cropModal2">
+                                সম্পূর্ণ বিবরণ দেখুন →
+                            </button>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- টমেটো -->
+                <div class="col-sm-6 col-lg-4 crop-card" data-category="Vegetables">
+                    <article class="card h-100">
+                        <img src="/images/tomatoes.jpg" class="card-img-top crop-image" alt="টমেটো">
+                        <span class="badge bg-success position-absolute top-0 end-0 m-2">সবজি</span>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">টমেটো</h5>
+                            <div class="mb-2">
+                                <span class="badge bg-light text-dark me-1">🗓️ বসন্ত / গ্রীষ্ম</span>
+                                <span class="badge bg-info-subtle text-info">💧 ৬০০–৮০০ মিমি</span>
+                            </div>
+                            <p class="card-text text-muted small">শেষ তুষারপাতের ৬-৮ সপ্তাহ আগে ঘরে বীজ বপন শুরু করুন...</p>
+                            <div class="mb-3">
+                                <small class="text-muted">জাতসমূহ:</small>
+                                <div class="d-flex flex-wrap gap-1 mt-1">
+                                    <span class="badge bg-success-subtle text-success">রোমা</span>
+                                    <span class="badge bg-success-subtle text-success">চেরি</span>
+                                    <span class="badge bg-success-subtle text-success">বিফস্টেক</span>
+                                </div>
+                            </div>
+                            <button class="btn btn-success w-100" data-bs-toggle="modal" data-bs-target="#cropModal3">
+                                সম্পূর্ণ বিবরণ দেখুন →
+                            </button>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- ভুট্টা -->
+                <div class="col-sm-6 col-lg-4 crop-card" data-category="Grains">
+                    <article class="card h-100">
+                        <img src="/images/corn.jpg" class="card-img-top crop-image" alt="ভুট্টা">
+                        <span class="badge bg-warning position-absolute top-0 end-0 m-2">শস্য</span>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">ভুট্টা (মেইজ)</h5>
+                            <div class="mb-2">
+                                <span class="badge bg-light text-dark me-1">🗓️ বসন্ত / গ্রীষ্ম</span>
+                                <span class="badge bg-info-subtle text-info">💧 ৫০০–৮০০ মিমি</span>
+                            </div>
+                            <p class="card-text text-muted small">শেষ তুষারপাতের পর সরাসরি মাটিতে ১-২ ইঞ্চি গভীরে বীজ বপন করুন...</p>
+                            <div class="mb-3">
+                                <small class="text-muted">জাতসমূহ:</small>
+                                <div class="d-flex flex-wrap gap-1 mt-1">
+                                    <span class="badge bg-success-subtle text-success">মিষ্টি ভুট্টা</span>
+                                    <span class="badge bg-success-subtle text-success">ডেন্ট ভুট্টা</span>
+                                    <span class="badge bg-success-subtle text-success">পপকর্ন</span>
+                                </div>
+                            </div>
+                            <button class="btn btn-success w-100" data-bs-toggle="modal" data-bs-target="#cropModal4">
+                                সম্পূর্ণ বিবরণ দেখুন →
+                            </button>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- আম -->
+                <div class="col-sm-6 col-lg-4 crop-card" data-category="Fruits">
+                    <article class="card h-100">
+                        <img src="/images/mangoes.jpg" class="card-img-top crop-image" alt="আম">
+                        <span class="badge bg-danger position-absolute top-0 end-0 m-2">ফল</span>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">আম</h5>
+                            <div class="mb-2">
+                                <span class="badge bg-light text-dark me-1">🗓️ গ্রীষ্ম (এপ্রি–জুলাই)</span>
+                                <span class="badge bg-info-subtle text-info">💧 মাঝারি</span>
+                            </div>
+                            <p class="card-text text-muted small">সত্যিকারের ফলের জন্য কলম পদ্ধতিতে বংশবিস্তার করা হয়...</p>
+                            <div class="mb-3">
+                                <small class="text-muted">জাতসমূহ:</small>
+                                <div class="d-flex flex-wrap gap-1 mt-1">
+                                    <span class="badge bg-success-subtle text-success">আলফোনসো</span>
+                                    <span class="badge bg-success-subtle text-success">ল্যাংড়া</span>
+                                    <span class="badge bg-success-subtle text-success">হিমসাগর</span>
+                                </div>
+                            </div>
+                            <button class="btn btn-success w-100" data-bs-toggle="modal" data-bs-target="#cropModal5">
+                                সম্পূর্ণ বিবরণ দেখুন →
+                            </button>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- তুলা -->
+                <div class="col-sm-6 col-lg-4 crop-card" data-category="Cash Crops">
+                    <article class="card h-100">
+                        <img src="/images/cotton.jpg" class="card-img-top crop-image" alt="তুলা">
+                        <span class="badge bg-purple position-absolute top-0 end-0 m-2">অর্থকরী ফসল</span>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">তুলা</h5>
+                            <div class="mb-2">
+                                <span class="badge bg-light text-dark me-1">🗓️ ১৫০–১৮০ দিন</span>
+                                <span class="badge bg-info-subtle text-info">💧 ৭০০–১৩০০ মিমি</span>
+                            </div>
+                            <p class="card-text text-muted small">মাটির তাপমাত্রা ৬৫°ফা হলে ১-২ ইঞ্চি গভীরে বীজ বপন করুন...</p>
+                            <div class="mb-3">
+                                <small class="text-muted">জাতসমূহ:</small>
+                                <div class="d-flex flex-wrap gap-1 mt-1">
+                                    <span class="badge bg-success-subtle text-success">আপল্যান্ড</span>
+                                    <span class="badge bg-success-subtle text-success">মিশরীয়</span>
+                                    <span class="badge bg-success-subtle text-success">পিমা</span>
+                                </div>
+                            </div>
+                            <button class="btn btn-success w-100" data-bs-toggle="modal" data-bs-target="#cropModal6">
+                                সম্পূর্ণ বিবরণ দেখুন →
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ফসল মোডালসমূহ -->
+    <!-- গম মোডাল -->
+    <div class="modal fade" id="cropModal1" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header p-0 position-relative">
+                    <img src="/images/wheat.jpg" class="w-100" style="height: 200px; object-fit: cover;" alt="গম">
+                    <div class="position-absolute bottom-0 start-0 p-3 text-white" style="background: linear-gradient(transparent, rgba(0,0,0,0.7)); width: 100%;">
+                        <span class="badge bg-warning mb-1">শস্য</span>
+                        <h5 class="modal-title fw-bold mb-0">গম</h5>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white position-absolute top-0 end-0 m-2" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-2 mb-4">
+                        <div class="col-4 text-center p-2 bg-success-subtle rounded">
+                            <small class="text-success">মৌসুম</small>
+                            <p class="fw-bold mb-0 small">শীত / বসন্ত</p>
+                        </div>
+                        <div class="col-4 text-center p-2 bg-info-subtle rounded">
+                            <small class="text-info">পানির চাহিদা</small>
+                            <p class="fw-bold mb-0 small">৪৫০–৬৫০ মিমি</p>
+                        </div>
+                        <div class="col-4 text-center p-2 bg-warning-subtle rounded">
+                            <small class="text-warning">জাত</small>
+                            <p class="fw-bold mb-0 small">৪ প্রকার</p>
+                        </div>
+                    </div>
+                    <h6 class="fw-bold">🌱 জাতসমূহ</h6>
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                        <span class="badge bg-success">হার্ড রেড উইন্টার</span>
+                        <span class="badge bg-success">সফট হোয়াইট</span>
+                        <span class="badge bg-success">ডুরাম</span>
+                        <span class="badge bg-success">হার্ড রেড স্প্রিং</span>
+                    </div>
+                    <h6 class="fw-bold">🚜 চাষ পদ্ধতি</h6>
+                    <p class="bg-light p-3 rounded small">গম সারিবদ্ধভাবে বীজ ড্রিলের মাধ্যমে ১-২ ইঞ্চি গভীরতায় বপন করা হয়। এটির জন্য সুনিষ্কাশিত দোআঁশ মাটি এবং মাঝারি বৃষ্টিপাত প্রয়োজন।</p>
+                    <h6 class="fw-bold">🌍 মাটির প্রয়োজনীয়তা</h6>
+                    <p class="bg-light p-3 rounded small">পিএইচ ৬.০-৭.৫ সহ দোআঁশ থেকে এঁটেল দোআঁশ মাটি। ভালো নিষ্কাশন অপরিহার্য।</p>
+                    <h6 class="fw-bold">📦 সাধারণ ব্যবহার</h6>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item small">✔ রুটি ও বেকারি পণ্য</li>
+                        <li class="list-group-item small">✔ পাস্তা ও নুডলস</li>
+                        <li class="list-group-item small">✔ পশুখাদ্য</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">বিবরণ বন্ধ করুন</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ধান মোডাল -->
+    <div class="modal fade" id="cropModal2" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header p-0 position-relative">
+                    <img src="/images/rice.jpg" class="w-100" style="height: 200px; object-fit: cover;" alt="ধান">
+                    <div class="position-absolute bottom-0 start-0 p-3 text-white" style="background: linear-gradient(transparent, rgba(0,0,0,0.7)); width: 100%;">
+                        <span class="badge bg-warning mb-1">শস্য</span>
+                        <h5 class="modal-title fw-bold mb-0">ধান</h5>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white position-absolute top-0 end-0 m-2" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <h6 class="fw-bold">🌱 জাতসমূহ</h6>
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                        <span class="badge bg-success">বাসমতি</span>
+                        <span class="badge bg-success">জেসমিন</span>
+                        <span class="badge bg-success">আরবোরিও</span>
+                        <span class="badge bg-success">ব্রাউন রাইস</span>
+                    </div>
+                    <h6 class="fw-bold">🚜 চাষ পদ্ধতি</h6>
+                    <p class="bg-light p-3 rounded small">ধান জলমগ্ন ক্ষেতে বা বৃষ্টি নির্ভর জমিতে চাষ করা হয়। প্রথমে বীজতলায় চারা তৈরি করা হয়, তারপর প্রধান জমিতে রোপণ করা হয়।</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">বিবরণ বন্ধ করুন</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- টমেটো মোডাল -->
+    <div class="modal fade" id="cropModal3" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header p-0 position-relative">
+                    <img src="/images/tomatoes.jpg" class="w-100" style="height: 200px; object-fit: cover;" alt="টমেটো">
+                    <div class="position-absolute bottom-0 start-0 p-3 text-white" style="background: linear-gradient(transparent, rgba(0,0,0,0.7)); width: 100%;">
+                        <span class="badge bg-success mb-1">সবজি</span>
+                        <h5 class="modal-title fw-bold mb-0">টমেটো</h5>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white position-absolute top-0 end-0 m-2" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <h6 class="fw-bold">🌱 জাতসমূহ</h6>
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                        <span class="badge bg-success">রোমা</span>
+                        <span class="badge bg-success">চেরি</span>
+                        <span class="badge bg-success">বিফস্টেক</span>
+                        <span class="badge bg-success">দেশি</span>
+                    </div>
+                    <h6 class="fw-bold">🚜 চাষ পদ্ধতি</h6>
+                    <p class="bg-light p-3 rounded small">শেষ তুষারপাতের ৬-৮ সপ্তাহ আগে ঘরে বীজ বপন শুরু করুন। মাটির তাপমাত্রা ৬০°ফা হলে চারা রোপণ করুন।</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">বিবরণ বন্ধ করুন</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ভুট্টা মোডাল -->
+    <div class="modal fade" id="cropModal4" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header p-0 position-relative">
+                    <img src="/images/corn.jpg" class="w-100" style="height: 200px; object-fit: cover;" alt="ভুট্টা">
+                    <div class="position-absolute bottom-0 start-0 p-3 text-white" style="background: linear-gradient(transparent, rgba(0,0,0,0.7)); width: 100%;">
+                        <span class="badge bg-warning mb-1">শস্য</span>
+                        <h5 class="modal-title fw-bold mb-0">ভুট্টা (মেইজ)</h5>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white position-absolute top-0 end-0 m-2" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <h6 class="fw-bold">🌱 জাতসমূহ</h6>
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                        <span class="badge bg-success">মিষ্টি ভুট্টা</span>
+                        <span class="badge bg-success">ডেন্ট ভুট্টা</span>
+                        <span class="badge bg-success">ফ্লিন্ট ভুট্টা</span>
+                        <span class="badge bg-success">পপকর্ন</span>
+                    </div>
+                    <h6 class="fw-bold">🚜 চাষ পদ্ধতি</h6>
+                    <p class="bg-light p-3 rounded small">মাটির তাপমাত্রা ৬০°ফা+ হলে ১-২ ইঞ্চি গভীরে বীজ বপন করুন। সঠিক পরাগায়নের জন্য ব্লকে রোপণ করুন।</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">বিবরণ বন্ধ করুন</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- আম মোডাল -->
+    <div class="modal fade" id="cropModal5" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header p-0 position-relative">
+                    <img src="/images/mangoes.jpg" class="w-100" style="height: 200px; object-fit: cover;" alt="আম">
+                    <div class="position-absolute bottom-0 start-0 p-3 text-white" style="background: linear-gradient(transparent, rgba(0,0,0,0.7)); width: 100%;">
+                        <span class="badge bg-danger mb-1">ফল</span>
+                        <h5 class="modal-title fw-bold mb-0">আম</h5>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white position-absolute top-0 end-0 m-2" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <h6 class="fw-bold">🌱 জাতসমূহ</h6>
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                        <span class="badge bg-success">আলফোনসো</span>
+                        <span class="badge bg-success">ল্যাংড়া</span>
+                        <span class="badge bg-success">হিমসাগর</span>
+                        <span class="badge bg-success">ফজলি</span>
+                    </div>
+                    <h6 class="fw-bold">🚜 চাষ পদ্ধতি</h6>
+                    <p class="bg-light p-3 rounded small">কলম পদ্ধতিতে বংশবিস্তার করা হয়। সুনিষ্কাশিত মাটিতে পূর্ণ সূর্যালোকে রোপণ করুন।</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">বিবরণ বন্ধ করুন</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- তুলা মোডাল -->
+    <div class="modal fade" id="cropModal6" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header p-0 position-relative">
+                    <img src="/images/cotton.jpg" class="w-100" style="height: 200px; object-fit: cover;" alt="তুলা">
+                    <div class="position-absolute bottom-0 start-0 p-3 text-white" style="background: linear-gradient(transparent, rgba(0,0,0,0.7)); width: 100%;">
+                        <span class="badge bg-purple mb-1">অর্থকরী ফসল</span>
+                        <h5 class="modal-title fw-bold mb-0">তুলা</h5>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white position-absolute top-0 end-0 m-2" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <h6 class="fw-bold">🌱 জাতসমূহ</h6>
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                        <span class="badge bg-success">আপল্যান্ড তুলা</span>
+                        <span class="badge bg-success">মিশরীয় তুলা</span>
+                        <span class="badge bg-success">পিমা তুলা</span>
+                    </div>
+                    <h6 class="fw-bold">🚜 চাষ পদ্ধতি</h6>
+                    <p class="bg-light p-3 rounded small">মাটির তাপমাত্রা ৬৫°ফা হলে ১-২ ইঞ্চি গভীরে বীজ বপন করুন। ১৫০-১৮০ দিন তুষারমুক্ত সময় প্রয়োজন।</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">বিবরণ বন্ধ করুন</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- কীটপতঙ্গ নিয়ন্ত্রণ বিভাগ -->
+    <section id="pest" class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="fs-1 d-block mb-2">🐛</span>
+                <h2 class="fw-bold">কীটপতঙ্গ নিয়ন্ত্রণ কৌশল</h2>
+                <p class="text-muted mx-auto" style="max-width: 600px;">
+                    জৈবিক নিয়ন্ত্রণ, জৈব প্রতিকার এবং প্রতিরোধ কৌশলসহ সমন্বিত কীটপতঙ্গ ব্যবস্থাপনা কৌশল।
+                </p>
+            </div>
+
+            <!-- আইপিএম তথ্য -->
+            <div class="alert alert-success d-flex gap-3 mb-4">
+                <span class="fs-2">🌿</span>
+                <div>
+                    <h6 class="fw-bold mb-1">সমন্বিত কীটপতঙ্গ ব্যবস্থাপনা (আইপিএম)</h6>
+                    <p class="mb-0 small">আইপিএম জৈবিক নিয়ন্ত্রণ, বাসস্থান পরিবর্তন এবং প্রতিরোধী জাতের মাধ্যমে দীর্ঘমেয়াদী প্রতিরোধে মনোযোগ দেয়। রাসায়নিক কীটনাশক শুধুমাত্র শেষ উপায় হিসেবে ব্যবহার করা হয়।</p>
+                </div>
+            </div>
+
+            <!-- কীটপতঙ্গ অ্যাকর্ডিয়ন -->
+            <div class="accordion" id="pestAccordion">
+                <!-- জাব পোকা -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#pest1">
+                            <span class="pest-indicator bg-danger me-3"></span>
+                            <div>
+                                <strong>জাব পোকা (এফিড)</strong>
+                                <div class="mt-1">
+                                    <span class="badge bg-danger-subtle text-danger me-1">গম</span>
+                                    <span class="badge bg-danger-subtle text-danger me-1">টমেটো</span>
+                                    <span class="badge bg-danger-subtle text-danger">তুলা</span>
+                                </div>
+                            </div>
+                        </button>
+                    </h2>
+                    <div id="pest1" class="accordion-collapse collapse show" data-bs-parent="#pestAccordion">
+                        <div class="accordion-body">
+                            <p class="text-muted">ছোট রস চোষক পোকা যা নতুন বৃদ্ধিতে গুচ্ছবদ্ধ হয়। এরা দ্রুত বংশবৃদ্ধি করে এবং উদ্ভিদ ভাইরাস ছড়াতে পারে।</p>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="bg-danger-subtle p-3 rounded">
+                                        <h6 class="fw-bold text-danger">⚠️ লক্ষণসমূহ</h6>
+                                        <ul class="small mb-0">
+                                            <li>পাতা কুঁকড়ে যাওয়া ও হলুদ হওয়া</li>
+                                            <li>পাতায় আঠালো মধুরস জমা</li>
+                                            <li>গাছের বৃদ্ধি থেমে যাওয়া</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="bg-success-subtle p-3 rounded">
+                                        <h6 class="fw-bold text-success">🐞 জৈবিক নিয়ন্ত্রণ</h6>
+                                        <p class="small mb-0">লেডিবাগ, লেসউইং এবং পরজীবী বোলতা ছেড়ে দিন। উপকারী পোকার জন্য ফুলের সীমানা রোপণ করুন।</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ভুট্টার মাজরা পোকা -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#pest2">
+                            <span class="pest-indicator bg-warning me-3"></span>
+                            <div>
+                                <strong>ভুট্টার মাজরা পোকা</strong>
+                                <div class="mt-1">
+                                    <span class="badge bg-danger-subtle text-danger me-1">ভুট্টা</span>
+                                    <span class="badge bg-danger-subtle text-danger">জোয়ার</span>
+                                </div>
+                            </div>
+                        </button>
+                    </h2>
+                    <div id="pest2" class="accordion-collapse collapse" data-bs-parent="#pestAccordion">
+                        <div class="accordion-body">
+                            <p class="text-muted">লার্ভা যা ভুট্টার কাণ্ড ও মোচায় সুড়ঙ্গ করে, যার ফলে উল্লেখযোগ্য ফলন ক্ষতি হয়।</p>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="bg-danger-subtle p-3 rounded">
+                                        <h6 class="fw-bold text-danger">⚠️ লক্ষণসমূহ</h6>
+                                        <ul class="small mb-0">
+                                            <li>পাতায় ছোট ছিদ্র</li>
+                                            <li>ভাঙা ফুলদণ্ড ও বাঁকা কাণ্ড</li>
+                                            <li>কাণ্ডের ভেতরে সুড়ঙ্গ</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="bg-success-subtle p-3 rounded">
+                                        <h6 class="fw-bold text-success">🐞 জৈবিক নিয়ন্ত্রণ</h6>
+                                        <p class="small mb-0">ট্রাইকোগ্রামা বোলতা ছেড়ে দিন। প্রাথমিক লার্ভা পর্যায়ে বিটি স্প্রে প্রয়োগ করুন।</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- টমেটোর শিং পোকা -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#pest3">
+                            <span class="pest-indicator bg-success me-3"></span>
+                            <div>
+                                <strong>টমেটোর শিং পোকা (হর্নওয়ার্ম)</strong>
+                                <div class="mt-1">
+                                    <span class="badge bg-danger-subtle text-danger me-1">টমেটো</span>
+                                    <span class="badge bg-danger-subtle text-danger">মরিচ</span>
+                                </div>
+                            </div>
+                        </button>
+                    </h2>
+                    <div id="pest3" class="accordion-collapse collapse" data-bs-parent="#pestAccordion">
+                        <div class="accordion-body">
+                            <p class="text-muted">বড় সবুজ শুঁয়োপোকা যা দ্রুত টমেটো গাছের পাতা খেয়ে ফেলতে পারে।</p>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="bg-warning-subtle p-3 rounded">
+                                        <h6 class="fw-bold text-warning">🌿 জৈব প্রতিকার</h6>
+                                        <p class="small mb-0">হাতে শুঁয়োপোকা তুলে ফেলুন। বিটি স্প্রে প্রয়োগ করুন। নিম তেল বিতাড়ক হিসেবে ব্যবহার করুন।</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="bg-purple-subtle p-3 rounded">
+                                        <h6 class="fw-bold text-purple">🛡️ প্রতিরোধ</h6>
+                                        <p class="small mb-0">শরতে মাটি চাষ করুন। সঙ্গী ফসল হিসেবে তুলসি ও গাঁদা ফুল রোপণ করুন।</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- যোগাযোগ বিভাগ -->
+    <section id="contact" class="py-5 bg-white">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="fs-1 d-block mb-2">✉️</span>
+                <h2 class="fw-bold">কৃষি বিশেষজ্ঞদের সাথে যোগাযোগ</h2>
+                <p class="text-muted mx-auto" style="max-width: 600px;">
+                    আমাদের বিশেষজ্ঞ দলের কাছে জিজ্ঞাসা জমা দিন, পরামর্শ নিন বা অতিরিক্ত তথ্যের জন্য অনুরোধ করুন।
+                </p>
+            </div>
+
+            <div class="row g-4">
+                <!-- যোগাযোগ তথ্য -->
+                <div class="col-lg-4">
+                    <div class="bg-success text-white rounded p-4 mb-4">
+                        <h5 class="fw-bold mb-4">যোগাযোগ করুন</h5>
+                        <div class="d-flex gap-3 mb-3">
+                            <span class="bg-success-dark rounded p-2">📍</span>
+                            <div>
+                                <p class="fw-semibold mb-0 small">ঠিকানা</p>
+                                <p class="text-white-50 small mb-0">১২৩ ফার্ম রোড, গ্রিন ভ্যালি</p>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-3 mb-3">
+                            <span class="bg-success-dark rounded p-2">📞</span>
+                            <div>
+                                <p class="fw-semibold mb-0 small">ফোন</p>
+                                <p class="text-white-50 small mb-0">+৮৮০ ১৭XX-XXXXXX</p>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-3">
+                            <span class="bg-success-dark rounded p-2">📧</span>
+                            <div>
+                                <p class="fw-semibold mb-0 small">ইমেইল</p>
+                                <p class="text-white-50 small mb-0">info@krishihub.example.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- যোগাযোগ ফর্ম -->
+                <div class="col-lg-8">
+                    <div id="successMessage" class="alert alert-success d-none">
+                        <strong>✅ বার্তা পাঠানো হয়েছে!</strong> আমাদের বিশেষজ্ঞরা ১-২ কর্মদিবসের মধ্যে উত্তর দেবেন।
+                    </div>
+
+                    <form id="contactForm" class="bg-light border rounded p-4">
+                        <h5 class="fw-bold mb-3">আমাদের বার্তা পাঠান</h5>
+                        <div class="row g-3">
+                            <div class="col-sm-6">
+                                <label for="name" class="form-label small">পূর্ণ নাম <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="name" placeholder="আপনার নাম" required>
+                            </div>
+                            <div class="col-sm-6">
+                                <label for="email" class="form-label small">ইমেইল <span class="text-danger">*</span></label>
+                                <input type="email" class="form-control" id="email" placeholder="example@email.com" required>
+                            </div>
+                            <div class="col-12">
+                                <label for="subject" class="form-label small">বিষয় <span class="text-danger">*</span></label>
+                                <select class="form-select" id="subject" required>
+                                    <option value="">একটি বিষয় নির্বাচন করুন...</option>
+                                    <option value="general">সাধারণ জিজ্ঞাসা</option>
+                                    <option value="crop">ফসল সংক্রান্ত পরামর্শ</option>
+                                    <option value="pest">কীটপতঙ্গ নিয়ন্ত্রণ</option>
+                                    <option value="soil">মাটি পরীক্ষা</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label for="message" class="form-label small">বার্তা <span class="text-danger">*</span></label>
+                                <textarea class="form-control" id="message" rows="4" placeholder="আপনার প্রশ্ন বা সমস্যা বিস্তারিত লিখুন..." required></textarea>
+                            </div>
+                            <div class="col-12">
+                                <label for="attachment" class="form-label small">সংযুক্তি <span class="text-muted">(ঐচ্ছিক)</span></label>
+                                <div class="border border-2 border-dashed rounded p-3 text-center" id="dropZone">
+                                    <input type="file" class="d-none" id="attachment" accept="image/*,.pdf">
+                                    <label for="attachment" class="mb-0 cursor-pointer">
+                                        📎 <span id="fileLabel"><span class="text-success">আপলোড করতে ক্লিক করুন</span> ছবি বা ডকুমেন্ট</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-success btn-lg">📨 বার্তা পাঠান</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ফুটার -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-sm-6 col-lg-3">
+                    <h5 class="fw-bold mb-3">🌾 কৃষিহাব</h5>
+                    <p class="text-white-50 small">চাষের নির্দেশিকা, ফসলের বিবরণ এবং বিশেষজ্ঞ পরামর্শের জন্য আপনার সম্পূর্ণ সম্পদ।</p>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <h6 class="fw-bold mb-3">দ্রুত লিংক</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="#home" class="text-white-50 text-decoration-none">→ হোম</a></li>
+                        <li class="mb-2"><a href="#guides" class="text-white-50 text-decoration-none">→ চাষের নির্দেশিকা</a></li>
+                        <li class="mb-2"><a href="#crops" class="text-white-50 text-decoration-none">→ ফসলের বিবরণ</a></li>
+                        <li><a href="#contact" class="text-white-50 text-decoration-none">→ যোগাযোগ</a></li>
+                    </ul>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <h6 class="fw-bold mb-3">সম্পদসমূহ</h6>
+                    <ul class="list-unstyled small text-white-50">
+                        <li class="mb-2">📄 মাটি পরীক্ষা নির্দেশিকা</li>
+                        <li class="mb-2">📄 ফসল ক্যালেন্ডার</li>
+                        <li>📄 আবহাওয়া সরঞ্জাম</li>
+                    </ul>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <h6 class="fw-bold mb-3">যোগাযোগ</h6>
+                    <ul class="list-unstyled small text-white-50">
+                        <li class="mb-2">📍 ১২৩ ফার্ম রোড</li>
+                        <li class="mb-2">📞 +৮৮০ ১৭XX-XXXXXX</li>
+                        <li>📧 info@krishihub.example.com</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4 border-secondary">
+            <p class="text-center text-white-50 small mb-0">© ২০২৪ কৃষি তথ্য কেন্দ্র। সর্বস্বত্ব সংরক্ষিত। 🌱</p>
+        </div>
+    </footer>
+
+    <!-- উপরে যান বোতাম -->
+    <button id="backToTop" class="btn btn-success rounded-circle position-fixed bottom-0 end-0 m-4 d-none" style="width: 50px; height: 50px;">↑</button>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>

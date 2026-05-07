@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaTech Solutions — Software Agency</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #4F46E5;
+      --primary-dark: #3730A3;
+      --primary-light: #818CF8;
+      --accent: #06B6D4;
+      --dark: #0F172A;
+      --gray-900: #1E293B;
+      --gray-700: #334155;
+      --gray-500: #64748B;
+      --gray-300: #CBD5E1;
+      --gray-100: #F1F5F9;
+      --white: #FFFFFF;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--gray-700);
+      overflow-x: hidden;
+    }
+
+    /* ───── SCROLLBAR ───── */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--gray-100); }
+    ::-webkit-scrollbar-thumb { background: var(--primary-light); border-radius: 4px; }
+
+    /* ───── NAVBAR ───── */
+    .navbar {
+      padding: 1rem 0;
+      transition: all 0.35s ease;
+      background: transparent;
+    }
+    .navbar.scrolled {
+      background: rgba(255,255,255,0.97);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+      padding: 0.6rem 0;
+    }
+    .navbar-brand {
+      font-weight: 800;
+      font-size: 1.5rem;
+      color: var(--white) !important;
+      letter-spacing: -0.5px;
+    }
+    .navbar.scrolled .navbar-brand { color: var(--primary) !important; }
+    .navbar .nav-link {
+      color: rgba(255,255,255,0.85) !important;
+      font-weight: 500;
+      font-size: 0.95rem;
+      margin-left: 0.5rem;
+      transition: color 0.3s;
+    }
+    .navbar.scrolled .nav-link { color: var(--gray-700) !important; }
+    .navbar .nav-link:hover,
+    .navbar.scrolled .nav-link:hover { color: var(--primary) !important; }
+    .navbar .btn-nav {
+      background: var(--white);
+      color: var(--primary);
+      border: none;
+      padding: 0.45rem 1.4rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.3s;
+    }
+    .navbar.scrolled .btn-nav {
+      background: var(--primary);
+      color: var(--white);
+    }
+    .navbar .btn-nav:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(79,70,229,0.3); }
+    .navbar-toggler { border: none; color: var(--white); font-size: 1.4rem; }
+    .navbar.scrolled .navbar-toggler { color: var(--dark); }
+
+    /* ───── HERO ───── */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(135deg, var(--dark) 0%, var(--primary-dark) 50%, var(--primary) 100%);
+      overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -30%;
+      width: 80%;
+      height: 160%;
+      background: radial-gradient(circle, rgba(6,182,212,0.15) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.15);
+      backdrop-filter: blur(10px);
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+    .hero-title {
+      font-size: 3.5rem;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+      letter-spacing: -1px;
+    }
+    .hero-title span { color: var(--accent); }
+    .hero-subtitle {
+      font-size: 1.15rem;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.7;
+      max-width: 520px;
+      margin-bottom: 2rem;
+    }
+    .btn-primary-custom {
+      background: var(--primary);
+      color: var(--white);
+      border: none;
+      padding: 0.75rem 2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: all 0.3s;
+    }
+    .btn-primary-custom:hover {
+      background: var(--primary-dark);
+      color: var(--white);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(79,70,229,0.4);
+    }
+    .btn-outline-custom {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid rgba(255,255,255,0.3);
+      padding: 0.7rem 2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: all 0.3s;
+    }
+    .btn-outline-custom:hover {
+      background: rgba(255,255,255,0.1);
+      color: var(--white);
+      border-color: rgba(255,255,255,0.6);
+    }
+    .hero-stats { margin-top: 3rem; }
+    .stat-item h3 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 0.2rem;
+    }
+    .stat-item p {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.5);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .hero-image-wrapper {
+      position: relative;
+    }
+    .hero-image-wrapper img {
+      border-radius: 20px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+      width: 100%;
+      object-fit: cover;
+      max-height: 480px;
+    }
+    .floating-card {
+      position: absolute;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 14px;
+      padding: 1rem 1.2rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      animation: floatY 3s ease-in-out infinite;
+    }
+    .floating-card.card-1 { bottom: -20px; left: -20px; }
+    .floating-card.card-2 { top: 20px; right: -20px; animation-delay: 1.5s; }
+    .floating-card .icon-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: var(--white);
+    }
+    .floating-card h6 { font-size: 0.8rem; color: var(--gray-500); margin-bottom: 2px; }
+    .floating-card p { font-size: 0.95rem; font-weight: 700; color: var(--dark); margin: 0; }
+
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* ───── SECTION COMMONS ───── */
+    section { padding: 6rem 0; }
+    .section-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 1rem;
+      letter-spacing: -0.5px;
+    }
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--gray-500);
+      max-width: 580px;
+      line-height: 1.7;
+    }
+    .mx-auto-text { margin-left: auto; margin-right: auto; }
+
+    /* ───── ABOUT ───── */
+    #about { background: var(--white); }
+    .about-img {
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+    }
+    .about-img img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      border-radius: 20px;
+    }
+    .experience-badge {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      background: var(--primary);
+      color: var(--white);
+      border-radius: 14px;
+      padding: 1.2rem 1.5rem;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(79,70,229,0.4);
+    }
+    .experience-badge h3 { font-size: 2rem; font-weight: 800; margin-bottom: 0; }
+    .experience-badge p { font-size: 0.8rem; margin: 0; opacity: 0.9; }
+    .about-feature {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .about-feature .icon-box {
+      flex-shrink: 0;
+      width: 48px;
+      height: 48px;
+      background: rgba(79,70,229,0.1);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      font-size: 1.2rem;
+    }
+    .about-feature h5 { font-size: 1rem; font-weight: 700; color: var(--dark); margin-bottom: 0.3rem; }
+    .about-feature p { font-size: 0.9rem; color: var(--gray-500); margin: 0; }
+
+    /* ───── SERVICES ───── */
+    #services { background: var(--gray-100); }
+    .service-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 2rem;
+      height: 100%;
+      border: 1px solid transparent;
+      transition: all 0.35s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s ease;
+    }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+      border-color: rgba(79,70,229,0.1);
+    }
+    .service-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      color: var(--white);
+      margin-bottom: 1.2rem;
+    }
+    .service-card h5 { font-size: 1.15rem; font-weight: 700; color: var(--dark); margin-bottom: 0.7rem; }
+    .service-card p { font-size: 0.9rem; color: var(--gray-500); line-height: 1.7; }
+    .service-card .learn-more {
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      margin-top: 0.5rem;
+      transition: gap 0.3s;
+    }
+    .service-card .learn-more:hover { gap: 0.6rem; }
+
+    /* ───── PORTFOLIO ───── */
+    #portfolio { background: var(--white); }
+    .portfolio-card {
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      height: 280px;
+    }
+    .portfolio-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .portfolio-card:hover img { transform: scale(1.08); }
+    .portfolio-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15,23,42,0.9) 0%, transparent 60%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.5rem;
+      transition: all 0.3s;
+    }
+    .portfolio-overlay .tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.3rem;
+    }
+    .portfolio-overlay h5 { color: var(--white); font-weight: 700; font-size: 1.1rem; margin-bottom: 0; }
+
+    /* ───── TEAM ───── */
+    #team { background: var(--gray-100); }
+    .team-card {
+      text-align: center;
+      background: var(--white);
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      transition: all 0.35s ease;
+      height: 100%;
+    }
+    .team-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    }
+    .team-avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      margin: 0 auto 1rem;
+      overflow: hidden;
+      border: 3px solid var(--gray-100);
+    }
+    .team-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .team-card h5 { font-size: 1.05rem; font-weight: 700; color: var(--dark); margin-bottom: 0.2rem; }
+    .team-card .role { font-size: 0.85rem; color: var(--primary); font-weight: 600; margin-bottom: 0.8rem; }
+    .team-card p { font-size: 0.85rem; color: var(--gray-500); line-height: 1.6; margin-bottom: 1rem; }
+    .team-social a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--gray-100);
+      color: var(--gray-500);
+      margin: 0 0.2rem;
+      transition: all 0.3s;
+      text-decoration: none;
+    }
+    .team-social a:hover {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    /* ───── TESTIMONIALS ───── */
+    #testimonials { background: var(--dark); }
+    #testimonials .section-label { color: var(--accent); }
+    #testimonials .section-title { color: var(--white); }
+    #testimonials .section-subtitle { color: rgba(255,255,255,0.5); }
+    .testimonial-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 2rem;
+      height: 100%;
+    }
+    .testimonial-card .stars { color: #FBBF24; margin-bottom: 1rem; font-size: 0.9rem; }
+    .testimonial-card blockquote {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.8;
+      font-style: italic;
+      margin-bottom: 1.5rem;
+    }
+    .testimonial-card .client-info { display: flex; align-items: center; gap: 0.8rem; }
+    .testimonial-card .client-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .testimonial-card .client-info h6 { color: var(--white); font-weight: 600; margin-bottom: 0; font-size: 0.9rem; }
+    .testimonial-card .client-info small { color: rgba(255,255,255,0.4); font-size: 0.8rem; }
+
+    /* ───── CONTACT ───── */
+    #contact { background: var(--white); }
+    .contact-info-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .contact-info-card .icon-box {
+      flex-shrink: 0;
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+    .contact-info-card h6 { font-weight: 700; color: var(--dark); margin-bottom: 0.2rem; font-size: 0.95rem; }
+    .contact-info-card p { color: var(--gray-500); font-size: 0.9rem; margin: 0; }
+    .contact-form .form-control {
+      border: 2px solid var(--gray-300);
+      border-radius: 12px;
+      padding: 0.75rem 1rem;
+      font-size: 0.9rem;
+      font-family: 'Inter', sans-serif;
+      transition: border-color 0.3s;
+    }
+    .contact-form .form-control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79,70,229,0.1);
+    }
+    .contact-form .form-label {
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--dark);
+      margin-bottom: 0.4rem;
+    }
+    .btn-submit {
+      background: var(--primary);
+      color: var(--white);
+      border: none;
+      padding: 0.8rem 2.5rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: all 0.3s;
+      width: 100%;
+    }
+    .btn-submit:hover {
+      background: var(--primary-dark);
+      color: var(--white);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(79,70,229,0.4);
+    }
+
+    /* ───── FOOTER ───── */
+    footer {
+      background: var(--dark);
+      padding: 4rem 0 0;
+    }
+    .footer-brand { font-size: 1.4rem; font-weight: 800; color: var(--white); margin-bottom: 0.8rem; }
+    .footer-brand span { color: var(--accent); }
+    footer p { color: rgba(255,255,255,0.5); font-size: 0.9rem; line-height: 1.7; }
+    footer h6 { color: var(--white); font-weight: 700; font-size: 1rem; margin-bottom: 1rem; }
+    footer ul { list-style: none; padding: 0; }
+    footer ul li { margin-bottom: 0.6rem; }
+    footer ul li a {
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.3s;
+    }
+    footer ul li a:hover { color: var(--accent); }
+    .footer-social a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      color: rgba(255,255,255,0.6);
+      margin-right: 0.5rem;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    .footer-social a:hover {
+      background: var(--primary);
+      color: var(--white);
+    }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 1.5rem 0;
+      margin-top: 3rem;
+    }
+    .footer-bottom p { margin: 0; font-size: 0.85rem; }
+
+    /* ───── BACK TO TOP ───── */
+    #backToTop {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: var(--white);
+      border: none;
+      font-size: 1.2rem;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      box-shadow: 0 4px 15px rgba(79,70,229,0.4);
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+    #backToTop:hover { background: var(--primary-dark); transform: translateY(-3px); }
+    #backToTop.show { display: flex; }
+
+    /* ───── ANIMATIONS ───── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.7s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ───── RESPONSIVE ───── */
+    @media (max-width: 991px) {
+      .hero-title { font-size: 2.5rem; }
+      .section-title { font-size: 2rem; }
+      .hero-image-wrapper { margin-top: 3rem; }
+      .floating-card.card-1 { left: 10px; bottom: -10px; }
+      .floating-card.card-2 { right: 10px; top: 10px; }
+    }
+    @media (max-width: 767px) {
+      .hero-title { font-size: 2rem; }
+      section { padding: 4rem 0; }
+      .hero-stats { flex-wrap: wrap; gap: 1.5rem !important; }
+      .navbar-collapse {
+        background: var(--white);
+        border-radius: 12px;
+        padding: 1rem;
+        margin-top: 0.5rem;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      }
+      .navbar-collapse .nav-link { color: var(--gray-700) !important; }
+      .navbar-collapse .btn-nav { background: var(--primary); color: var(--white); }
+    }
+
+    /* Toast */
+    .toast-notification {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #10B981;
+      color: var(--white);
+      padding: 1rem 1.5rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      z-index: 9999;
+      box-shadow: 0 10px 30px rgba(16,185,129,0.3);
+      transform: translateX(120%);
+      transition: transform 0.4s ease;
+    }
+    .toast-notification.show { transform: translateX(0); }
+  </style>
+</head>
+<body>
+
+  <!-- ====== NAVBAR ====== -->
+  <nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+    <div class="container">
+      <a class="navbar-brand" href="#">Nova<span style="color: var(--accent)">Tech</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <i class="bi bi-list"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#hero">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="#portfolio">Portfolio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#team">Team</a></li>
+          <li class="nav-item"><a class="nav-link" href="#testimonials">Reviews</a></li>
+          <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+            <a class="btn btn-nav" href="#contact">Contact Us</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ====== HERO ====== -->
+  <section id="hero">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6">
+          <div class="hero-badge">
+            <i class="bi bi-lightning-charge-fill"></i>
+            <span>Trusted by 200+ Companies</span>
+          </div>
+          <h1 class="hero-title">We Build <span>Digital Products</span> That Drive Growth</h1>
+          <p class="hero-subtitle">We're a full-service software agency crafting beautiful, high-performance websites, apps, and digital experiences that help businesses thrive.</p>
+          <div class="d-flex gap-3 flex-wrap">
+            <a href="#services" class="btn btn-primary-custom">Our Services <i class="bi bi-arrow-right ms-1"></i></a>
+            <a href="#portfolio" class="btn btn-outline-custom"><i class="bi bi-play-circle me-1"></i> View Work</a>
+          </div>
+          <div class="hero-stats d-flex gap-4 mt-4">
+            <div class="stat-item">
+              <h3 id="counter1">0+</h3>
+              <p>Projects Done</p>
+            </div>
+            <div class="stat-item">
+              <h3 id="counter2">0+</h3>
+              <p>Happy Clients</p>
+            </div>
+            <div class="stat-item">
+              <h3 id="counter3">0+</h3>
+              <p>Team Members</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="hero-image-wrapper">
+            <img src="https://images.pexels.com/photos/7988218/pexels-photo-7988218.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" alt="Team collaborating on project">
+            <div class="floating-card card-1">
+              <div class="icon-circle" style="background:var(--primary)"><i class="bi bi-graph-up-arrow"></i></div>
+              <div>
+                <h6>Revenue Growth</h6>
+                <p>+147%</p>
+              </div>
+            </div>
+            <div class="floating-card card-2">
+              <div class="icon-circle" style="background:#10B981"><i class="bi bi-check-circle-fill"></i></div>
+              <div>
+                <h6>Success Rate</h6>
+                <p>99.8%</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== ABOUT ====== -->
+  <section id="about">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6 fade-up">
+          <div class="about-img">
+            <img src="https://images.pexels.com/photos/6804068/pexels-photo-6804068.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" alt="Our office">
+            <div class="experience-badge">
+              <h3>10+</h3>
+              <p>Years Experience</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6 fade-up">
+          <p class="section-label">About Us</p>
+          <h2 class="section-title">Passionate About Building Great Software</h2>
+          <p class="section-subtitle mb-4">We are NovaTech Solutions — a dedicated team of developers, designers, and strategists who believe technology should empower businesses, not complicate them.</p>
+          <div class="about-feature">
+            <div class="icon-box"><i class="bi bi-bullseye"></i></div>
+            <div>
+              <h5>Mission-Driven Approach</h5>
+              <p>Every project starts with understanding your goals and crafting solutions aligned to your vision.</p>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="icon-box"><i class="bi bi-shield-check"></i></div>
+            <div>
+              <h5>Quality & Reliability</h5>
+              <p>We follow industry best practices with rigorous testing to deliver robust, scalable products.</p>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="icon-box"><i class="bi bi-people-fill"></i></div>
+            <div>
+              <h5>Client-Centric Culture</h5>
+              <p>We maintain transparent communication and treat every client as a long-term partner.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== SERVICES ====== -->
+  <section id="services">
+    <div class="container">
+      <div class="text-center mb-5 fade-up">
+        <p class="section-label">What We Do</p>
+        <h2 class="section-title">Our Services</h2>
+        <p class="section-subtitle mx-auto-text">We deliver end-to-end digital solutions tailored to your business needs, from concept to launch and beyond.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6 fade-up">
+          <div class="service-card">
+            <div class="service-icon" style="background: linear-gradient(135deg, #4F46E5, #818CF8)">
+              <i class="bi bi-laptop"></i>
+            </div>
+            <h5>Web Development</h5>
+            <p>Custom responsive websites built with modern technologies for performance and scalability.</p>
+            <a href="#" class="learn-more">Learn More <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6 fade-up">
+          <div class="service-card">
+            <div class="service-icon" style="background: linear-gradient(135deg, #06B6D4, #67E8F9)">
+              <i class="bi bi-phone"></i>
+            </div>
+            <h5>Mobile Apps</h5>
+            <p>Native and cross-platform mobile applications that deliver seamless user experiences.</p>
+            <a href="#" class="learn-more">Learn More <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6 fade-up">
+          <div class="service-card">
+            <div class="service-icon" style="background: linear-gradient(135deg, #F59E0B, #FBBF24)">
+              <i class="bi bi-palette"></i>
+            </div>
+            <h5>UI/UX Design</h5>
+            <p>User-centered designs that are intuitive, accessible, and visually engaging.</p>
+            <a href="#" class="learn-more">Learn More <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6 fade-up">
+          <div class="service-card">
+            <div class="service-icon" style="background: linear-gradient(135deg, #10B981, #34D399)">
+              <i class="bi bi-cloud-arrow-up"></i>
+            </div>
+            <h5>Cloud Solutions</h5>
+            <p>Scalable cloud infrastructure and deployment strategies for optimal performance.</p>
+            <a href="#" class="learn-more">Learn More <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6 fade-up">
+          <div class="service-card">
+            <div class="service-icon" style="background: linear-gradient(135deg, #EF4444, #F87171)">
+              <i class="bi bi-bar-chart-line"></i>
+            </div>
+            <h5>Digital Marketing</h5>
+            <p>SEO, analytics, and data-driven strategies to boost your online visibility and growth.</p>
+            <a href="#" class="learn-more">Learn More <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6 fade-up">
+          <div class="service-card">
+            <div class="service-icon" style="background: linear-gradient(135deg, #8B5CF6, #A78BFA)">
+              <i class="bi bi-gear-wide-connected"></i>
+            </div>
+            <h5>Maintenance & Support</h5>
+            <p>Ongoing technical support, updates, and performance monitoring for your products.</p>
+            <a href="#" class="learn-more">Learn More <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== PORTFOLIO ====== -->
+  <section id="portfolio">
+    <div class="container">
+      <div class="text-center mb-5 fade-up">
+        <p class="section-label">Our Work</p>
+        <h2 class="section-title">Recent Projects</h2>
+        <p class="section-subtitle mx-auto-text">A selection of our latest work showcasing our expertise across industries.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6 fade-up">
+          <div class="portfolio-card">
+            <img src="https://images.pexels.com/photos/196644/pexels-photo-196644.jpeg?auto=compress&cs=tinysrgb&w=600" alt="E-commerce Platform">
+            <div class="portfolio-overlay">
+              <span class="tag">Web Development</span>
+              <h5>E-Commerce Platform</h5>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6 fade-up">
+          <div class="portfolio-card">
+            <img src="https://images.pexels.com/photos/607812/pexels-photo-607812.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Fitness App">
+            <div class="portfolio-overlay">
+              <span class="tag">Mobile App</span>
+              <h5>Fitness Tracking App</h5>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6 fade-up">
+          <div class="portfolio-card">
+            <img src="https://images.pexels.com/photos/590022/pexels-photo-590022.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Analytics Dashboard">
+            <div class="portfolio-overlay">
+              <span class="tag">Dashboard</span>
+              <h5>Analytics Dashboard</h5>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6 fade-up">
+          <div class="portfolio-card" style="height: 300px;">
+            <img src="https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?auto=compress&cs=tinysrgb&w=800" alt="SaaS Platform">
+            <div class="portfolio-overlay">
+              <span class="tag">SaaS Product</span>
+              <h5>Project Management Tool</h5>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6 fade-up">
+          <div class="portfolio-card" style="height: 300px;">
+            <img src="https://images.pexels.com/photos/6803554/pexels-photo-6803554.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" alt="Healthcare App">
+            <div class="portfolio-overlay">
+              <span class="tag">Healthcare</span>
+              <h5>Patient Management System</h5>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== TEAM ====== -->
+  <section id="team">
+    <div class="container">
+      <div class="text-center mb-5 fade-up">
+        <p class="section-label">Meet Our Team</p>
+        <h2 class="section-title">The People Behind NovaTech</h2>
+        <p class="section-subtitle mx-auto-text">A talented group of professionals dedicated to delivering excellence.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-3 col-md-6 fade-up">
+          <div class="team-card">
+            <div class="team-avatar">
+              <div style="width:100%;height:100%;background:linear-gradient(135deg,#4F46E5,#06B6D4);display:flex;align-items:center;justify-content:center;color:#fff;font-size:2rem;font-weight:800;">A</div>
+            </div>
+            <h5>Alex Morgan</h5>
+            <p class="role">CEO & Founder</p>
+            <p>Visionary leader with 12+ years in software development and business strategy.</p>
+            <div class="team-social">
+              <a href="#"><i class="bi bi-linkedin"></i></a>
+              <a href="#"><i class="bi bi-twitter-x"></i></a>
+              <a href="#"><i class="bi bi-github"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 fade-up">
+          <div class="team-card">
+            <div class="team-avatar">
+              <div style="width:100%;height:100%;background:linear-gradient(135deg,#06B6D4,#10B981);display:flex;align-items:center;justify-content:center;color:#fff;font-size:2rem;font-weight:800;">S</div>
+            </div>
+            <h5>Sarah Chen</h5>
+            <p class="role">Lead Designer</p>
+            <p>Award-winning designer passionate about creating beautiful user experiences.</p>
+            <div class="team-social">
+              <a href="#"><i class="bi bi-linkedin"></i></a>
+              <a href="#"><i class="bi bi-dribbble"></i></a>
+              <a href="#"><i class="bi bi-behance"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 fade-up">
+          <div class="team-card">
+            <div class="team-avatar">
+              <div style="width:100%;height:100%;background:linear-gradient(135deg,#F59E0B,#EF4444);display:flex;align-items:center;justify-content:center;color:#fff;font-size:2rem;font-weight:800;">M</div>
+            </div>
+            <h5>Marcus Johnson</h5>
+            <p class="role">Lead Developer</p>
+            <p>Full-stack expert specializing in scalable architectures and clean code.</p>
+            <div class="team-social">
+              <a href="#"><i class="bi bi-linkedin"></i></a>
+              <a href="#"><i class="bi bi-twitter-x"></i></a>
+              <a href="#"><i class="bi bi-github"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 fade-up">
+          <div class="team-card">
+            <div class="team-avatar">
+              <div style="width:100%;height:100%;background:linear-gradient(135deg,#8B5CF6,#EC4899);display:flex;align-items:center;justify-content:center;color:#fff;font-size:2rem;font-weight:800;">E</div>
+            </div>
+            <h5>Emily Rivera</h5>
+            <p class="role">Project Manager</p>
+            <p>Certified PMP with a talent for keeping projects on time and on budget.</p>
+            <div class="team-social">
+              <a href="#"><i class="bi bi-linkedin"></i></a>
+              <a href="#"><i class="bi bi-twitter-x"></i></a>
+              <a href="#"><i class="bi bi-envelope-fill"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== TESTIMONIALS ====== -->
+  <section id="testimonials">
+    <div class="container">
+      <div class="text-center mb-5 fade-up">
+        <p class="section-label">Testimonials</p>
+        <h2 class="section-title">What Our Clients Say</h2>
+        <p class="section-subtitle mx-auto-text">Don't just take our word for it — hear from the businesses we've helped transform.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6 fade-up">
+          <div class="testimonial-card">
+            <div class="stars">
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+            </div>
+            <blockquote>"NovaTech transformed our outdated website into a modern, high-converting platform. Our online sales increased by 200% within three months."</blockquote>
+            <div class="client-info">
+              <div class="client-avatar">JD</div>
+              <div>
+                <h6>James Davidson</h6>
+                <small>CEO, RetailMax</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6 fade-up">
+          <div class="testimonial-card">
+            <div class="stars">
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+            </div>
+            <blockquote>"Their mobile app development team is exceptional. They delivered on time, on budget, and exceeded every expectation we had."</blockquote>
+            <div class="client-info">
+              <div class="client-avatar" style="background:#10B981">LP</div>
+              <div>
+                <h6>Lisa Park</h6>
+                <small>CTO, HealthSync</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6 fade-up">
+          <div class="testimonial-card">
+            <div class="stars">
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-half"></i>
+            </div>
+            <blockquote>"Working with NovaTech has been a game-changer for our startup. Their strategic thinking and technical expertise are unmatched."</blockquote>
+            <div class="client-info">
+              <div class="client-avatar" style="background:#F59E0B">RK</div>
+              <div>
+                <h6>Robert Kim</h6>
+                <small>Founder, LaunchPad</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== CONTACT ====== -->
+  <section id="contact">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-5 fade-up">
+          <p class="section-label">Get In Touch</p>
+          <h2 class="section-title">Let's Start a Project Together</h2>
+          <p class="section-subtitle mb-4">Have an idea? We'd love to hear about it. Reach out to us and let's discuss how we can bring it to life.</p>
+
+          <div class="contact-info-card">
+            <div class="icon-box" style="background: rgba(79,70,229,0.1); color: var(--primary);">
+              <i class="bi bi-geo-alt-fill"></i>
+            </div>
+            <div>
+              <h6>Our Office</h6>
+              <p>123 Innovation Drive, Tech City, TC 10001</p>
+            </div>
+          </div>
+          <div class="contact-info-card">
+            <div class="icon-box" style="background: rgba(6,182,212,0.1); color: var(--accent);">
+              <i class="bi bi-envelope-fill"></i>
+            </div>
+            <div>
+              <h6>Email Us</h6>
+              <p>hello@novatech.com</p>
+            </div>
+          </div>
+          <div class="contact-info-card">
+            <div class="icon-box" style="background: rgba(16,185,129,0.1); color: #10B981;">
+              <i class="bi bi-telephone-fill"></i>
+            </div>
+            <div>
+              <h6>Call Us</h6>
+              <p>+1 (555) 123-4567</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-7 fade-up">
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Full Name *</label>
+                <input type="text" class="form-control" id="nameInput" placeholder="John Doe" required>
+                <div class="invalid-feedback">Please enter your name.</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Email Address *</label>
+                <input type="email" class="form-control" id="emailInput" placeholder="john@example.com" required>
+                <div class="invalid-feedback">Please enter a valid email.</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Phone Number</label>
+                <input type="tel" class="form-control" placeholder="+1 (555) 000-0000">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Subject *</label>
+                <select class="form-control" id="subjectInput" required>
+                  <option value="">Select a service</option>
+                  <option>Web Development</option>
+                  <option>Mobile App</option>
+                  <option>UI/UX Design</option>
+                  <option>Cloud Solutions</option>
+                  <option>Digital Marketing</option>
+                  <option>Other</option>
+                </select>
+                <div class="invalid-feedback">Please select a subject.</div>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Your Message *</label>
+                <textarea class="form-control" rows="5" id="messageInput" placeholder="Tell us about your project..." required></textarea>
+                <div class="invalid-feedback">Please enter your message.</div>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn btn-submit">
+                  <i class="bi bi-send-fill me-2"></i>Send Message
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== FOOTER ====== -->
+  <footer>
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="footer-brand">Nova<span>Tech</span></div>
+          <p>We build innovative digital solutions that drive business growth. Let's create something amazing together.</p>
+          <div class="footer-social mt-3">
+            <a href="#"><i class="bi bi-facebook"></i></a>
+            <a href="#"><i class="bi bi-twitter-x"></i></a>
+            <a href="#"><i class="bi bi-linkedin"></i></a>
+            <a href="#"><i class="bi bi-instagram"></i></a>
+            <a href="#"><i class="bi bi-github"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-4">
+          <h6>Company</h6>
+          <ul>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#team">Team</a></li>
+            <li><a href="#">Careers</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-4">
+          <h6>Services</h6>
+          <ul>
+            <li><a href="#">Web Development</a></li>
+            <li><a href="#">Mobile Apps</a></li>
+            <li><a href="#">UI/UX Design</a></li>
+            <li><a href="#">Cloud Solutions</a></li>
+            <li><a href="#">Support</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-4">
+          <h6>Resources</h6>
+          <ul>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Case Studies</a></li>
+            <li><a href="#">Documentation</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2">
+          <h6>Contact</h6>
+          <ul>
+            <li><a href="mailto:hello@novatech.com"><i class="bi bi-envelope me-1"></i> hello@novatech.com</a></li>
+            <li><a href="tel:+15551234567"><i class="bi bi-telephone me-1"></i> +1 (555) 123-4567</a></li>
+            <li><a href="#"><i class="bi bi-geo-alt me-1"></i> Tech City, TC</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom text-center">
+        <p>&copy; 2025 NovaTech Solutions. All rights reserved. | NSDA Web Design Label 3 Assessment</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button id="backToTop" title="Back to Top"><i class="bi bi-chevron-up"></i></button>
+
+  <!-- Toast -->
+  <div class="toast-notification" id="toast">
+    <i class="bi bi-check-circle-fill me-2"></i> Message sent successfully!
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // ───── NAVBAR SCROLL EFFECT ─────
+    const navbar = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // ───── SMOOTH SCROLL ─────
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          const offset = 70;
+          const position = target.getBoundingClientRect().top + window.scrollY - offset;
+          window.scrollTo({ top: position, behavior: 'smooth' });
+        }
+        // Close mobile menu
+        const navCollapse = document.getElementById('navMenu');
+        const bsCollapse = bootstrap.Collapse.getInstance(navCollapse);
+        if (bsCollapse) bsCollapse.hide();
+      });
+    });
+
+    // ───── ACTIVE NAV LINK ─────
+    const sections = document.querySelectorAll('section[id]');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 100;
+        if (scrollY >= sectionTop) current = section.getAttribute('id');
+      });
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + current) {
+          link.classList.add('active');
+          link.style.color = navbar.classList.contains('scrolled') ? 'var(--primary)' : '#fff';
+        }
+      });
+    });
+
+    // ───── COUNTER ANIMATION ─────
+    function animateCounter(elementId, target, suffix = '+') {
+      const el = document.getElementById(elementId);
+      let count = 0;
+      const increment = Math.ceil(target / 60);
+      const timer = setInterval(() => {
+        count += increment;
+        if (count >= target) {
+          count = target;
+          clearInterval(timer);
+        }
+        el.textContent = count + suffix;
+      }, 30);
+    }
+
+    let countersStarted = false;
+    const heroObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !countersStarted) {
+          countersStarted = true;
+          animateCounter('counter1', 350);
+          animateCounter('counter2', 200);
+          animateCounter('counter3', 45);
+        }
+      });
+    }, { threshold: 0.3 });
+    heroObserver.observe(document.getElementById('hero'));
+
+    // ───── SCROLL ANIMATIONS ─────
+    const fadeObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    document.querySelectorAll('.fade-up').forEach(el => fadeObserver.observe(el));
+
+    // ───── BACK TO TOP ─────
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 400) {
+        backToTop.classList.add('show');
+      } else {
+        backToTop.classList.remove('show');
+      }
+    });
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // ───── CONTACT FORM ─────
+    const contactForm = document.getElementById('contactForm');
+    contactForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      
+      // Bootstrap validation
+      if (!contactForm.checkValidity()) {
+        e.stopPropagation();
+        contactForm.classList.add('was-validated');
+        return;
+      }
+
+      // Simulate submission
+      const btn = contactForm.querySelector('.btn-submit');
+      const originalText = btn.innerHTML;
+      btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Sending...';
+      btn.disabled = true;
+
+      setTimeout(() => {
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+        contactForm.reset();
+        contactForm.classList.remove('was-validated');
+
+        // Show toast
+        const toast = document.getElementById('toast');
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 3500);
+      }, 1500);
+    });
+  </script>
+
+</body>
+</html>

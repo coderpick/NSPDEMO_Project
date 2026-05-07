@@ -1,0 +1,85 @@
+/* Agricultural Hub Global Styles */
+:root {
+    --primary-green: #2e7d32;
+    --light-green: #e8f5e9;
+    --accent-orange: #f57c00;
+    --dark-text: #1b5e20;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f1f8e9;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+}
+
+/* Header & Navbar */
+header {
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 80px 0;
+}
+
+.navbar {
+    background-color: var(--primary-green) !important;
+}
+
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+/* Cards */
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+}
+
+.card-title {
+    color: var(--dark-text);
+    font-weight: bold;
+}
+
+/* Section titles */
+.section-title {
+    color: var(--primary-green);
+    border-bottom: 3px solid var(--accent-orange);
+    display: inline-block;
+    padding-bottom: 5px;
+    margin-bottom: 30px;
+}
+
+/* Footer */
+footer {
+    background-color: var(--primary-green);
+    color: white;
+    padding: 40px 0;
+}
+
+.btn-primary {
+    background-color: var(--primary-green);
+    border: none;
+}
+
+.btn-primary:hover {
+    background-color: #1b5e20;
+}
+
+.bg-light-green {
+    background-color: var(--light-green);
+}

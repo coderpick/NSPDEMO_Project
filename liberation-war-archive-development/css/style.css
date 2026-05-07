@@ -1,0 +1,431 @@
+/* ===================================================
+   Liberation War Archive - Stylesheet
+   Static Version with Bootstrap 5
+   =================================================== */
+
+/* ===== CSS Variables ===== */
+:root {
+    --color-primary: #1a5632;
+    --color-primary-dark: #0e3b20;
+    --color-primary-light: #2d7a4a;
+    --color-accent: #c0392b;
+    --color-gold: #d4a017;
+    --color-gold-light: #f0c040;
+    --color-dark: #1a1a2e;
+    --color-text: #2c3e50;
+    --color-text-light: #6b7b8d;
+    --color-bg: #faf8f5;
+    --color-bg-alt: #f0ece4;
+    --color-white: #ffffff;
+    --color-border: #d5cfc3;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+    --shadow-lg: 0 8px 30px rgba(0,0,0,0.12);
+    --transition: all 0.3s ease;
+}
+
+/* ===== Base Styles ===== */
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    line-height: 1.7;
+    font-size: 16px;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: var(--color-dark);
+}
+
+.text-accent { color: var(--color-accent) !important; }
+.bg-primary-dark { background-color: var(--color-primary-dark) !important; }
+
+/* ===== Navigation ===== */
+.navbar {
+    background: var(--color-dark);
+    padding: 0.8rem 0;
+    transition: var(--transition);
+}
+
+.navbar-brand {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.navbar-brand svg {
+    width: 28px;
+    height: 28px;
+    stroke: var(--color-gold);
+}
+
+.nav-link-item {
+    color: #bbb !important;
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 0.5rem 1.2rem !important;
+    transition: var(--transition);
+    border-bottom: 2px solid transparent;
+}
+
+.nav-link-item:hover, .nav-link-item.active {
+    color: var(--color-white) !important;
+    border-bottom-color: var(--color-gold);
+}
+
+/* ===== Hero ===== */
+.hero {
+    position: relative;
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    color: white;
+    overflow: hidden;
+    background: var(--color-dark);
+}
+
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.3) saturate(0.8);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+}
+
+.hero-year {
+    font-size: 5rem;
+    font-weight: 900;
+    color: var(--color-gold);
+    opacity: 0.2;
+    letter-spacing: 10px;
+    line-height: 1;
+    margin-bottom: 0;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    color: white;
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    color: var(--color-gold-light);
+    font-style: italic;
+    margin-bottom: 1.5rem;
+}
+
+/* ===== Buttons ===== */
+.btn-primary {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    padding: 0.8rem 2rem;
+    font-weight: 600;
+}
+
+.btn-primary:hover {
+    background-color: var(--color-primary-light);
+    border-color: var(--color-primary-light);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-outline-gold {
+    color: var(--color-gold);
+    border-color: var(--color-gold);
+    padding: 0.8rem 2rem;
+    font-weight: 600;
+}
+
+.btn-outline-gold:hover {
+    background-color: var(--color-gold);
+    color: var(--color-dark);
+    transform: translateY(-2px);
+}
+
+/* ===== Stats ===== */
+.stats-bar {
+    background: var(--color-primary);
+    padding: 3rem 0;
+    color: white;
+    margin-top: -2px;
+}
+
+.stat-item h3 {
+    font-size: 2.5rem;
+    color: var(--color-gold);
+    margin-bottom: 0.2rem;
+}
+
+.stat-item p {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #b8d4c5;
+    margin-bottom: 0;
+}
+
+/* ===== Section Styling ===== */
+.section-padding { padding: 5rem 0; }
+.bg-alt { background-color: var(--color-bg-alt); }
+
+.section-header h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    position: relative;
+    padding-bottom: 1rem;
+}
+
+.section-header h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: var(--color-gold);
+}
+
+/* ===== Cards ===== */
+.card-tag {
+    background: var(--color-bg-alt);
+    color: var(--color-primary);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 0.2rem 0.8rem;
+    border-radius: 3px;
+}
+
+.document-card-img-wrapper {
+    width: 180px;
+    min-height: 200px;
+    overflow: hidden;
+}
+
+@media (max-width: 767px) {
+    .document-card-img-wrapper {
+        width: 100%;
+        height: 200px;
+    }
+}
+
+.document-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.document-card:hover .document-card-img {
+    transform: scale(1.05);
+}
+
+.interview-card .play-btn-overlay {
+    width: 60px;
+    height: 60px;
+    background: rgba(26,86,50,0.9);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+    border: none;
+}
+
+.interview-card:hover .play-btn-overlay {
+    background: var(--color-primary);
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+/* ===== Timeline ===== */
+.timeline {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 100%;
+    background: var(--color-border);
+}
+
+.timeline-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 2rem;
+}
+
+.timeline-item:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 16px;
+    background: var(--color-primary);
+    border-radius: 50%;
+    z-index: 1;
+    border: 3px solid var(--color-white);
+}
+
+.timeline-content {
+    width: 45%;
+    background: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--color-border);
+}
+
+@media (max-width: 767px) {
+    .timeline::before { left: 20px; }
+    .timeline-dot { left: 20px; }
+    .timeline-item, .timeline-item:nth-child(even) { flex-direction: row; padding-left: 50px; }
+    .timeline-content { width: 100%; }
+}
+
+/* ===== Gallery ===== */
+.gallery-item {
+    cursor: pointer;
+}
+
+.gallery-item-overlay {
+    background: linear-gradient(transparent, rgba(0,0,0,0.8));
+    transform: translateY(100%);
+    transition: var(--transition);
+}
+
+.gallery-item:hover .gallery-item-overlay {
+    transform: translateY(0);
+}
+
+.gallery-item img {
+    transition: var(--transition);
+}
+
+.gallery-item:hover img {
+    transform: scale(1.08);
+}
+
+/* ===== Lightbox ===== */
+#lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.95);
+    z-index: 3000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 2rem;
+}
+
+#lightbox.active { display: flex; }
+
+.lightbox-close {
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+    color: white;
+    font-size: 2rem;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.lightbox-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: white;
+    font-size: 3rem;
+    cursor: pointer;
+    padding: 1rem;
+    user-select: none;
+}
+
+.lightbox-prev { left: 1rem; }
+.lightbox-next { right: 1rem; }
+
+/* ===== Footer ===== */
+.footer {
+    background: var(--color-dark);
+    color: #aaa;
+    padding-top: 4rem;
+}
+
+.footer h4 {
+    color: white;
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    padding-bottom: 0.5rem;
+}
+
+.footer h4::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 30px;
+    height: 2px;
+    background: var(--color-gold);
+}
+
+.footer-link {
+    color: #aaa;
+    text-decoration: none;
+    transition: var(--transition);
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.footer-link:hover {
+    color: var(--color-gold);
+    padding-left: 5px;
+}
+
+/* ===== Modals ===== */
+.modal-content {
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.modal-header {
+    background: var(--color-dark);
+    color: white;
+    border: none;
+}
+
+.modal-header .btn-close {
+    filter: invert(1);
+}

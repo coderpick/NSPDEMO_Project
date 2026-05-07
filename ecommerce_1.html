@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechVault — Premium Electronic Gadgets</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --accent: #f59e0b;
+            --dark: #0f172a;
+            --gray: #64748b;
+            --light: #f8fafc;
+            --border: #e2e8f0;
+            --success: #10b981;
+            --danger: #ef4444;
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family:'Inter',sans-serif; color:var(--dark); background:#fff; overflow-x:hidden; }
+
+        /* === PAGES === */
+        .page { display:none; }
+        .page.active { display:block; }
+
+        /* === TOP BAR === */
+        .top-bar { background:var(--dark); color:#fff; font-size:.8rem; padding:6px 0; }
+        .top-bar a { color:#cbd5e1; text-decoration:none; }
+        .top-bar a:hover { color:var(--accent); }
+
+        /* === NAVBAR === */
+        .navbar { background:#fff; box-shadow:0 1px 10px rgba(0,0,0,.06); padding:12px 0; position:sticky; top:0; z-index:1050; }
+        .navbar-brand { font-weight:800; font-size:1.6rem; color:var(--primary)!important; cursor:pointer; }
+        .navbar-brand i { color:var(--accent); }
+        .nav-link { font-weight:500; color:var(--dark)!important; margin:0 4px; transition:color .2s; cursor:pointer; }
+        .nav-link:hover,.nav-link.active { color:var(--primary)!important; }
+        .search-box { position:relative; max-width:320px; }
+        .search-box input { border-radius:50px; padding:8px 20px 8px 42px; border:2px solid var(--border); font-size:.9rem; transition:border .2s; }
+        .search-box input:focus { border-color:var(--primary); box-shadow:0 0 0 3px rgba(37,99,235,.1); outline:none; }
+        .search-box .bi-search { position:absolute; left:16px; top:50%; transform:translateY(-50%); color:var(--gray); }
+        .nav-icon-btn { position:relative; background:none; border:2px solid var(--border); border-radius:50px; padding:8px 14px; cursor:pointer; transition:all .2s; font-weight:500; color:var(--dark); text-decoration:none; }
+        .nav-icon-btn:hover { border-color:var(--primary); color:var(--primary); }
+        .cart-badge { position:absolute; top:-6px; right:-6px; background:var(--primary); color:#fff; border-radius:50%; width:22px; height:22px; font-size:.7rem; font-weight:700; display:flex; align-items:center; justify-content:center; }
+
+        /* === HERO === */
+        .hero { background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 50%,#2563eb 100%); min-height:520px; display:flex; align-items:center; position:relative; overflow:hidden; }
+        .hero::after { content:''; position:absolute; right:-60px; top:-60px; width:450px; height:450px; border-radius:50%; background:rgba(245,158,11,.08); }
+        .hero-title { font-size:3rem; font-weight:800; color:#fff; line-height:1.15; }
+        .hero-title span { color:var(--accent); }
+        .hero-text { color:#94a3b8; font-size:1.1rem; margin:20px 0 30px; }
+        .hero-img { max-width:100%; border-radius:16px; box-shadow:0 20px 60px rgba(0,0,0,.3); }
+        .hero-stats { display:flex; gap:40px; margin-top:40px; }
+        .hero-stat h3 { color:var(--accent); font-size:1.6rem; font-weight:800; }
+        .hero-stat p { color:#94a3b8; font-size:.85rem; margin:0; }
+
+        /* === BUTTONS === */
+        .btn-primary-custom { background:var(--primary); color:#fff; border:none; padding:12px 32px; border-radius:50px; font-weight:600; font-size:1rem; transition:all .3s; text-decoration:none; display:inline-block; cursor:pointer; }
+        .btn-primary-custom:hover { background:var(--primary-dark); transform:translateY(-2px); box-shadow:0 8px 24px rgba(37,99,235,.3); color:#fff; }
+        .btn-outline-custom { background:transparent; color:#fff; border:2px solid rgba(255,255,255,.3); padding:12px 32px; border-radius:50px; font-weight:600; font-size:1rem; transition:all .3s; text-decoration:none; display:inline-block; cursor:pointer; }
+        .btn-outline-custom:hover { border-color:#fff; background:rgba(255,255,255,.1); color:#fff; }
+
+        /* === SECTIONS === */
+        .section-title { font-weight:800; font-size:2rem; margin-bottom:8px; }
+        .section-subtitle { color:var(--gray); font-size:1rem; margin-bottom:40px; }
+
+        /* === CATEGORY CARD === */
+        .category-card { text-align:center; padding:30px 20px; border-radius:16px; background:var(--light); border:2px solid transparent; transition:all .3s; cursor:pointer; text-decoration:none; color:var(--dark); }
+        .category-card:hover { border-color:var(--primary); transform:translateY(-4px); box-shadow:0 12px 30px rgba(37,99,235,.1); color:var(--primary); }
+        .category-card .icon-wrap { width:70px; height:70px; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center; margin:0 auto 16px; font-size:1.6rem; color:var(--primary); box-shadow:0 4px 12px rgba(0,0,0,.06); }
+        .category-card h6 { font-weight:600; margin-bottom:4px; }
+        .category-card small { color:var(--gray); font-size:.8rem; }
+
+        /* === PRODUCT CARD === */
+        .product-card { border:1px solid var(--border); border-radius:16px; overflow:hidden; transition:all .3s; background:#fff; height:100%; }
+        .product-card:hover { transform:translateY(-6px); box-shadow:0 16px 40px rgba(0,0,0,.1); }
+        .product-img-wrap { position:relative; overflow:hidden; background:var(--light); height:220px; cursor:pointer; }
+        .product-img-wrap img { width:100%; height:100%; object-fit:cover; transition:transform .4s; }
+        .product-card:hover .product-img-wrap img { transform:scale(1.05); }
+        .product-badge { position:absolute; top:12px; left:12px; background:var(--primary); color:#fff; padding:4px 12px; border-radius:50px; font-size:.75rem; font-weight:600; }
+        .product-badge.sale { background:#ef4444; }
+        .product-badge.new { background:#10b981; }
+        .product-wishlist { position:absolute; top:12px; right:12px; width:36px; height:36px; border-radius:50%; background:#fff; border:none; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:all .2s; box-shadow:0 2px 8px rgba(0,0,0,.1); }
+        .product-wishlist:hover { color:#ef4444; transform:scale(1.1); }
+        .product-wishlist.active { color:#ef4444; }
+        .product-info { padding:20px; }
+        .product-category-label { color:var(--gray); font-size:.8rem; font-weight:500; text-transform:uppercase; letter-spacing:.5px; }
+        .product-name { font-weight:600; font-size:1rem; margin:6px 0; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+        .product-rating { color:var(--accent); font-size:.85rem; }
+        .product-rating span { color:var(--gray); font-size:.8rem; }
+        .product-price { font-size:1.25rem; font-weight:700; color:var(--primary); margin-top:8px; }
+        .product-price .old-price { color:var(--gray); text-decoration:line-through; font-size:.9rem; font-weight:400; margin-left:8px; }
+        .btn-add-cart { width:100%; background:var(--dark); color:#fff; border:none; padding:10px; border-radius:10px; font-weight:600; font-size:.9rem; margin-top:12px; transition:all .2s; cursor:pointer; }
+        .btn-add-cart:hover { background:var(--primary); }
+
+        /* === PROMO === */
+        .promo-banner { background:linear-gradient(135deg,#1e3a5f 0%,#2563eb 100%); border-radius:20px; padding:60px; color:#fff; position:relative; overflow:hidden; }
+        .promo-banner::before { content:''; position:absolute; right:-80px; bottom:-80px; width:300px; height:300px; border-radius:50%; background:rgba(245,158,11,.15); }
+        .promo-banner h2 { font-weight:800; font-size:2.2rem; }
+        .promo-banner .discount { color:var(--accent); font-size:3rem; font-weight:800; }
+
+        /* === FEATURES === */
+        .feature-card { text-align:center; padding:30px 20px; }
+        .feature-icon { width:64px; height:64px; border-radius:16px; background:rgba(37,99,235,.08); display:flex; align-items:center; justify-content:center; margin:0 auto 16px; font-size:1.5rem; color:var(--primary); }
+        .feature-card h6 { font-weight:700; }
+        .feature-card p { color:var(--gray); font-size:.9rem; margin:0; }
+
+        /* === TESTIMONIALS === */
+        .testimonial-card { background:var(--light); border-radius:16px; padding:30px; height:100%; }
+        .testimonial-card .stars { color:var(--accent); margin-bottom:12px; }
+        .testimonial-card p { color:var(--gray); font-style:italic; }
+        .testimonial-card .author { font-weight:600; margin-top:16px; }
+        .testimonial-card .role { color:var(--gray); font-size:.85rem; }
+
+        /* === NEWSLETTER === */
+        .newsletter { background:var(--dark); color:#fff; }
+        .newsletter input { border-radius:50px; padding:14px 24px; border:none; font-size:1rem; }
+        .newsletter .btn { border-radius:50px; padding:14px 30px; font-weight:600; }
+
+        /* === FOOTER === */
+        footer { background:#0b1120; color:#94a3b8; padding:60px 0 0; }
+        footer h6 { color:#fff; font-weight:700; margin-bottom:20px; font-size:1rem; }
+        footer a { color:#94a3b8; text-decoration:none; font-size:.9rem; transition:color .2s; cursor:pointer; }
+        footer a:hover { color:var(--accent); }
+        footer ul { list-style:none; padding:0; }
+        footer ul li { margin-bottom:10px; }
+        .footer-bottom { border-top:1px solid #1e293b; padding:20px 0; margin-top:40px; font-size:.85rem; }
+        .social-links a { width:40px; height:40px; border-radius:50%; background:#1e293b; display:inline-flex; align-items:center; justify-content:center; margin-right:8px; font-size:1rem; transition:all .2s; }
+        .social-links a:hover { background:var(--primary); color:#fff; }
+
+        /* === TOAST === */
+        .toast-container { position:fixed; bottom:24px; right:24px; z-index:9999; }
+
+        /* === BACK TO TOP === */
+        .back-to-top { position:fixed; bottom:30px; left:30px; width:44px; height:44px; border-radius:50%; background:var(--primary); color:#fff; border:none; display:flex; align-items:center; justify-content:center; font-size:1.2rem; cursor:pointer; opacity:0; visibility:hidden; transition:all .3s; box-shadow:0 4px 16px rgba(37,99,235,.3); z-index:999; }
+        .back-to-top.show { opacity:1; visibility:visible; }
+        .back-to-top:hover { transform:translateY(-3px); }
+
+        /* === BREADCRUMB === */
+        .breadcrumb-custom { background:var(--light); padding:16px 0; border-bottom:1px solid var(--border); }
+        .breadcrumb-custom .breadcrumb { margin:0; }
+        .breadcrumb-custom .breadcrumb-item a { color:var(--primary); text-decoration:none; cursor:pointer; }
+        .breadcrumb-custom .breadcrumb-item.active { color:var(--gray); }
+
+        /* === PRODUCT DETAIL === */
+        .detail-gallery { position:relative; }
+        .detail-main-img { width:100%; height:450px; object-fit:cover; border-radius:16px; background:var(--light); }
+        .detail-thumbs { display:flex; gap:10px; margin-top:12px; }
+        .detail-thumbs img { width:80px; height:80px; object-fit:cover; border-radius:10px; border:2px solid var(--border); cursor:pointer; transition:border .2s; }
+        .detail-thumbs img:hover,.detail-thumbs img.active { border-color:var(--primary); }
+        .detail-specs { background:var(--light); border-radius:12px; padding:20px; }
+        .detail-specs table td { padding:8px 12px; font-size:.9rem; }
+        .detail-specs table td:first-child { font-weight:600; color:var(--dark); width:40%; }
+        .detail-specs table td:last-child { color:var(--gray); }
+        .detail-tabs .nav-link { color:var(--dark); font-weight:600; border:none; padding:12px 24px; }
+        .detail-tabs .nav-link.active { color:var(--primary); border-bottom:3px solid var(--primary); }
+        .qty-input { display:flex; align-items:center; gap:0; border:2px solid var(--border); border-radius:10px; overflow:hidden; }
+        .qty-input button { width:40px; height:42px; border:none; background:#fff; font-size:1.1rem; font-weight:600; cursor:pointer; transition:background .2s; }
+        .qty-input button:hover { background:var(--light); }
+        .qty-input input { width:50px; height:42px; text-align:center; border:none; border-left:1px solid var(--border); border-right:1px solid var(--border); font-weight:600; font-size:1rem; outline:none; }
+
+        /* === CART PAGE === */
+        .cart-table { border-radius:16px; overflow:hidden; }
+        .cart-table thead { background:var(--dark); color:#fff; }
+        .cart-table thead th { font-weight:600; padding:14px 16px; font-size:.9rem; border:none; }
+        .cart-table tbody td { padding:16px; vertical-align:middle; border-color:var(--border); }
+        .cart-table .product-thumb { width:70px; height:70px; object-fit:cover; border-radius:10px; }
+        .cart-summary { background:var(--light); border-radius:16px; padding:30px; border:1px solid var(--border); }
+        .cart-summary h5 { font-weight:700; margin-bottom:20px; }
+        .cart-summary .summary-row { display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--border); }
+        .cart-summary .summary-row:last-of-type { border:none; }
+        .cart-summary .summary-total { font-size:1.3rem; font-weight:800; color:var(--primary); }
+
+        /* === CHECKOUT PAGE === */
+        .checkout-section { background:#fff; border:1px solid var(--border); border-radius:16px; padding:30px; margin-bottom:20px; }
+        .checkout-section h5 { font-weight:700; margin-bottom:20px; padding-bottom:12px; border-bottom:1px solid var(--border); }
+        .checkout-section h5 i { color:var(--primary); }
+        .payment-option { border:2px solid var(--border); border-radius:12px; padding:16px; cursor:pointer; transition:all .2s; }
+        .payment-option:hover,.payment-option.active { border-color:var(--primary); background:rgba(37,99,235,.03); }
+        .payment-option input[type="radio"] { accent-color:var(--primary); }
+        .order-summary-card { background:var(--light); border:1px solid var(--border); border-radius:16px; padding:30px; position:sticky; top:100px; }
+        .order-item { display:flex; gap:12px; padding:12px 0; border-bottom:1px solid var(--border); align-items:center; }
+        .order-item img { width:55px; height:55px; object-fit:cover; border-radius:8px; }
+        .order-item-info { flex:1; }
+        .order-item-name { font-weight:600; font-size:.85rem; }
+        .order-item-price { font-weight:700; color:var(--primary); font-size:.9rem; }
+
+        /* === LOGIN PAGE === */
+        .auth-page { min-height:80vh; display:flex; align-items:center; background:linear-gradient(135deg,#f0f4ff 0%,#e0e7ff 100%); }
+        .auth-card { background:#fff; border-radius:20px; box-shadow:0 20px 60px rgba(0,0,0,.08); overflow:hidden; max-width:960px; margin:0 auto; }
+        .auth-sidebar { background:linear-gradient(135deg,#0f172a,#2563eb); padding:50px 40px; color:#fff; display:flex; flex-direction:column; justify-content:center; }
+        .auth-sidebar h2 { font-weight:800; font-size:2rem; margin-bottom:16px; }
+        .auth-sidebar p { color:#94a3b8; line-height:1.7; }
+        .auth-form { padding:50px 40px; }
+        .auth-form h3 { font-weight:800; margin-bottom:8px; }
+        .auth-form .subtitle { color:var(--gray); margin-bottom:30px; }
+        .form-floating label { color:var(--gray); }
+        .form-floating .form-control { border-radius:12px; border:2px solid var(--border); padding:16px; height:56px; }
+        .form-floating .form-control:focus { border-color:var(--primary); box-shadow:0 0 0 3px rgba(37,99,235,.1); }
+        .auth-divider { display:flex; align-items:center; gap:16px; margin:24px 0; color:var(--gray); font-size:.85rem; }
+        .auth-divider::before,.auth-divider::after { content:''; flex:1; height:1px; background:var(--border); }
+        .social-auth-btn { width:100%; padding:12px; border:2px solid var(--border); border-radius:12px; background:#fff; font-weight:500; cursor:pointer; transition:all .2s; display:flex; align-items:center; justify-content:center; gap:10px; }
+        .social-auth-btn:hover { border-color:var(--primary); background:rgba(37,99,235,.03); }
+        .password-toggle { position:absolute; right:16px; top:50%; transform:translateY(-50%); background:none; border:none; color:var(--gray); cursor:pointer; z-index:5; }
+
+        /* === PAGE HEADER === */
+        .page-header { background:linear-gradient(135deg,#0f172a,#1e3a5f); padding:50px 0; color:#fff; }
+        .page-header h1 { font-weight:800; font-size:2.2rem; }
+        .page-header p { color:#94a3b8; }
+
+        /* === PRODUCT LIST SIDEBAR === */
+        .filter-sidebar { background:#fff; border:1px solid var(--border); border-radius:16px; padding:24px; position:sticky; top:90px; }
+        .filter-sidebar h6 { font-weight:700; margin-bottom:12px; font-size:.95rem; }
+        .filter-sidebar .form-check { margin-bottom:8px; }
+        .filter-sidebar .form-check-label { font-size:.9rem; color:var(--gray); }
+        .filter-sidebar .form-check-input:checked { background-color:var(--primary); border-color:var(--primary); }
+        .price-range { accent-color:var(--primary); width:100%; }
+
+        /* === ANIMATIONS === */
+        .fade-up { opacity:0; transform:translateY(30px); transition:all .6s ease; }
+        .fade-up.visible { opacity:1; transform:translateY(0); }
+
+        /* === RESPONSIVE === */
+        @media(max-width:768px){
+            .hero-title{font-size:2rem} .hero-stats{gap:20px} .hero-stat h3{font-size:1.2rem}
+            .promo-banner{padding:30px} .promo-banner h2{font-size:1.5rem} .promo-banner .discount{font-size:2rem}
+            .section-title{font-size:1.5rem} .auth-sidebar{display:none} .auth-form{padding:30px 24px}
+            .detail-main-img{height:300px} .page-header h1{font-size:1.6rem}
+        }
+
+        /* === Stepper for checkout === */
+        .checkout-steps { display:flex; justify-content:center; gap:0; margin-bottom:30px; }
+        .checkout-step { display:flex; align-items:center; gap:8px; padding:10px 20px; font-weight:600; font-size:.9rem; color:var(--gray); position:relative; }
+        .checkout-step .step-num { width:32px; height:32px; border-radius:50%; background:var(--border); color:var(--gray); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.85rem; }
+        .checkout-step.active .step-num { background:var(--primary); color:#fff; }
+        .checkout-step.active { color:var(--primary); }
+        .checkout-step.done .step-num { background:var(--success); color:#fff; }
+        .checkout-step.done { color:var(--success); }
+        .step-line { width:40px; height:2px; background:var(--border); align-self:center; }
+        .step-line.active { background:var(--primary); }
+
+        /* === Success Modal === */
+        .success-check { width:80px; height:80px; border-radius:50%; background:rgba(16,185,129,.1); display:flex; align-items:center; justify-content:center; margin:0 auto 20px; }
+        .success-check i { font-size:2.5rem; color:var(--success); }
+    </style>
+</head>
+<body>
+
+<!-- ==================== TOP BAR ==================== -->
+<div class="top-bar" id="topBar">
+    <div class="container d-flex justify-content-between align-items-center">
+        <div><i class="bi bi-envelope me-1"></i> support@techvault.com <span class="mx-2">|</span> <i class="bi bi-telephone me-1"></i> +1 (555) 123-4567</div>
+        <div class="d-none d-md-block">
+            <a href="#" class="me-3"><i class="bi bi-truck me-1"></i> Free Shipping on Orders $50+</a>
+            <a href="#"><i class="bi bi-arrow-repeat me-1"></i> 30-Day Returns</a>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== NAVBAR ==================== -->
+<nav class="navbar navbar-expand-lg" id="mainNav">
+    <div class="container">
+        <a class="navbar-brand" onclick="navigate('home')"><i class="bi bi-cpu"></i> TechVault</a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item"><a class="nav-link active" data-page="home" onclick="navigate('home')">Home</a></li>
+                <li class="nav-item"><a class="nav-link" data-page="shop" onclick="navigate('shop')">Products</a></li>
+                <li class="nav-item"><a class="nav-link" onclick="navigate('home','deals')">Deals</a></li>
+                <li class="nav-item"><a class="nav-link" onclick="navigate('home','about')">About</a></li>
+                <li class="nav-item"><a class="nav-link" onclick="navigate('home','contact')">Contact</a></li>
+            </ul>
+            <div class="d-flex align-items-center gap-2">
+                <div class="search-box d-none d-lg-block">
+                    <i class="bi bi-search"></i>
+                    <input type="text" class="form-control" placeholder="Search gadgets..." id="globalSearch" onkeydown="if(event.key==='Enter'){searchProducts(this.value)}">
+                </div>
+                <a class="nav-icon-btn" onclick="navigate('login')" title="Account"><i class="bi bi-person"></i></a>
+                <a class="nav-icon-btn" onclick="navigate('cart')" title="Cart">
+                    <i class="bi bi-bag"></i>
+                    <span class="cart-badge" id="cartCount">0</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- ============================================================ -->
+<!-- PAGE: HOME -->
+<!-- ============================================================ -->
+<div class="page active" id="page-home">
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <p class="text-uppercase fw-semibold mb-2" style="color:var(--accent);letter-spacing:2px;font-size:.85rem"><i class="bi bi-lightning-fill"></i> New Collection 2025</p>
+                    <h1 class="hero-title">Discover the Future of <span>Technology</span></h1>
+                    <p class="hero-text">Explore our curated collection of cutting-edge electronic gadgets. From smartphones to smart wearables — everything you need in one place.</p>
+                    <div class="d-flex gap-3 flex-wrap">
+                        <a class="btn-primary-custom" onclick="navigate('shop')"><i class="bi bi-bag-check me-2"></i>Shop Now</a>
+                        <a class="btn-outline-custom" onclick="scrollToSection('deals')"><i class="bi bi-fire me-2"></i>View Deals</a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="hero-stat"><h3>10K+</h3><p>Products</p></div>
+                        <div class="hero-stat"><h3>50K+</h3><p>Happy Customers</p></div>
+                        <div class="hero-stat"><h3>100+</h3><p>Top Brands</p></div>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center mt-4 mt-lg-0">
+                    <img src="https://images.pexels.com/photos/18311088/pexels-photo-18311088.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="Tech gadgets" class="hero-img" style="max-height:440px;object-fit:cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="py-5" id="categories">
+        <div class="container py-4">
+            <div class="text-center fade-up"><h2 class="section-title">Shop by Category</h2><p class="section-subtitle">Browse our wide range of electronic categories</p></div>
+            <div class="row g-3 fade-up">
+                <div class="col-6 col-md-4 col-lg-2"><div class="category-card" onclick="navigate('shop','Smartphones')"><div class="icon-wrap"><i class="bi bi-phone"></i></div><h6>Smartphones</h6><small>120+ items</small></div></div>
+                <div class="col-6 col-md-4 col-lg-2"><div class="category-card" onclick="navigate('shop','Laptops')"><div class="icon-wrap"><i class="bi bi-laptop"></i></div><h6>Laptops</h6><small>85+ items</small></div></div>
+                <div class="col-6 col-md-4 col-lg-2"><div class="category-card" onclick="navigate('shop','Audio')"><div class="icon-wrap"><i class="bi bi-headphones"></i></div><h6>Audio</h6><small>200+ items</small></div></div>
+                <div class="col-6 col-md-4 col-lg-2"><div class="category-card" onclick="navigate('shop','Wearables')"><div class="icon-wrap"><i class="bi bi-smartwatch"></i></div><h6>Wearables</h6><small>65+ items</small></div></div>
+                <div class="col-6 col-md-4 col-lg-2"><div class="category-card" onclick="navigate('shop','Cameras')"><div class="icon-wrap"><i class="bi bi-camera"></i></div><h6>Cameras</h6><small>45+ items</small></div></div>
+                <div class="col-6 col-md-4 col-lg-2"><div class="category-card" onclick="navigate('shop','Accessories')"><div class="icon-wrap"><i class="bi bi-lightning-charge"></i></div><h6>Accessories</h6><small>300+ items</small></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURED PRODUCTS -->
+    <section class="py-5 bg-light" id="products">
+        <div class="container py-4">
+            <div class="text-center fade-up"><h2 class="section-title">Featured Products</h2><p class="section-subtitle">Handpicked gadgets just for you</p></div>
+            <div class="row g-4 fade-up" id="featuredGrid"></div>
+            <div class="text-center mt-4 fade-up">
+                <a class="btn-primary-custom" onclick="navigate('shop')">View All Products <i class="bi bi-arrow-right ms-2"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROMO BANNER -->
+    <section class="py-5" id="deals">
+        <div class="container">
+            <div class="promo-banner fade-up">
+                <div class="row align-items-center">
+                    <div class="col-lg-7">
+                        <p class="fw-semibold mb-2" style="color:var(--accent)"><i class="bi bi-fire"></i> LIMITED TIME OFFER</p>
+                        <h2>Mega Sale on Premium Gadgets</h2>
+                        <p class="mt-3 mb-0" style="color:#94a3b8;max-width:480px">Get amazing discounts on top brands. Don't miss out on our exclusive deals — save big on the latest tech.</p>
+                        <div class="d-flex align-items-center gap-4 mt-4"><div class="discount">UP TO 40% OFF</div></div>
+                        <div class="d-flex gap-3 mt-4" id="countdown">
+                            <div class="text-center"><div class="bg-white bg-opacity-10 rounded-3 p-2 px-3"><h4 class="mb-0 fw-bold" id="days">00</h4></div><small class="text-white-50">Days</small></div>
+                            <div class="text-center"><div class="bg-white bg-opacity-10 rounded-3 p-2 px-3"><h4 class="mb-0 fw-bold" id="hours">00</h4></div><small class="text-white-50">Hours</small></div>
+                            <div class="text-center"><div class="bg-white bg-opacity-10 rounded-3 p-2 px-3"><h4 class="mb-0 fw-bold" id="minutes">00</h4></div><small class="text-white-50">Mins</small></div>
+                            <div class="text-center"><div class="bg-white bg-opacity-10 rounded-3 p-2 px-3"><h4 class="mb-0 fw-bold" id="seconds">00</h4></div><small class="text-white-50">Secs</small></div>
+                        </div>
+                        <a class="btn-primary-custom mt-4" style="background:var(--accent);color:var(--dark)" onclick="navigate('shop')"><i class="bi bi-cart-check me-2"></i>Shop the Sale</a>
+                    </div>
+                    <div class="col-lg-5 text-center mt-4 mt-lg-0">
+                        <img src="https://images.pexels.com/photos/3568521/pexels-photo-3568521.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="Sale" class="img-fluid rounded-4" style="max-height:350px;object-fit:cover">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section class="py-5" id="about">
+        <div class="container py-4">
+            <div class="text-center fade-up"><h2 class="section-title">Why Choose TechVault?</h2><p class="section-subtitle">We're committed to giving you the best shopping experience</p></div>
+            <div class="row g-4 fade-up">
+                <div class="col-md-3 col-6"><div class="feature-card"><div class="feature-icon"><i class="bi bi-truck"></i></div><h6>Free Shipping</h6><p>Free delivery on orders over $50</p></div></div>
+                <div class="col-md-3 col-6"><div class="feature-card"><div class="feature-icon"><i class="bi bi-shield-check"></i></div><h6>Secure Payment</h6><p>100% secure payment methods</p></div></div>
+                <div class="col-md-3 col-6"><div class="feature-card"><div class="feature-icon"><i class="bi bi-arrow-repeat"></i></div><h6>Easy Returns</h6><p>30-day hassle-free returns</p></div></div>
+                <div class="col-md-3 col-6"><div class="feature-card"><div class="feature-icon"><i class="bi bi-headset"></i></div><h6>24/7 Support</h6><p>Round-the-clock assistance</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="py-5 bg-light">
+        <div class="container py-4">
+            <div class="text-center fade-up"><h2 class="section-title">What Our Customers Say</h2><p class="section-subtitle">Trusted by thousands of happy tech enthusiasts</p></div>
+            <div class="row g-4 fade-up">
+                <div class="col-md-4"><div class="testimonial-card"><div class="stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div><p>"Amazing quality products and super fast delivery. The laptop I ordered exceeded my expectations!"</p><div class="author">Sarah Johnson</div><div class="role">Verified Buyer</div></div></div>
+                <div class="col-md-4"><div class="testimonial-card"><div class="stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div><p>"Best prices I've found online for genuine electronics. Customer service was incredibly helpful."</p><div class="author">Michael Chen</div><div class="role">Verified Buyer</div></div></div>
+                <div class="col-md-4"><div class="testimonial-card"><div class="stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i></div><p>"The wireless headphones I bought are fantastic! Great sound quality and impressive battery life."</p><div class="author">Emily Rodriguez</div><div class="role">Verified Buyer</div></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="newsletter py-5">
+        <div class="container py-4">
+            <div class="row justify-content-center text-center fade-up">
+                <div class="col-lg-6">
+                    <h2 class="fw-bold mb-3">Stay Updated</h2>
+                    <p class="text-white-50 mb-4">Subscribe to our newsletter and get exclusive deals delivered to your inbox.</p>
+                    <form class="d-flex gap-2" onsubmit="subscribeNewsletter(event)">
+                        <input type="email" class="form-control flex-grow-1" placeholder="Enter your email address" required>
+                        <button type="submit" class="btn btn-warning fw-semibold text-dark">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="py-5" id="contact">
+        <div class="container py-4">
+            <div class="text-center fade-up"><h2 class="section-title">Get In Touch</h2><p class="section-subtitle">Have questions? We'd love to hear from you</p></div>
+            <div class="row g-4 fade-up">
+                <div class="col-lg-5">
+                    <div class="d-flex align-items-center gap-3 mb-3"><div class="feature-icon" style="width:50px;height:50px;font-size:1.2rem"><i class="bi bi-geo-alt"></i></div><div><h6 class="fw-bold mb-0">Our Location</h6><p class="text-muted mb-0 small">123 Tech Street, Silicon Valley, CA 94025</p></div></div>
+                    <div class="d-flex align-items-center gap-3 mb-3"><div class="feature-icon" style="width:50px;height:50px;font-size:1.2rem"><i class="bi bi-envelope"></i></div><div><h6 class="fw-bold mb-0">Email Us</h6><p class="text-muted mb-0 small">support@techvault.com</p></div></div>
+                    <div class="d-flex align-items-center gap-3"><div class="feature-icon" style="width:50px;height:50px;font-size:1.2rem"><i class="bi bi-telephone"></i></div><div><h6 class="fw-bold mb-0">Call Us</h6><p class="text-muted mb-0 small">+1 (555) 123-4567</p></div></div>
+                </div>
+                <div class="col-lg-7">
+                    <form onsubmit="submitContact(event)">
+                        <div class="row g-3">
+                            <div class="col-md-6"><input type="text" class="form-control rounded-3 p-3" placeholder="Your Name" required></div>
+                            <div class="col-md-6"><input type="email" class="form-control rounded-3 p-3" placeholder="Your Email" required></div>
+                            <div class="col-12"><input type="text" class="form-control rounded-3 p-3" placeholder="Subject" required></div>
+                            <div class="col-12"><textarea class="form-control rounded-3 p-3" rows="4" placeholder="Your Message" required></textarea></div>
+                            <div class="col-12"><button type="submit" class="btn-primary-custom"><i class="bi bi-send me-2"></i>Send Message</button></div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- ============================================================ -->
+<!-- PAGE: SHOP / PRODUCTS LISTING -->
+<!-- ============================================================ -->
+<div class="page" id="page-shop">
+    <div class="page-header">
+        <div class="container">
+            <nav aria-label="breadcrumb"><ol class="breadcrumb mb-2"><li class="breadcrumb-item"><a onclick="navigate('home')">Home</a></li><li class="breadcrumb-item active text-white-50">Products</li></ol></nav>
+            <h1>Our Products</h1>
+            <p>Browse our collection of premium electronic gadgets</p>
+        </div>
+    </div>
+    <div class="container py-5">
+        <div class="row g-4">
+            <!-- Sidebar -->
+            <div class="col-lg-3">
+                <div class="filter-sidebar">
+                    <h5 class="fw-bold mb-3"><i class="bi bi-funnel me-2"></i>Filters</h5>
+                    <h6>Category</h6>
+                    <div class="mb-3" id="categoryFilters"></div>
+                    <hr>
+                    <h6>Price Range</h6>
+                    <input type="range" class="price-range" min="0" max="3000" value="3000" id="priceRange" oninput="applyFilters()">
+                    <div class="d-flex justify-content-between small text-muted"><span>$0</span><span id="priceRangeVal">$3,000</span></div>
+                    <hr>
+                    <h6>Rating</h6>
+                    <div class="form-check"><input class="form-check-input" type="radio" name="ratingFilter" value="0" id="rAll" checked onchange="applyFilters()"><label class="form-check-label" for="rAll">All Ratings</label></div>
+                    <div class="form-check"><input class="form-check-input" type="radio" name="ratingFilter" value="4.5" id="r45" onchange="applyFilters()"><label class="form-check-label" for="r45"><i class="bi bi-star-fill text-warning"></i> 4.5 & Up</label></div>
+                    <div class="form-check"><input class="form-check-input" type="radio" name="ratingFilter" value="4" id="r4" onchange="applyFilters()"><label class="form-check-label" for="r4"><i class="bi bi-star-fill text-warning"></i> 4 & Up</label></div>
+                    <hr>
+                    <button class="btn btn-outline-secondary btn-sm w-100 rounded-pill" onclick="resetFilters()"><i class="bi bi-x-circle me-1"></i>Clear All Filters</button>
+                </div>
+            </div>
+            <!-- Products Grid -->
+            <div class="col-lg-9">
+                <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+                    <p class="mb-0 text-muted" id="shopResultsCount">Showing 8 products</p>
+                    <div class="d-flex gap-2 align-items-center">
+                        <label class="small text-muted text-nowrap">Sort by:</label>
+                        <select class="form-select form-select-sm rounded-pill" style="width:180px" id="sortSelect" onchange="applyFilters()">
+                            <option value="default">Featured</option>
+                            <option value="price-asc">Price: Low to High</option>
+                            <option value="price-desc">Price: High to Low</option>
+                            <option value="name">Name: A-Z</option>
+                            <option value="rating">Top Rated</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row g-4" id="shopGrid"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PAGE: PRODUCT DETAIL -->
+<!-- ============================================================ -->
+<div class="page" id="page-detail">
+    <div class="breadcrumb-custom">
+        <div class="container">
+            <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a onclick="navigate('home')">Home</a></li><li class="breadcrumb-item"><a onclick="navigate('shop')">Products</a></li><li class="breadcrumb-item active" id="detailBreadcrumb">Product</li></ol></nav>
+        </div>
+    </div>
+    <div class="container py-5" id="detailContent"></div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PAGE: CART -->
+<!-- ============================================================ -->
+<div class="page" id="page-cart">
+    <div class="page-header">
+        <div class="container">
+            <nav aria-label="breadcrumb"><ol class="breadcrumb mb-2"><li class="breadcrumb-item"><a onclick="navigate('home')">Home</a></li><li class="breadcrumb-item active text-white-50">Shopping Cart</li></ol></nav>
+            <h1><i class="bi bi-cart3 me-2"></i>Shopping Cart</h1>
+        </div>
+    </div>
+    <div class="container py-5" id="cartPageContent"></div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PAGE: CHECKOUT -->
+<!-- ============================================================ -->
+<div class="page" id="page-checkout">
+    <div class="breadcrumb-custom">
+        <div class="container">
+            <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a onclick="navigate('home')">Home</a></li><li class="breadcrumb-item"><a onclick="navigate('cart')">Cart</a></li><li class="breadcrumb-item active">Checkout</li></ol></nav>
+        </div>
+    </div>
+    <div class="container py-5" id="checkoutContent"></div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PAGE: LOGIN / REGISTER -->
+<!-- ============================================================ -->
+<div class="page" id="page-login">
+    <section class="auth-page py-5">
+        <div class="container">
+            <div class="auth-card">
+                <div class="row g-0">
+                    <div class="col-lg-5 auth-sidebar">
+                        <div>
+                            <h2><i class="bi bi-cpu me-2" style="color:var(--accent)"></i>TechVault</h2>
+                            <p>Welcome to the future of tech shopping. Sign in to access your account, track orders, and enjoy personalized deals.</p>
+                            <div class="mt-4">
+                                <div class="d-flex align-items-center gap-3 mb-3"><i class="bi bi-check-circle-fill" style="color:var(--accent)"></i><span>Exclusive member deals</span></div>
+                                <div class="d-flex align-items-center gap-3 mb-3"><i class="bi bi-check-circle-fill" style="color:var(--accent)"></i><span>Order tracking & history</span></div>
+                                <div class="d-flex align-items-center gap-3 mb-3"><i class="bi bi-check-circle-fill" style="color:var(--accent)"></i><span>Faster checkout</span></div>
+                                <div class="d-flex align-items-center gap-3"><i class="bi bi-check-circle-fill" style="color:var(--accent)"></i><span>Wishlist & saved items</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-7">
+                        <div class="auth-form" id="authFormContainer">
+                            <!-- Login / Register forms rendered by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- ==================== FOOTER ==================== -->
+<footer id="mainFooter">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <h4 class="fw-bold text-white mb-3"><i class="bi bi-cpu" style="color:var(--accent)"></i> TechVault</h4>
+                <p class="small">Your one-stop destination for premium electronic gadgets. We bring you the latest technology at the best prices with guaranteed authenticity.</p>
+                <div class="social-links mt-3">
+                    <a href="#"><i class="bi bi-facebook"></i></a><a href="#"><i class="bi bi-twitter-x"></i></a><a href="#"><i class="bi bi-instagram"></i></a><a href="#"><i class="bi bi-youtube"></i></a><a href="#"><i class="bi bi-linkedin"></i></a>
+                </div>
+            </div>
+            <div class="col-6 col-lg-2"><h6>Quick Links</h6><ul><li><a onclick="navigate('home')">Home</a></li><li><a onclick="navigate('shop')">Products</a></li><li><a onclick="navigate('cart')">Cart</a></li><li><a onclick="navigate('login')">My Account</a></li></ul></div>
+            <div class="col-6 col-lg-2"><h6>Categories</h6><ul><li><a onclick="navigate('shop','Smartphones')">Smartphones</a></li><li><a onclick="navigate('shop','Laptops')">Laptops</a></li><li><a onclick="navigate('shop','Audio')">Audio</a></li><li><a onclick="navigate('shop','Wearables')">Wearables</a></li></ul></div>
+            <div class="col-6 col-lg-2"><h6>Support</h6><ul><li><a href="#">FAQ</a></li><li><a href="#">Shipping Info</a></li><li><a href="#">Returns</a></li><li><a href="#">Warranty</a></li></ul></div>
+            <div class="col-6 col-lg-2"><h6>Legal</h6><ul><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li><li><a href="#">Cookie Policy</a></li></ul></div>
+        </div>
+        <div class="footer-bottom d-flex flex-wrap justify-content-between align-items-center">
+            <p class="mb-0">&copy; 2025 TechVault. All rights reserved. | NSDA Web Design Level 3</p>
+            <div class="d-flex gap-2 align-items-center"><span class="small">We accept:</span><i class="bi bi-credit-card fs-5"></i><i class="bi bi-paypal fs-5"></i><i class="bi bi-wallet2 fs-5"></i></div>
+        </div>
+    </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast-container" id="toastContainer"></div>
+<!-- BACK TO TOP -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="bi bi-chevron-up"></i></button>
+
+<!-- ORDER SUCCESS MODAL -->
+<div class="modal fade" id="orderSuccessModal" tabindex="-1" data-bs-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 rounded-4 text-center p-5">
+            <div class="success-check"><i class="bi bi-check-lg"></i></div>
+            <h3 class="fw-bold">Order Placed Successfully!</h3>
+            <p class="text-muted">Thank you for shopping with TechVault. Your order <strong id="orderNumber"></strong> has been confirmed.</p>
+            <p class="text-muted small">A confirmation email has been sent to your email address.</p>
+            <button class="btn-primary-custom mx-auto mt-2" onclick="closeSuccessModal()">Continue Shopping</button>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// ========================================================
+//  PRODUCT DATA
+// ========================================================
+const products = [
+    { id:1, name:"iPhone 15 Pro Max", category:"Smartphones", price:1199, oldPrice:1399, image:"https://images.pexels.com/photos/37420781/pexels-photo-37420781.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940", rating:5, reviews:342, badge:"sale", description:"The most powerful iPhone ever with A17 Pro chip, titanium design, and advanced camera system.", specs:{ Brand:"Apple", Display:'6.7" Super Retina XDR', Processor:"A17 Pro", Storage:"256GB", Camera:"48MP Triple", Battery:"4441 mAh", OS:"iOS 17" } },
+    { id:2, name:'MacBook Pro 16" M3 Max', category:"Laptops", price:2499, oldPrice:null, image:"https://images.pexels.com/photos/12880803/pexels-photo-12880803.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940", rating:5, reviews:218, badge:"new", description:"Supercharged by M3 Max. Blazing-fast performance with stunning Liquid Retina XDR display.", specs:{ Brand:"Apple", Display:'16" Liquid Retina XDR', Processor:"M3 Max", RAM:"36GB", Storage:"1TB SSD", Battery:"22 Hours", OS:"macOS Sonoma" } },
+    { id:3, name:"Sony WH-1000XM5 Headphones", category:"Audio", price:349, oldPrice:399, image:"https://images.pexels.com/photos/8346916/pexels-photo-8346916.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940", rating:4.5, reviews:567, badge:"sale", description:"Industry-leading noise cancellation with exceptional sound quality and 30-hour battery life.", specs:{ Brand:"Sony", Type:"Over-Ear", Driver:"30mm", Connectivity:"Bluetooth 5.2", Battery:"30 Hours", Weight:"250g", ANC:"Yes" } },
+    { id:4, name:"Apple Watch Ultra 2", category:"Wearables", price:799, oldPrice:849, image:"https://images.pexels.com/photos/12564670/pexels-photo-12564670.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940", rating:4.5, reviews:189, badge:null, description:"The most rugged and capable Apple Watch with precision GPS and advanced health features.", specs:{ Brand:"Apple", Display:"49mm OLED", Chip:"S9 SiP", Battery:"36 Hours", Water:"100m", GPS:"Precision Dual", Sensor:"Blood Oxygen" } },
+    { id:5, name:"Samsung Galaxy S24 Ultra", category:"Smartphones", price:1299, oldPrice:null, image:"https://images.pexels.com/photos/36680544/pexels-photo-36680544.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940", rating:4.5, reviews:276, badge:"new", description:"Galaxy AI powered smartphone with 200MP camera and titanium frame for ultimate durability.", specs:{ Brand:"Samsung", Display:'6.8" Dynamic AMOLED', Processor:"Snapdragon 8 Gen 3", Storage:"512GB", Camera:"200MP Quad", Battery:"5000 mAh", OS:"Android 14" } },
+    { id:6, name:"Dell XPS 15 Laptop", category:"Laptops", price:1799, oldPrice:2099, image:"https://images.pexels.com/photos/4533076/pexels-photo-4533076.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940", rating:4, reviews:145, badge:"sale", description:"Ultra-thin laptop with InfinityEdge display, 13th Gen Intel Core, and all-day battery life.", specs:{ Brand:"Dell", Display:'15.6" OLED 3.5K', Processor:"Intel i9-13900H", RAM:"32GB", Storage:"1TB SSD", Battery:"13 Hours", OS:"Windows 11" } },
+    { id:7, name:"Smart Watch Pro X", category:"Wearables", price:299, oldPrice:null, image:"https://images.pexels.com/photos/31541678/pexels-photo-31541678.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940", rating:4, reviews:98, badge:"new", description:"Advanced health monitoring with GPS, heart rate, SpO2, and 14-day battery life.", specs:{ Brand:"TechVault", Display:"1.5 AMOLED", Chip:"Custom SoC", Battery:"14 Days", Water:"5 ATM", GPS:"Built-in", Sensor:"SpO2, HR" } },
+    { id:8, name:"Canon EOS R6 Mark II", category:"Cameras", price:2499, oldPrice:2699, image:"https://images.pexels.com/photos/4765366/pexels-photo-4765366.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940", rating:5, reviews:87, badge:"sale", description:"Full-frame mirrorless camera with 24.2MP sensor, 4K 60p video, and advanced autofocus.", specs:{ Brand:"Canon", Sensor:"24.2MP Full-Frame", Processor:"DIGIC X", Video:"4K 60fps", AF:"1053 Points", ISO:"100-102400", Stabilization:"8 Stops" } },
+    { id:9, name:"AirPods Pro 2nd Gen", category:"Audio", price:249, oldPrice:279, image:"https://images.pexels.com/photos/4533076/pexels-photo-4533076.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940", rating:4.5, reviews:890, badge:"sale", description:"Rebuilt from the ground up with custom Apple silicon for dramatically better noise cancellation and immersive sound.", specs:{ Brand:"Apple", Type:"In-Ear TWS", Chip:"H2", Connectivity:"Bluetooth 5.3", Battery:"6+30 Hours", ANC:"Adaptive", Features:"Spatial Audio" } },
+    { id:10, name:"iPad Pro 12.9 M2", category:"Accessories", price:1099, oldPrice:1199, image:"https://images.pexels.com/photos/4765366/pexels-photo-4765366.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940", rating:5, reviews:312, badge:"sale", description:"The ultimate iPad experience with M2 chip, Liquid Retina XDR display, and Apple Pencil hover.", specs:{ Brand:"Apple", Display:'12.9" Liquid Retina XDR', Chip:"M2", Storage:"256GB", Camera:"12MP Wide", Connectivity:"Wi-Fi 6E", Features:"Face ID" } },
+    { id:11, name:"GoPro HERO12 Black", category:"Cameras", price:399, oldPrice:449, image:"https://images.pexels.com/photos/8346916/pexels-photo-8346916.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940", rating:4, reviews:234, badge:"new", description:"The most powerful GoPro ever with improved image quality, HDR video, and Max Lens Mod 2.0 support.", specs:{ Brand:"GoPro", Sensor:"27MP", Video:"5.3K 60fps", Stabilization:"HyperSmooth 6.0", Waterproof:"33ft", Battery:"Enduro", Display:"Dual LCD" } },
+    { id:12, name:"JBL Charge 5 Speaker", category:"Audio", price:179, oldPrice:null, image:"https://images.pexels.com/photos/31541678/pexels-photo-31541678.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940", rating:4, reviews:456, badge:null, description:"Portable Bluetooth speaker with powerful JBL Original Pro Sound, 20-hour battery, and IP67 waterproof rating.", specs:{ Brand:"JBL", Type:"Portable Speaker", Driver:"52mm x 2", Battery:"20 Hours", Waterproof:"IP67", Connectivity:"Bluetooth 5.1", Features:"PartyBoost" } }
+];
+
+// ========================================================
+//  STATE
+// ========================================================
+let cart = JSON.parse(localStorage.getItem('tv_cart')) || [];
+let currentUser = JSON.parse(localStorage.getItem('tv_user')) || null;
+let activeFilter = 'All';
+let authMode = 'login'; // login | register
+
+// ========================================================
+//  NAVIGATION (SPA Router)
+// ========================================================
+function navigate(page, param) {
+    // Hide all pages
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(`page-${page}`).classList.add('active');
+
+    // Update nav links
+    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+    const activeLink = document.querySelector(`.nav-link[data-page="${page}"]`);
+    if (activeLink) activeLink.classList.add('active');
+
+    // Close mobile menu
+    const navCollapse = document.getElementById('navMenu');
+    const bsCollapse = bootstrap.Collapse.getInstance(navCollapse);
+    if (bsCollapse) bsCollapse.hide();
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    // Page-specific rendering
+    switch(page) {
+        case 'home':
+            renderFeatured();
+            if (param) setTimeout(() => scrollToSection(param), 300);
+            break;
+        case 'shop':
+            renderShop(param || 'All');
+            break;
+        case 'detail':
+            renderDetail(param);
+            break;
+        case 'cart':
+            renderCartPage();
+            break;
+        case 'checkout':
+            renderCheckout();
+            break;
+        case 'login':
+            renderAuthForm();
+            break;
+    }
+    handleScrollAnimations();
+}
+
+function scrollToSection(id) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior:'smooth' });
+}
+
+function searchProducts(query) {
+    navigate('shop');
+    setTimeout(() => {
+        document.querySelectorAll('#categoryFilters .form-check-input').forEach(c => c.checked = c.value === 'All');
+        applyFilters(query);
+    }, 100);
+}
+
+// ========================================================
+//  RENDER STARS
+// ========================================================
+function renderStars(rating) {
+    let s = '';
+    for (let i = 1; i <= 5; i++) {
+        if (i <= Math.floor(rating)) s += '<i class="bi bi-star-fill"></i>';
+        else if (i - rating === 0.5) s += '<i class="bi bi-star-half"></i>';
+        else s += '<i class="bi bi-star"></i>';
+    }
+    return s;
+}
+
+// ========================================================
+//  PRODUCT CARD HTML
+// ========================================================
+function productCardHTML(p) {
+    return `
+    <div class="col-lg-4 col-md-6 col-sm-6">
+        <div class="product-card">
+            <div class="product-img-wrap" onclick="navigate('detail',${p.id})">
+                <img src="${p.image}" alt="${p.name}" loading="lazy">
+                ${p.badge ? `<span class="product-badge ${p.badge}">${p.badge==='sale'?'SALE':'NEW'}</span>` : ''}
+            </div>
+            <div class="product-info">
+                <div class="product-category-label">${p.category}</div>
+                <h6 class="product-name" style="cursor:pointer" onclick="navigate('detail',${p.id})">${p.name}</h6>
+                <div class="product-rating">${renderStars(p.rating)} <span>(${p.reviews})</span></div>
+                <div class="product-price">$${p.price.toLocaleString()}${p.oldPrice ? `<span class="old-price">$${p.oldPrice.toLocaleString()}</span>` : ''}</div>
+                <div class="d-flex gap-2">
+                    <button class="btn-add-cart flex-grow-1" onclick="addToCart(${p.id})"><i class="bi bi-cart-plus me-1"></i> Add to Cart</button>
+                    <button class="btn-add-cart" style="width:44px;flex-shrink:0" onclick="navigate('detail',${p.id})"><i class="bi bi-eye"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>`;
+}
+
+// ========================================================
+//  HOME PAGE — FEATURED
+// ========================================================
+function renderFeatured() {
+    const grid = document.getElementById('featuredGrid');
+    grid.innerHTML = products.slice(0, 8).map(p => productCardHTML(p)).join('');
+}
+
+// ========================================================
+//  SHOP PAGE
+// ========================================================
+function renderShop(category) {
+    activeFilter = category || 'All';
+    const cats = ['All', ...new Set(products.map(p => p.category))];
+    document.getElementById('categoryFilters').innerHTML = cats.map(c => `
+        <div class="form-check">
+            <input class="form-check-input" type="radio" name="catFilter" value="${c}" id="cat_${c}" ${c === activeFilter ? 'checked' : ''} onchange="applyFilters()">
+            <label class="form-check-label" for="cat_${c}">${c} ${c !== 'All' ? `(${products.filter(p=>p.category===c).length})` : `(${products.length})`}</label>
+        </div>
+    `).join('');
+    document.getElementById('priceRange').value = 3000;
+    document.getElementById('priceRangeVal').textContent = '$3,000';
+    document.getElementById('sortSelect').value = 'default';
+    document.querySelectorAll('input[name="ratingFilter"]').forEach(r => r.checked = r.value === '0');
+    applyFilters();
+}
+
+function applyFilters(searchQuery) {
+    const cat = document.querySelector('input[name="catFilter"]:checked')?.value || 'All';
+    const maxPrice = parseInt(document.getElementById('priceRange').value);
+    const minRating = parseFloat(document.querySelector('input[name="ratingFilter"]:checked')?.value || '0');
+    const sort = document.getElementById('sortSelect').value;
+    const query = searchQuery ? searchQuery.toLowerCase() : '';
+
+    document.getElementById('priceRangeVal').textContent = `$${maxPrice.toLocaleString()}`;
+
+    let filtered = products.filter(p => {
+        if (cat !== 'All' && p.category !== cat) return false;
+        if (p.price > maxPrice) return false;
+        if (p.rating < minRating) return false;
+        if (query && !p.name.toLowerCase().includes(query) && !p.category.toLowerCase().includes(query) && !p.description.toLowerCase().includes(query)) return false;
+        return true;
+    });
+
+    switch(sort) {
+        case 'price-asc': filtered.sort((a,b) => a.price - b.price); break;
+        case 'price-desc': filtered.sort((a,b) => b.price - a.price); break;
+        case 'name': filtered.sort((a,b) => a.name.localeCompare(b.name)); break;
+        case 'rating': filtered.sort((a,b) => b.rating - a.rating); break;
+    }
+
+    document.getElementById('shopResultsCount').textContent = `Showing ${filtered.length} product${filtered.length !== 1 ? 's' : ''}`;
+    const grid = document.getElementById('shopGrid');
+    if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-12 text-center py-5"><i class="bi bi-emoji-frown display-1 text-muted"></i><h5 class="text-muted mt-3">No products found</h5><p class="text-muted">Try adjusting your filters</p></div>`;
+    } else {
+        grid.innerHTML = filtered.map(p => productCardHTML(p)).join('');
+    }
+}
+
+function resetFilters() {
+    document.querySelectorAll('#categoryFilters input').forEach(c => c.checked = c.value === 'All');
+    document.getElementById('priceRange').value = 3000;
+    document.getElementById('sortSelect').value = 'default';
+    document.querySelectorAll('input[name="ratingFilter"]').forEach(r => r.checked = r.value === '0');
+    applyFilters();
+}
+
+// ========================================================
+//  PRODUCT DETAIL PAGE
+// ========================================================
+function renderDetail(productId) {
+    const p = products.find(x => x.id === productId);
+    if (!p) return;
+
+    document.getElementById('detailBreadcrumb').textContent = p.name;
+
+    // Related products
+    const related = products.filter(x => x.category === p.category && x.id !== p.id).slice(0, 4);
+
+    document.getElementById('detailContent').innerHTML = `
+    <div class="row g-5">
+        <div class="col-lg-6">
+            <div class="detail-gallery">
+                <img src="${p.image}" alt="${p.name}" class="detail-main-img" id="mainDetailImg">
+                <div class="detail-thumbs">
+                    <img src="${p.image}" alt="thumb" class="active" onclick="changeDetailImg(this)">
+                    <img src="https://images.pexels.com/photos/4533076/pexels-photo-4533076.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=200&w=200" alt="thumb" onclick="changeDetailImg(this)">
+                    <img src="https://images.pexels.com/photos/8346916/pexels-photo-8346916.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=200&w=200" alt="thumb" onclick="changeDetailImg(this)">
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <span class="product-category-label">${p.category}</span>
+            <h2 class="fw-bold mt-1 mb-2">${p.name}</h2>
+            <div class="product-rating mb-3">${renderStars(p.rating)} <span class="ms-1">(${p.reviews} reviews)</span></div>
+            <div class="product-price mb-3" style="font-size:1.8rem">$${p.price.toLocaleString()} ${p.oldPrice ? `<span class="old-price" style="font-size:1.1rem">$${p.oldPrice.toLocaleString()}</span>` : ''}</div>
+            ${p.oldPrice ? `<span class="badge bg-danger mb-3">Save $${(p.oldPrice - p.price).toLocaleString()}</span>` : ''}
+            <p class="text-muted mb-4">${p.description}</p>
+            <div class="d-flex gap-3 align-items-center mb-4">
+                <span class="fw-semibold">Quantity:</span>
+                <div class="qty-input">
+                    <button onclick="changeQtyDetail(-1)">-</button>
+                    <input type="number" value="1" min="1" max="10" id="detailQty" readonly>
+                    <button onclick="changeQtyDetail(1)">+</button>
+                </div>
+            </div>
+            <div class="d-flex gap-3 flex-wrap mb-4">
+                <button class="btn-primary-custom" onclick="addToCartWithQty(${p.id})"><i class="bi bi-cart-plus me-2"></i>Add to Cart</button>
+                <button class="btn-primary-custom" style="background:var(--accent);color:var(--dark)" onclick="addToCartWithQty(${p.id});navigate('checkout')"><i class="bi bi-lightning-fill me-2"></i>Buy Now</button>
+            </div>
+            <div class="row g-3 mb-3">
+                <div class="col-6"><div class="d-flex align-items-center gap-2 small text-muted"><i class="bi bi-truck text-primary"></i> Free Shipping</div></div>
+                <div class="col-6"><div class="d-flex align-items-center gap-2 small text-muted"><i class="bi bi-shield-check text-success"></i> 2-Year Warranty</div></div>
+                <div class="col-6"><div class="d-flex align-items-center gap-2 small text-muted"><i class="bi bi-arrow-repeat text-warning"></i> 30-Day Returns</div></div>
+                <div class="col-6"><div class="d-flex align-items-center gap-2 small text-muted"><i class="bi bi-check-circle text-success"></i> In Stock</div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabs -->
+    <ul class="nav detail-tabs mt-5 border-bottom" role="tablist">
+        <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#tabSpecs">Specifications</a></li>
+        <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tabDesc">Description</a></li>
+        <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tabReviews">Reviews (${p.reviews})</a></li>
+    </ul>
+    <div class="tab-content py-4">
+        <div class="tab-pane fade show active" id="tabSpecs">
+            <div class="detail-specs" style="max-width:500px">
+                <table class="table table-borderless mb-0">
+                    ${Object.entries(p.specs).map(([k,v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join('')}
+                </table>
+            </div>
+        </div>
+        <div class="tab-pane fade" id="tabDesc">
+            <p class="text-muted">${p.description}</p>
+            <p class="text-muted">This product comes with a manufacturer's warranty. All items are 100% authentic and sourced from authorized dealers. We ensure the highest quality standards for every product in our catalog.</p>
+        </div>
+        <div class="tab-pane fade" id="tabReviews">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="testimonial-card"><div class="stars">${renderStars(5)}</div><p>"Absolutely love this product! Worth every penny."</p><div class="author">Alex M.</div><div class="role">Verified Purchase</div></div>
+                </div>
+                <div class="col-md-6">
+                    <div class="testimonial-card"><div class="stars">${renderStars(4.5)}</div><p>"Great quality and fast shipping. Highly recommend TechVault."</p><div class="author">Priya S.</div><div class="role">Verified Purchase</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Related -->
+    ${related.length > 0 ? `
+    <h4 class="fw-bold mt-5 mb-4">Related Products</h4>
+    <div class="row g-4">${related.map(r => productCardHTML(r)).join('')}</div>
+    ` : ''}
+    `;
+}
+
+function changeDetailImg(thumb) {
+    document.getElementById('mainDetailImg').src = thumb.src;
+    document.querySelectorAll('.detail-thumbs img').forEach(t => t.classList.remove('active'));
+    thumb.classList.add('active');
+}
+
+function changeQtyDetail(change) {
+    const input = document.getElementById('detailQty');
+    let val = parseInt(input.value) + change;
+    if (val < 1) val = 1;
+    if (val > 10) val = 10;
+    input.value = val;
+}
+
+function addToCartWithQty(productId) {
+    const qtyEl = document.getElementById('detailQty');
+    const qty = qtyEl ? parseInt(qtyEl.value) : 1;
+    const product = products.find(p => p.id === productId);
+    const existing = cart.find(i => i.id === productId);
+    if (existing) { existing.qty += qty; }
+    else { cart.push({ ...product, qty }); }
+    saveCart(); updateCartCount();
+    showToast(`${product.name} added to cart!`, 'success');
+}
+
+// ========================================================
+//  CART PAGE
+// ========================================================
+function renderCartPage() {
+    const container = document.getElementById('cartPageContent');
+    if (cart.length === 0) {
+        container.innerHTML = `
+        <div class="text-center py-5">
+            <i class="bi bi-cart-x display-1 text-muted"></i>
+            <h3 class="mt-3">Your Cart is Empty</h3>
+            <p class="text-muted mb-4">Looks like you haven't added any items to your cart yet.</p>
+            <a class="btn-primary-custom" onclick="navigate('shop')"><i class="bi bi-bag me-2"></i>Start Shopping</a>
+        </div>`;
+        return;
+    }
+
+    const subtotal = cart.reduce((s,i) => s + i.price * i.qty, 0);
+    const shipping = subtotal >= 50 ? 0 : 9.99;
+    const tax = subtotal * 0.08;
+    const total = subtotal + shipping + tax;
+
+    container.innerHTML = `
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="table-responsive">
+                <table class="table cart-table align-middle">
+                    <thead><tr><th>Product</th><th>Price</th><th>Quantity</th><th>Total</th><th></th></tr></thead>
+                    <tbody>
+                        ${cart.map(item => `
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center gap-3">
+                                    <img src="${item.image}" class="product-thumb" alt="${item.name}" style="cursor:pointer" onclick="navigate('detail',${item.id})">
+                                    <div>
+                                        <div class="fw-semibold" style="cursor:pointer" onclick="navigate('detail',${item.id})">${item.name}</div>
+                                        <small class="text-muted">${item.category}</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="fw-semibold">$${item.price.toLocaleString()}</td>
+                            <td>
+                                <div class="qty-input" style="display:inline-flex">
+                                    <button onclick="updateCartQty(${item.id},-1)">-</button>
+                                    <input type="number" value="${item.qty}" readonly>
+                                    <button onclick="updateCartQty(${item.id},1)">+</button>
+                                </div>
+                            </td>
+                            <td class="fw-bold" style="color:var(--primary)">$${(item.price * item.qty).toLocaleString()}</td>
+                            <td><button class="btn btn-sm btn-outline-danger rounded-pill" onclick="removeFromCart(${item.id})"><i class="bi bi-trash3"></i></button></td>
+                        </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            </div>
+            <div class="d-flex justify-content-between flex-wrap gap-2">
+                <button class="btn btn-outline-secondary rounded-pill" onclick="navigate('shop')"><i class="bi bi-arrow-left me-2"></i>Continue Shopping</button>
+                <button class="btn btn-outline-danger rounded-pill" onclick="clearCart()"><i class="bi bi-trash me-2"></i>Clear Cart</button>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="cart-summary">
+                <h5><i class="bi bi-receipt me-2"></i>Order Summary</h5>
+                <div class="summary-row"><span>Subtotal</span><span class="fw-semibold">$${subtotal.toLocaleString('en-US',{minimumFractionDigits:2})}</span></div>
+                <div class="summary-row"><span>Shipping</span><span class="fw-semibold ${shipping===0?'text-success':''}">${shipping===0?'Free':'$'+shipping.toFixed(2)}</span></div>
+                <div class="summary-row"><span>Tax (8%)</span><span class="fw-semibold">$${tax.toFixed(2)}</span></div>
+                <hr>
+                <div class="d-flex justify-content-between"><span class="summary-total">Total</span><span class="summary-total">$${total.toLocaleString('en-US',{minimumFractionDigits:2})}</span></div>
+                <button class="btn-primary-custom w-100 mt-4 text-center" onclick="navigate('checkout')"><i class="bi bi-lock me-2"></i>Proceed to Checkout</button>
+                <div class="text-center mt-3">
+                    <small class="text-muted"><i class="bi bi-shield-check me-1"></i>Secure Checkout</small>
+                </div>
+            </div>
+            <!-- Coupon -->
+            <div class="cart-summary mt-3">
+                <h6 class="fw-bold mb-3"><i class="bi bi-tag me-2"></i>Promo Code</h6>
+                <div class="input-group">
+                    <input type="text" class="form-control rounded-start-pill" placeholder="Enter code" id="promoInput">
+                    <button class="btn btn-dark rounded-end-pill" onclick="applyPromo()">Apply</button>
+                </div>
+            </div>
+        </div>
+    </div>`;
+}
+
+function updateCartQty(id, change) {
+    const item = cart.find(i => i.id === id);
+    if (item) { item.qty += change; if (item.qty <= 0) { cart = cart.filter(i => i.id !== id); } }
+    saveCart(); updateCartCount(); renderCartPage();
+}
+
+function removeFromCart(id) {
+    cart = cart.filter(i => i.id !== id);
+    saveCart(); updateCartCount(); renderCartPage();
+    showToast('Item removed from cart.', 'info');
+}
+
+function clearCart() {
+    cart = []; saveCart(); updateCartCount(); renderCartPage();
+    showToast('Cart cleared!', 'info');
+}
+
+function applyPromo() {
+    const code = document.getElementById('promoInput').value.trim().toUpperCase();
+    if (code === 'TECH20') { showToast('Promo code applied! 20% off at checkout.', 'success'); }
+    else { showToast('Invalid promo code. Try TECH20', 'error'); }
+}
+
+// ========================================================
+//  CHECKOUT PAGE
+// ========================================================
+function renderCheckout() {
+    if (cart.length === 0) { navigate('cart'); return; }
+
+    const subtotal = cart.reduce((s,i) => s + i.price * i.qty, 0);
+    const shipping = subtotal >= 50 ? 0 : 9.99;
+    const tax = subtotal * 0.08;
+    const total = subtotal + shipping + tax;
+
+    document.getElementById('checkoutContent').innerHTML = `
+    <!-- Steps -->
+    <div class="checkout-steps">
+        <div class="checkout-step done"><span class="step-num"><i class="bi bi-check"></i></span> Cart</div>
+        <div class="step-line active"></div>
+        <div class="checkout-step active"><span class="step-num">2</span> Checkout</div>
+        <div class="step-line"></div>
+        <div class="checkout-step"><span class="step-num">3</span> Confirmation</div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <!-- Shipping -->
+            <div class="checkout-section">
+                <h5><i class="bi bi-geo-alt me-2"></i>Shipping Information</h5>
+                <form id="checkoutForm" onsubmit="placeOrder(event)">
+                    <div class="row g-3">
+                        <div class="col-md-6"><label class="form-label small fw-semibold">First Name *</label><input type="text" class="form-control rounded-3" required></div>
+                        <div class="col-md-6"><label class="form-label small fw-semibold">Last Name *</label><input type="text" class="form-control rounded-3" required></div>
+                        <div class="col-12"><label class="form-label small fw-semibold">Email *</label><input type="email" class="form-control rounded-3" required></div>
+                        <div class="col-12"><label class="form-label small fw-semibold">Phone *</label><input type="tel" class="form-control rounded-3" required></div>
+                        <div class="col-12"><label class="form-label small fw-semibold">Address *</label><input type="text" class="form-control rounded-3" placeholder="Street address" required></div>
+                        <div class="col-md-4"><label class="form-label small fw-semibold">City *</label><input type="text" class="form-control rounded-3" required></div>
+                        <div class="col-md-4"><label class="form-label small fw-semibold">State *</label><input type="text" class="form-control rounded-3" required></div>
+                        <div class="col-md-4"><label class="form-label small fw-semibold">ZIP Code *</label><input type="text" class="form-control rounded-3" required></div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Payment -->
+            <div class="checkout-section">
+                <h5><i class="bi bi-credit-card me-2"></i>Payment Method</h5>
+                <div class="d-flex flex-column gap-3">
+                    <label class="payment-option active d-flex align-items-center gap-3" onclick="selectPayment(this)">
+                        <input type="radio" name="payment" checked>
+                        <i class="bi bi-credit-card-2-front fs-4 text-primary"></i>
+                        <div><div class="fw-semibold">Credit / Debit Card</div><small class="text-muted">Visa, Mastercard, Amex</small></div>
+                    </label>
+                    <label class="payment-option d-flex align-items-center gap-3" onclick="selectPayment(this)">
+                        <input type="radio" name="payment">
+                        <i class="bi bi-paypal fs-4" style="color:#003087"></i>
+                        <div><div class="fw-semibold">PayPal</div><small class="text-muted">Pay securely with PayPal</small></div>
+                    </label>
+                    <label class="payment-option d-flex align-items-center gap-3" onclick="selectPayment(this)">
+                        <input type="radio" name="payment">
+                        <i class="bi bi-cash-coin fs-4 text-success"></i>
+                        <div><div class="fw-semibold">Cash on Delivery</div><small class="text-muted">Pay when you receive</small></div>
+                    </label>
+                </div>
+                <!-- Card Fields -->
+                <div class="mt-4" id="cardFields">
+                    <div class="row g-3">
+                        <div class="col-12"><label class="form-label small fw-semibold">Card Number</label><input type="text" class="form-control rounded-3" placeholder="1234 5678 9012 3456" maxlength="19"></div>
+                        <div class="col-md-6"><label class="form-label small fw-semibold">Expiry Date</label><input type="text" class="form-control rounded-3" placeholder="MM/YY" maxlength="5"></div>
+                        <div class="col-md-6"><label class="form-label small fw-semibold">CVV</label><input type="text" class="form-control rounded-3" placeholder="123" maxlength="4"></div>
+                        <div class="col-12"><label class="form-label small fw-semibold">Name on Card</label><input type="text" class="form-control rounded-3" placeholder="John Doe"></div>
+                    </div>
+                </div>
+            </div>
+            <button class="btn-primary-custom w-100 py-3 text-center" onclick="document.getElementById('checkoutForm').requestSubmit()">
+                <i class="bi bi-lock me-2"></i>Place Order — $${total.toLocaleString('en-US',{minimumFractionDigits:2})}
+            </button>
+        </div>
+
+        <!-- Order Summary Sidebar -->
+        <div class="col-lg-5">
+            <div class="order-summary-card">
+                <h5 class="fw-bold mb-3"><i class="bi bi-bag-check me-2"></i>Order Summary</h5>
+                ${cart.map(item => `
+                <div class="order-item">
+                    <img src="${item.image}" alt="${item.name}">
+                    <div class="order-item-info">
+                        <div class="order-item-name">${item.name}</div>
+                        <small class="text-muted">Qty: ${item.qty}</small>
+                    </div>
+                    <div class="order-item-price">$${(item.price * item.qty).toLocaleString()}</div>
+                </div>
+                `).join('')}
+                <div class="mt-3">
+                    <div class="d-flex justify-content-between py-2 small"><span class="text-muted">Subtotal</span><span>$${subtotal.toLocaleString('en-US',{minimumFractionDigits:2})}</span></div>
+                    <div class="d-flex justify-content-between py-2 small"><span class="text-muted">Shipping</span><span class="${shipping===0?'text-success':''}">${shipping===0?'Free':'$'+shipping.toFixed(2)}</span></div>
+                    <div class="d-flex justify-content-between py-2 small"><span class="text-muted">Tax (8%)</span><span>$${tax.toFixed(2)}</span></div>
+                    <hr>
+                    <div class="d-flex justify-content-between"><span class="fw-bold fs-5">Total</span><span class="fw-bold fs-5" style="color:var(--primary)">$${total.toLocaleString('en-US',{minimumFractionDigits:2})}</span></div>
+                </div>
+                <div class="mt-4 small text-muted text-center">
+                    <i class="bi bi-shield-lock me-1"></i> Your payment info is encrypted and secure
+                </div>
+            </div>
+        </div>
+    </div>`;
+}
+
+function selectPayment(el) {
+    document.querySelectorAll('.payment-option').forEach(o => o.classList.remove('active'));
+    el.classList.add('active');
+    el.querySelector('input[type="radio"]').checked = true;
+}
+
+function placeOrder(e) {
+    e.preventDefault();
+    const orderNum = 'TV-' + Date.now().toString().slice(-8);
+    document.getElementById('orderNumber').textContent = orderNum;
+    cart = []; saveCart(); updateCartCount();
+    new bootstrap.Modal(document.getElementById('orderSuccessModal')).show();
+}
+
+function closeSuccessModal() {
+    bootstrap.Modal.getInstance(document.getElementById('orderSuccessModal')).hide();
+    navigate('home');
+}
+
+// ========================================================
+//  LOGIN / REGISTER PAGE
+// ========================================================
+function renderAuthForm() {
+    const container = document.getElementById('authFormContainer');
+    if (currentUser) {
+        container.innerHTML = `
+            <div class="text-center">
+                <div class="mb-4"><div class="feature-icon mx-auto" style="width:80px;height:80px;font-size:2rem;border-radius:50%"><i class="bi bi-person-check"></i></div></div>
+                <h3 class="fw-bold">Welcome back, ${currentUser.name}!</h3>
+                <p class="text-muted mb-4">${currentUser.email}</p>
+                <div class="row g-3 text-start mb-4">
+                    <div class="col-6"><div class="p-3 rounded-3" style="background:var(--light)"><div class="small text-muted">Orders</div><div class="fw-bold">3</div></div></div>
+                    <div class="col-6"><div class="p-3 rounded-3" style="background:var(--light)"><div class="small text-muted">Wishlist</div><div class="fw-bold">7</div></div></div>
+                </div>
+                <button class="btn btn-outline-danger rounded-pill w-100" onclick="logoutUser()"><i class="bi bi-box-arrow-right me-2"></i>Logout</button>
+            </div>`;
+        return;
+    }
+
+    if (authMode === 'login') {
+        container.innerHTML = `
+            <h3>Welcome Back</h3>
+            <p class="subtitle">Sign in to your TechVault account</p>
+            <form onsubmit="loginUser(event)">
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Email Address</label>
+                    <input type="email" class="form-control rounded-3" id="loginEmail" placeholder="your@email.com" required>
+                </div>
+                <div class="mb-3 position-relative">
+                    <label class="form-label small fw-semibold">Password</label>
+                    <input type="password" class="form-control rounded-3" id="loginPassword" placeholder="Enter password" required>
+                    <button type="button" class="password-toggle" onclick="togglePassword('loginPassword',this)"><i class="bi bi-eye"></i></button>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div class="form-check"><input class="form-check-input" type="checkbox" id="remember"><label class="form-check-label small" for="remember">Remember me</label></div>
+                    <a href="#" class="small text-primary text-decoration-none">Forgot Password?</a>
+                </div>
+                <button type="submit" class="btn-primary-custom w-100 text-center py-3">Sign In</button>
+            </form>
+            <div class="auth-divider">or continue with</div>
+            <div class="d-flex gap-3">
+                <button class="social-auth-btn" onclick="socialLogin('Google')"><svg width="18" height="18" viewBox="0 0 18 18"><path fill="#4285F4" d="M17.6 9.2l-.1-1.8H9v3.4h4.8C13.6 12 12.7 13 11 13.8v2.2h2.8c1.6-1.5 2.6-3.7 2.6-6.3z"/><path fill="#34A853" d="M9 18c2.4 0 4.5-.8 6-2.2l-2.9-2.2c-.8.5-1.8.9-3.1.9-2.4 0-4.4-1.6-5.1-3.8H1v2.3C2.5 15.9 5.5 18 9 18z"/><path fill="#FBBC05" d="M3.9 10.7c-.2-.6-.3-1.1-.3-1.7s.1-1.2.3-1.7V5H1C.4 6.2 0 7.6 0 9s.4 2.8 1 4l2.9-2.3z"/><path fill="#EA4335" d="M9 3.6c1.3 0 2.5.5 3.4 1.4l2.6-2.6C13.5.9 11.4 0 9 0 5.5 0 2.5 2.1 1 5l2.9 2.3C4.6 5.2 6.6 3.6 9 3.6z"/></svg> Google</button>
+                <button class="social-auth-btn" onclick="socialLogin('Facebook')"><i class="bi bi-facebook text-primary"></i> Facebook</button>
+            </div>
+            <p class="text-center mt-4 mb-0">Don't have an account? <a href="#" class="text-primary fw-semibold text-decoration-none" onclick="authMode='register';renderAuthForm()">Sign Up</a></p>
+        `;
+    } else {
+        container.innerHTML = `
+            <h3>Create Account</h3>
+            <p class="subtitle">Join TechVault for the best tech deals</p>
+            <form onsubmit="registerUser(event)">
+                <div class="row g-3">
+                    <div class="col-md-6"><label class="form-label small fw-semibold">First Name</label><input type="text" class="form-control rounded-3" id="regFirstName" required></div>
+                    <div class="col-md-6"><label class="form-label small fw-semibold">Last Name</label><input type="text" class="form-control rounded-3" id="regLastName" required></div>
+                </div>
+                <div class="mt-3"><label class="form-label small fw-semibold">Email Address</label><input type="email" class="form-control rounded-3" id="regEmail" required></div>
+                <div class="mt-3 position-relative"><label class="form-label small fw-semibold">Password</label><input type="password" class="form-control rounded-3" id="regPassword" minlength="6" required>
+                    <button type="button" class="password-toggle" onclick="togglePassword('regPassword',this)"><i class="bi bi-eye"></i></button>
+                </div>
+                <div class="mt-3 position-relative"><label class="form-label small fw-semibold">Confirm Password</label><input type="password" class="form-control rounded-3" id="regConfirm" minlength="6" required>
+                    <button type="button" class="password-toggle" onclick="togglePassword('regConfirm',this)"><i class="bi bi-eye"></i></button>
+                </div>
+                <div class="form-check mt-3"><input class="form-check-input" type="checkbox" id="terms" required><label class="form-check-label small" for="terms">I agree to the <a href="#" class="text-primary">Terms of Service</a> and <a href="#" class="text-primary">Privacy Policy</a></label></div>
+                <button type="submit" class="btn-primary-custom w-100 text-center py-3 mt-4">Create Account</button>
+            </form>
+            <p class="text-center mt-4 mb-0">Already have an account? <a href="#" class="text-primary fw-semibold text-decoration-none" onclick="authMode='login';renderAuthForm()">Sign In</a></p>
+        `;
+    }
+}
+
+function loginUser(e) {
+    e.preventDefault();
+    const email = document.getElementById('loginEmail').value;
+    currentUser = { name: email.split('@')[0], email };
+    localStorage.setItem('tv_user', JSON.stringify(currentUser));
+    showToast(`Welcome back, ${currentUser.name}!`, 'success');
+    renderAuthForm();
+}
+
+function registerUser(e) {
+    e.preventDefault();
+    const pw = document.getElementById('regPassword').value;
+    const conf = document.getElementById('regConfirm').value;
+    if (pw !== conf) { showToast('Passwords do not match!', 'error'); return; }
+    currentUser = { name: document.getElementById('regFirstName').value + ' ' + document.getElementById('regLastName').value, email: document.getElementById('regEmail').value };
+    localStorage.setItem('tv_user', JSON.stringify(currentUser));
+    showToast(`Account created! Welcome, ${currentUser.name}!`, 'success');
+    renderAuthForm();
+}
+
+function logoutUser() {
+    currentUser = null; localStorage.removeItem('tv_user');
+    showToast('You have been logged out.', 'info');
+    authMode = 'login'; renderAuthForm();
+}
+
+function socialLogin(provider) {
+    currentUser = { name: provider + ' User', email: provider.toLowerCase() + 'user@email.com' };
+    localStorage.setItem('tv_user', JSON.stringify(currentUser));
+    showToast(`Signed in with ${provider}!`, 'success');
+    renderAuthForm();
+}
+
+function togglePassword(inputId, btn) {
+    const input = document.getElementById(inputId);
+    const icon = btn.querySelector('i');
+    if (input.type === 'password') { input.type = 'text'; icon.className = 'bi bi-eye-slash'; }
+    else { input.type = 'password'; icon.className = 'bi bi-eye'; }
+}
+
+// ========================================================
+//  CART HELPERS
+// ========================================================
+function addToCart(productId) {
+    const product = products.find(p => p.id === productId);
+    const existing = cart.find(i => i.id === productId);
+    if (existing) existing.qty += 1;
+    else cart.push({ ...product, qty: 1 });
+    saveCart(); updateCartCount();
+    showToast(`${product.name} added to cart!`, 'success');
+}
+
+function saveCart() { localStorage.setItem('tv_cart', JSON.stringify(cart)); }
+
+function updateCartCount() {
+    const total = cart.reduce((s,i) => s + i.qty, 0);
+    document.getElementById('cartCount').textContent = total;
+}
+
+// ========================================================
+//  TOAST
+// ========================================================
+function showToast(message, type='success') {
+    const container = document.getElementById('toastContainer');
+    const icons = { success:'bi-check-circle-fill text-success', info:'bi-info-circle-fill text-primary', error:'bi-exclamation-circle-fill text-danger' };
+    const el = document.createElement('div');
+    el.className = 'toast align-items-center border-0 shadow-lg mb-2';
+    el.setAttribute('role','alert');
+    el.innerHTML = `<div class="d-flex"><div class="toast-body d-flex align-items-center gap-2"><i class="bi ${icons[type]} fs-5"></i><span>${message}</span></div><button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast"></button></div>`;
+    container.appendChild(el);
+    const toast = new bootstrap.Toast(el, { delay:3000 });
+    toast.show();
+    el.addEventListener('hidden.bs.toast', () => el.remove());
+}
+
+// ========================================================
+//  FORMS
+// ========================================================
+function subscribeNewsletter(e) { e.preventDefault(); showToast('Successfully subscribed!', 'success'); e.target.reset(); }
+function submitContact(e) { e.preventDefault(); showToast('Message sent! We\'ll get back to you soon.', 'success'); e.target.reset(); }
+
+// ========================================================
+//  COUNTDOWN
+// ========================================================
+function startCountdown() {
+    const end = new Date(); end.setDate(end.getDate() + 3); end.setHours(23,59,59,0);
+    function tick() {
+        const diff = end - new Date();
+        if (diff <= 0) return;
+        document.getElementById('days').textContent = String(Math.floor(diff/864e5)).padStart(2,'0');
+        document.getElementById('hours').textContent = String(Math.floor(diff%864e5/36e5)).padStart(2,'0');
+        document.getElementById('minutes').textContent = String(Math.floor(diff%36e5/6e4)).padStart(2,'0');
+        document.getElementById('seconds').textContent = String(Math.floor(diff%6e4/1e3)).padStart(2,'0');
+    }
+    tick(); setInterval(tick, 1000);
+}
+
+// ========================================================
+//  SCROLL
+// ========================================================
+function handleScrollAnimations() {
+    document.querySelectorAll('.fade-up:not(.visible)').forEach(el => {
+        if (el.getBoundingClientRect().top < window.innerHeight - 60) el.classList.add('visible');
+    });
+    const btn = document.getElementById('backToTop');
+    btn.classList.toggle('show', window.scrollY > 400);
+}
+
+// ========================================================
+//  INIT
+// ========================================================
+window.addEventListener('scroll', handleScrollAnimations);
+window.addEventListener('load', () => {
+    renderFeatured();
+    updateCartCount();
+    startCountdown();
+    handleScrollAnimations();
+});
+</script>
+</body>
+</html>

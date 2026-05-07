@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A comprehensive digital archive dedicated to preserving the history and memories of the 1971 Liberation War of Bangladesh.">
+    <title>Liberation War Archive - Bangladesh 1971</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg>
+                Liberation War Archive
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link nav-link-item active" href="#" data-page="home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-item" href="#" data-page="documents">Documents</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-item" href="#" data-page="interviews">Interviews</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-item" href="#" data-page="gallery">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-item" href="#" data-page="contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== HOME SECTION ===== -->
+    <section id="home" class="page-section">
+        <!-- Hero -->
+        <div class="hero">
+            <img src="images/hero-bg.jpg" alt="Liberation War" class="hero-bg">
+            <div class="container">
+                <div class="hero-content">
+                    <p class="hero-year">1971</p>
+                    <h1>Liberation War Archive</h1>
+                    <p class="hero-subtitle">Preserving the History & Memories of Bangladesh</p>
+                    <p class="lead mb-4 opacity-75">A comprehensive digital archive dedicated to documenting, preserving, and sharing the history of the 1971 Liberation War of Bangladesh. Explore original documents, listen to firsthand testimonies, and witness the moments that shaped a nation.</p>
+                    <div class="d-flex gap-3 flex-wrap">
+                        <button id="btn-explore-archive" class="btn btn-primary">Explore Archive</button>
+                        <button id="btn-contribute-hero" class="btn btn-outline-gold">Contribute</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-bar">
+            <div class="container">
+                <div class="row g-4 text-center">
+                    <div class="col-6 col-md-3 stat-item"><h3>150+</h3><p>Documents Archived</p></div>
+                    <div class="col-6 col-md-3 stat-item"><h3>85</h3><p>Recorded Interviews</p></div>
+                    <div class="col-6 col-md-3 stat-item"><h3>500+</h3><p>Photographs</p></div>
+                    <div class="col-6 col-md-3 stat-item"><h3>50</h3><p>Years of History</p></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Featured Section -->
+        <div class="section-padding">
+            <div class="container">
+                <div class="section-header text-center mb-5">
+                    <h2>Explore the Archive</h2>
+                    <p class="text-muted mx-auto" style="max-width: 600px;">Discover historical documents, firsthand testimonies, and rare photographs from the 1971 Liberation War.</p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="card h-100 border-0 shadow-sm overflow-hidden">
+                            <img src="images/doc-declaration.jpg" class="card-img-top" alt="Document" style="height: 200px; object-fit: cover;">
+                            <div class="card-body p-4">
+                                <span class="card-tag mb-2 d-inline-block">Document</span>
+                                <h3 class="h5 fw-bold mb-3">Declaration of Independence</h3>
+                                <p class="small text-muted mb-4">The proclamation of independence issued by Sheikh Mujibur Rahman, declaring East Pakistan as the independent nation of Bangladesh.</p>
+                                <a href="#" class="text-primary fw-bold text-decoration-none small" data-page="documents" onclick="document.querySelector('[data-page=documents]').click()">View Documents →</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100 border-0 shadow-sm overflow-hidden">
+                            <img src="images/interview-bg.jpg" class="card-img-top" alt="Interview" style="height: 200px; object-fit: cover;">
+                            <div class="card-body p-4">
+                                <span class="card-tag mb-2 d-inline-block">Interview</span>
+                                <h3 class="h5 fw-bold mb-3">Abdul Karim Khandker</h3>
+                                <p class="small text-muted mb-4">Recounts the strategic planning and aerial operations during the Liberation War, including coordination with Indian forces.</p>
+                                <a href="#" class="text-primary fw-bold text-decoration-none small" data-page="interviews" onclick="document.querySelector('[data-page=interviews]').click()">View Interviews →</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100 border-0 shadow-sm overflow-hidden">
+                            <img src="images/gallery-1.jpg" class="card-img-top" alt="Photograph" style="height: 200px; object-fit: cover;">
+                            <div class="card-body p-4">
+                                <span class="card-tag mb-2 d-inline-block">Photograph</span>
+                                <h3 class="h5 fw-bold mb-3">Freedom Fighters Crossing River</h3>
+                                <p class="small text-muted mb-4">Mukti Bahini fighters crossing a river during operations in the countryside, demonstrating their resilience and determination.</p>
+                                <a href="#" class="text-primary fw-bold text-decoration-none small" data-page="gallery" onclick="document.querySelector('[data-page=gallery]').click()">View Gallery →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quote -->
+        <div class="bg-primary-dark section-padding text-center text-white">
+            <div class="container">
+                <blockquote class="mb-0">
+                    <p class="display-6 fst-italic mb-3" style="font-family: 'Playfair Display', serif;">"The struggle this time is for our emancipation, the struggle this time is for our independence."</p>
+                    <footer class="text-gold fw-bold">— Sheikh Mujibur Rahman, 7th March 1971</footer>
+                </blockquote>
+            </div>
+        </div>
+
+        <!-- Timeline -->
+        <div class="section-padding bg-alt">
+            <div class="container">
+                <div class="section-header text-center mb-5">
+                    <h2>Timeline of Key Events</h2>
+                    <p class="text-muted mx-auto" style="max-width: 600px;">A chronological overview of the pivotal moments that led to the liberation of Bangladesh.</p>
+                </div>
+                <div id="timeline-container" class="timeline">
+                    <!-- Dynamic Content -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== DOCUMENTS SECTION ===== -->
+    <section id="documents" class="page-section d-none">
+        <div class="bg-dark text-white py-5 text-center position-relative overflow-hidden">
+            <div class="container py-4">
+                <h1 class="display-4 fw-bold mb-2">Historical Documents</h1>
+                <p class="lead opacity-75">Explore the official records and documents of the Liberation War</p>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb justify-content-center mb-0">
+                        <li class="breadcrumb-item"><a href="#" class="text-gold text-decoration-none" data-page="home" onclick="document.querySelector('[data-page=home]').click()">Home</a></li>
+                        <li class="breadcrumb-item active text-white-50" aria-current="page">Documents</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+        <div class="section-padding">
+            <div class="container">
+                <div class="section-header text-center mb-4">
+                    <h2>Document Catalog</h2>
+                    <p class="text-muted">Browse treaties, declarations, official correspondence, and other records.</p>
+                </div>
+                <div id="doc-filters" class="d-flex justify-content-center gap-2 mb-5 flex-wrap">
+                    <!-- Dynamic Filters -->
+                </div>
+                <div id="documents-grid" class="row">
+                    <!-- Dynamic Content -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== INTERVIEWS SECTION ===== -->
+    <section id="interviews" class="page-section d-none">
+        <div class="bg-dark text-white py-5 text-center position-relative overflow-hidden">
+            <div class="container py-4">
+                <h1 class="display-4 fw-bold mb-2">Interviews & Testimonies</h1>
+                <p class="lead opacity-75">Hear the voices of those who lived through the Liberation War</p>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb justify-content-center mb-0">
+                        <li class="breadcrumb-item"><a href="#" class="text-gold text-decoration-none" data-page="home" onclick="document.querySelector('[data-page=home]').click()">Home</a></li>
+                        <li class="breadcrumb-item active text-white-50" aria-current="page">Interviews</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+        <div class="section-padding">
+            <div class="container">
+                <div class="section-header text-center mb-5">
+                    <h2>Voices of Liberation</h2>
+                    <p class="text-muted">Listen to firsthand accounts from freedom fighters, intellectuals, and civilians.</p>
+                </div>
+                <div id="interviews-grid" class="row">
+                    <!-- Dynamic Content -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== GALLERY SECTION ===== -->
+    <section id="gallery" class="page-section d-none">
+        <div class="bg-dark text-white py-5 text-center position-relative overflow-hidden">
+            <div class="container py-4">
+                <h1 class="display-4 fw-bold mb-2">Photograph Gallery</h1>
+                <p class="lead opacity-75">A visual journey through the historic moments of 1971</p>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb justify-content-center mb-0">
+                        <li class="breadcrumb-item"><a href="#" class="text-gold text-decoration-none" data-page="home" onclick="document.querySelector('[data-page=home]').click()">Home</a></li>
+                        <li class="breadcrumb-item active text-white-50" aria-current="page">Gallery</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+        <div class="section-padding">
+            <div class="container">
+                <div class="section-header text-center mb-4">
+                    <h2>Photographs of the Liberation War</h2>
+                    <p class="text-muted">A curated collection capturing key moments, places, and people.</p>
+                </div>
+                <div id="gal-filters" class="d-flex justify-content-center gap-2 mb-5 flex-wrap">
+                    <!-- Dynamic Filters -->
+                </div>
+                <div id="gallery-grid" class="row">
+                    <!-- Dynamic Content -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT SECTION ===== -->
+    <section id="contact" class="page-section d-none">
+        <div class="bg-dark text-white py-5 text-center position-relative overflow-hidden">
+            <div class="container py-4">
+                <h1 class="display-4 fw-bold mb-2">Contact Us</h1>
+                <p class="lead opacity-75">Get in touch or contribute materials to the archive</p>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb justify-content-center mb-0">
+                        <li class="breadcrumb-item"><a href="#" class="text-gold text-decoration-none" data-page="home" onclick="document.querySelector('[data-page=home]').click()">Home</a></li>
+                        <li class="breadcrumb-item active text-white-50" aria-current="page">Contact</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+        <div class="section-padding">
+            <div class="container">
+                <div class="row g-5">
+                    <div class="col-lg-6">
+                        <h2 class="h3 fw-bold mb-4">Get In Touch</h2>
+                        <p class="text-muted mb-5">Have questions, feedback, or materials to contribute? We would love to hear from you. Your contributions help preserve this important history for future generations.</p>
+                        
+                        <div class="d-flex gap-4 mb-4">
+                            <div class="bg-light rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; flex-shrink: 0;">
+                                <i class="bi bi-geo-alt text-primary fs-4"></i>
+                            </div>
+                            <div>
+                                <h4 class="h6 fw-bold mb-1">Address</h4>
+                                <p class="small text-muted mb-0">Liberation War Museum<br>5 Segun Bagicha, Dhaka 1000, Bangladesh</p>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-4 mb-4">
+                            <div class="bg-light rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; flex-shrink: 0;">
+                                <i class="bi bi-envelope text-primary fs-4"></i>
+                            </div>
+                            <div>
+                                <h4 class="h6 fw-bold mb-1">Email</h4>
+                                <p class="small text-muted mb-0">archive@liberationwar.org.bd</p>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-4 mb-4">
+                            <div class="bg-light rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; flex-shrink: 0;">
+                                <i class="bi bi-telephone text-primary fs-4"></i>
+                            </div>
+                            <div>
+                                <h4 class="h6 fw-bold mb-1">Phone</h4>
+                                <p class="small text-muted mb-0">+880-2-9559091</p>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-4">
+                            <div class="bg-light rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; flex-shrink: 0;">
+                                <i class="bi bi-clock text-primary fs-4"></i>
+                            </div>
+                            <div>
+                                <h4 class="h6 fw-bold mb-1">Working Hours</h4>
+                                <p class="small text-muted mb-0">Sun – Thu: 10:00 AM – 5:00 PM<br>Fri – Sat: Closed</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <form id="contact-form" class="bg-white p-5 rounded shadow-sm border">
+                            <div id="form-success" class="alert alert-success d-none mb-4" role="alert">
+                                ✅ Thank you! Your message has been submitted successfully.
+                            </div>
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-bold">Full Name *</label>
+                                    <input type="text" class="form-control" placeholder="John Doe" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-bold">Email *</label>
+                                    <input type="email" class="form-control" placeholder="john@example.com" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label small fw-bold">Subject *</label>
+                                <select class="form-select" required>
+                                    <option value="" selected disabled>Select a subject</option>
+                                    <option>General Inquiry</option>
+                                    <option>Contribute Materials</option>
+                                    <option>Feedback</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label small fw-bold">Message *</label>
+                                <textarea class="form-control" rows="4" placeholder="Your message..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-5 pb-5">
+                <div class="col-lg-4">
+                    <h4 class="navbar-brand text-white mb-4">Liberation War Archive</h4>
+                    <p class="small opacity-75">A comprehensive digital archive dedicated to preserving the history and memories of the 1971 Liberation War of Bangladesh. Our mission is to ensure that the sacrifices and stories of this pivotal moment in history are never forgotten.</p>
+                </div>
+                <div class="col-md-4 col-lg-2">
+                    <h4>Quick Links</h4>
+                    <nav>
+                        <a href="#" class="footer-link small" data-page="home" onclick="document.querySelector('[data-page=home]').click()">Home</a>
+                        <a href="#" class="footer-link small" data-page="documents" onclick="document.querySelector('[data-page=documents]').click()">Documents</a>
+                        <a href="#" class="footer-link small" data-page="interviews" onclick="document.querySelector('[data-page=interviews]').click()">Interviews</a>
+                        <a href="#" class="footer-link small" data-page="gallery" onclick="document.querySelector('[data-page=gallery]').click()">Gallery</a>
+                    </nav>
+                </div>
+                <div class="col-md-4 col-lg-3">
+                    <h4>Resources</h4>
+                    <nav>
+                        <a href="#" class="footer-link small">Research Papers</a>
+                        <a href="#" class="footer-link small">Educational Materials</a>
+                        <a href="#" class="footer-link small">Bibliography</a>
+                        <a href="#" class="footer-link small">Related Museums</a>
+                    </nav>
+                </div>
+                <div class="col-md-4 col-lg-3">
+                    <h4>Contact</h4>
+                    <p class="small mb-2"><i class="bi bi-geo-alt me-2"></i> 5 Segun Bagicha, Dhaka 1000</p>
+                    <p class="small mb-2"><i class="bi bi-envelope me-2"></i> archive@liberationwar.org.bd</p>
+                    <p class="small mb-2"><i class="bi bi-telephone me-2"></i> +880-2-9559091</p>
+                </div>
+            </div>
+            <div class="border-top border-secondary-subtle py-4 text-center opacity-50">
+                <p class="small mb-0">© 2024 Liberation War Archive, Bangladesh. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== MODALS ===== -->
+    <!-- Document Modal -->
+    <div class="modal fade" id="docModal" tabindex="-1" aria-labelledby="docModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title h6 fw-bold" id="docModalLabel">Document Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4" id="docModalBody">
+                    <!-- Dynamic Content -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interview Modal -->
+    <div class="modal fade" id="interviewModal" tabindex="-1" aria-labelledby="interviewModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title h6 fw-bold" id="interviewModalLabel">Interview Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4" id="interviewModalBody">
+                    <!-- Dynamic Content -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox -->
+    <div id="lightbox">
+        <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+        <span class="lightbox-prev" onclick="changeLightbox(-1)">&#10094;</span>
+        <div class="text-center px-4">
+            <img id="lightbox-img" src="" alt="Gallery" class="img-fluid rounded shadow-lg mb-3" style="max-height: 70vh;">
+            <div id="lightbox-caption" class="text-white">
+                <h3 id="lightbox-title" class="h5 fw-bold mb-2"></h3>
+                <p id="lightbox-desc" class="small opacity-75 mb-1"></p>
+                <p id="lightbox-meta" class="x-small opacity-50"></p>
+                <a id="lightbox-download" href="#" download class="btn btn-sm btn-outline-light mt-3 px-4">Download Image</a>
+            </div>
+        </div>
+        <span class="lightbox-next" onclick="changeLightbox(1)">&#10095;</span>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/script.js"></script>
+</body>
+</html>

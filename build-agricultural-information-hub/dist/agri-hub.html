@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agricultural Information Hub</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#home">
+                <span class="fs-4">🌾</span> AgriHub
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <nav class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#guides">Farming Guides</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#crops">Crop Details</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#pest">Pest Control</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content text-center text-white">
+            <span class="display-4 mb-3 d-block">🌱</span>
+            <h1 class="display-4 fw-bold mb-3">Agricultural Information Hub</h1>
+            <p class="lead mb-4 mx-auto" style="max-width: 700px;">
+                Your comprehensive resource for farming guides, crop information, pest control
+                strategies, and expert agricultural advice. Empowering farmers with knowledge
+                for better yields and sustainable practices.
+            </p>
+            <div class="d-flex flex-wrap gap-3 justify-content-center">
+                <a href="#guides" class="btn btn-success btn-lg">📖 Explore Guides</a>
+                <a href="#crops" class="btn btn-outline-light btn-lg">🌾 View Crops</a>
+                <a href="#contact" class="btn btn-warning btn-lg">✉️ Contact Experts</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Featured Sections -->
+    <section class="py-5 bg-white">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">What You'll Find Here</h2>
+                <p class="text-muted mx-auto" style="max-width: 600px;">
+                    Explore our comprehensive collection of agricultural resources designed
+                    to help farmers of all levels succeed.
+                </p>
+            </div>
+            <div class="row g-4">
+                <div class="col-sm-6 col-lg-3">
+                    <a href="#guides" class="card feature-card h-100 text-decoration-none border-success">
+                        <div class="card-body">
+                            <div class="feature-icon bg-success-subtle text-success">📖</div>
+                            <h5 class="card-title fw-bold">Farming Guides</h5>
+                            <p class="card-text text-muted small">
+                                Step-by-step tutorials on soil preparation, irrigation, composting, and modern farming techniques.
+                            </p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <a href="#crops" class="card feature-card h-100 text-decoration-none border-warning">
+                        <div class="card-body">
+                            <div class="feature-icon bg-warning-subtle text-warning">🌾</div>
+                            <h5 class="card-title fw-bold">Crop Details</h5>
+                            <p class="card-text text-muted small">
+                                Comprehensive profiles of grains, fruits, vegetables, and cash crops with cultivation methods.
+                            </p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <a href="#pest" class="card feature-card h-100 text-decoration-none border-danger">
+                        <div class="card-body">
+                            <div class="feature-icon bg-danger-subtle text-danger">🐛</div>
+                            <h5 class="card-title fw-bold">Pest Control</h5>
+                            <p class="card-text text-muted small">
+                                Integrated pest management with biological controls, organic remedies, and prevention tips.
+                            </p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <a href="#contact" class="card feature-card h-100 text-decoration-none border-primary">
+                        <div class="card-body">
+                            <div class="feature-icon bg-primary-subtle text-primary">👨‍🌾</div>
+                            <h5 class="card-title fw-bold">Expert Advice</h5>
+                            <p class="card-text text-muted small">
+                                Connect with agricultural experts for personalized guidance and assistance.
+                            </p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-4 bg-success text-white">
+        <div class="container">
+            <div class="row text-center g-4">
+                <div class="col-6 col-md-3">
+                    <span class="fs-2 d-block">📖</span>
+                    <h3 class="fw-bold mb-0">6+</h3>
+                    <small class="text-white-50">Farming Guides</small>
+                </div>
+                <div class="col-6 col-md-3">
+                    <span class="fs-2 d-block">🌾</span>
+                    <h3 class="fw-bold mb-0">6+</h3>
+                    <small class="text-white-50">Crop Profiles</small>
+                </div>
+                <div class="col-6 col-md-3">
+                    <span class="fs-2 d-block">🐛</span>
+                    <h3 class="fw-bold mb-0">5+</h3>
+                    <small class="text-white-50">Pest Strategies</small>
+                </div>
+                <div class="col-6 col-md-3">
+                    <span class="fs-2 d-block">👨‍🌾</span>
+                    <h3 class="fw-bold mb-0">24/7</h3>
+                    <small class="text-white-50">Expert Support</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Farming Guides Section -->
+    <section id="guides" class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="fs-1 d-block mb-2">📖</span>
+                <h2 class="fw-bold">Farming Guides</h2>
+                <p class="text-muted mx-auto" style="max-width: 600px;">
+                    Comprehensive guides covering various aspects of farming practices, techniques, and methodologies.
+                </p>
+            </div>
+
+            <!-- Filters -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h6 class="text-muted text-uppercase small mb-3">Filter Guides</h6>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label for="filterCategory" class="form-label small fw-medium">Crop Type</label>
+                            <select id="filterCategory" class="form-select">
+                                <option value="All">All</option>
+                                <option value="Grains">Grains</option>
+                                <option value="Vegetables">Vegetables</option>
+                                <option value="All Crops">All Crops</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="filterSeason" class="form-label small fw-medium">Season</label>
+                            <select id="filterSeason" class="form-select">
+                                <option value="All">All</option>
+                                <option value="Spring">Spring</option>
+                                <option value="All Seasons">All Seasons</option>
+                                <option value="Pre-Season">Pre-Season</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="filterMethod" class="form-label small fw-medium">Method</label>
+                            <select id="filterMethod" class="form-select">
+                                <option value="All">All</option>
+                                <option value="Conventional">Conventional</option>
+                                <option value="Modern">Modern</option>
+                                <option value="Organic">Organic</option>
+                                <option value="Traditional">Traditional</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Guide Cards -->
+            <div class="row g-4" id="guidesContainer">
+                <!-- Guide 1 -->
+                <div class="col-md-6 col-lg-4 guide-card" data-category="Grains" data-season="Spring" data-method="Conventional">
+                    <article class="card h-100">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <span class="fs-2">🌾</span>
+                                <span class="badge bg-primary-subtle text-primary">Conventional</span>
+                            </div>
+                            <h5 class="card-title fw-bold">Soil Preparation for Planting</h5>
+                            <div class="mb-2">
+                                <span class="badge bg-light text-dark me-1">📂 Grains</span>
+                                <span class="badge bg-light text-dark">🗓️ Spring</span>
+                            </div>
+                            <p class="card-text text-muted small">
+                                Learn how to properly prepare your soil before planting to ensure healthy crop growth and maximum yield.
+                            </p>
+                            <button class="btn btn-success w-100" data-bs-toggle="modal" data-bs-target="#guideModal1">
+                                Read Full Guide →
+                            </button>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Guide 2 -->
+                <div class="col-md-6 col-lg-4 guide-card" data-category="Vegetables" data-season="All Seasons" data-method="Modern">
+                    <article class="card h-100">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <span class="fs-2">🥬</span>
+                                <span class="badge bg-purple-subtle text-purple">Modern</span>
+                            </div>
+                            <h5 class="card-title fw-bold">Drip Irrigation Setup Guide</h5>
+                            <div class="mb-2">
+                                <span class="badge bg-light text-dark me-1">📂 Vegetables</span>
+                                <span class="badge bg-light text-dark">🗓️ All Seasons</span>
+                            </div>
+                            <p class="card-text text-muted small">
+                                A complete guide to setting up a drip irrigation system for efficient water usage and better crop yields.
+                            </p>
+                            <button class="btn btn-success w-100" data-bs-toggle="modal" data-bs-target="#guideModal2">
+                                Read Full Guide →
+                            </button>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Guide 3 -->
+                <div class="col-md-6 col-lg-4 guide-card" data-category="All Crops" data-season="All Seasons" data-method="Organic">
+                    <article class="card h-100">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <span class="fs-2">🌿</span>
+                                <span class="badge bg-success-subtle text-success">Organic</span>
+                            </div>
+                            <h5 class="card-title fw-bold">Organic Composting Techniques</h5>
+                            <div class="mb-2">
+                                <span class="badge bg-light text-dark me-1">📂 All Crops</span>
+                                <span class="badge bg-light text-dark">🗓️ All Seasons</span>
+                            </div>
+                            <p class="card-text text-muted small">
+                                Master the art of composting to create nutrient-rich organic matter for your farm.
+                            </p>
+                            <button class="btn btn-success w-100" data-bs-toggle="modal" data-bs-target="#guideModal3">
+                                Read Full Guide →
+                            </button>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Guide 4 -->
+                <div class="col-md-6 col-lg-4 guide-card" data-category="Grains" data-season="Pre-Season" data-method="Conventional">
+                    <article class="card h-100">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <span class="fs-2">🌾</span>
+                                <span class="badge bg-primary-subtle text-primary">Conventional</span>
+                            </div>
+                            <h5 class="card-title fw-bold">Seed Selection & Treatment</h5>
+                            <div class="mb-2">
+                                <span class="badge bg-light text-dark me-1">📂 Grains</span>
+                                <span class="badge bg-light text-dark">🗓️ Pre-Season</span>
+                            </div>
+                            <p class="card-text text-muted small">
+                                Choose the right seeds and treat them properly to improve germination rates.
+                            </p>
+                            <button class="btn btn-success w-100" data-bs-toggle="modal" data-bs-target="#guideModal4">
+                                Read Full Guide →
+                            </button>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Guide 5 -->
+                <div class="col-md-6 col-lg-4 guide-card" data-category="Vegetables" data-season="Spring" data-method="Organic">
+                    <article class="card h-100">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <span class="fs-2">🥬</span>
+                                <span class="badge bg-success-subtle text-success">Organic</span>
+                            </div>
+                            <h5 class="card-title fw-bold">Raised Bed Vegetable Gardening</h5>
+                            <div class="mb-2">
+                                <span class="badge bg-light text-dark me-1">📂 Vegetables</span>
+                                <span class="badge bg-light text-dark">🗓️ Spring</span>
+                            </div>
+                            <p class="card-text text-muted small">
+                                Build and maintain raised beds for growing vegetables with better drainage.
+                            </p>
+                            <button class="btn btn-success w-100" data-bs-toggle="modal" data-bs-target="#guideModal5">
+                                Read Full Guide →
+                            </button>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Guide 6 -->
+                <div class="col-md-6 col-lg-4 guide-card" data-category="All Crops" data-season="All Seasons" data-method="Traditional">
+                    <article class="card h-100">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <span class="fs-2">🌿</span>
+                                <span class="badge bg-warning-subtle text-warning">Traditional</span>
+                            </div>
+                            <h5 class="card-title fw-bold">Seasonal Crop Planning Calendar</h5>
+                            <div class="mb-2">
+                                <span class="badge bg-light text-dark me-1">📂 All Crops</span>
+                                <span class="badge bg-light text-dark">🗓️ All Seasons</span>
+                            </div>
+                            <p class="card-text text-muted small">
+                                Plan your planting, growing, and harvesting schedule throughout the year.
+                            </p>
+                            <button class="btn btn-success w-100" data-bs-toggle="modal" data-bs-target="#guideModal6">
+                                Read Full Guide →
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <!-- No Results Message -->
+            <div id="noGuidesMessage" class="text-center py-5 d-none">
+                <span class="fs-1 d-block mb-2">🔍</span>
+                <p class="text-muted">No guides match your filters. Try adjusting the criteria above.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guide Modals -->
+    <!-- Modal 1 -->
+    <div class="modal fade" id="guideModal1" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <div>
+                        <h5 class="modal-title fw-bold">Soil Preparation for Planting</h5>
+                        <small>📂 Grains • 🗓️ Spring • ⚙️ Conventional</small>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="text-muted mb-4">Learn how to properly prepare your soil before planting to ensure healthy crop growth and maximum yield.</p>
+                    
+                    <h6 class="fw-bold mb-3">📋 Step-by-Step Instructions</h6>
+                    <ol class="list-group list-group-numbered mb-4">
+                        <li class="list-group-item">Test your soil pH and nutrient levels using a soil testing kit.</li>
+                        <li class="list-group-item">Clear the field of weeds, rocks, and debris.</li>
+                        <li class="list-group-item">Add organic matter such as compost or well-rotted manure.</li>
+                        <li class="list-group-item">Till the soil to a depth of 8–12 inches to loosen compacted layers.</li>
+                        <li class="list-group-item">Level the field and create proper drainage channels.</li>
+                        <li class="list-group-item">Apply recommended fertilizers based on soil test results.</li>
+                        <li class="list-group-item">Allow the soil to settle for 1–2 weeks before planting.</li>
+                    </ol>
+
+                    <h6 class="fw-bold mb-3">💡 Tips & Best Practices</h6>
+                    <ul class="list-group">
+                        <li class="list-group-item">✦ Avoid tilling when soil is too wet to prevent compaction.</li>
+                        <li class="list-group-item">✦ Rotate crops annually to maintain soil health.</li>
+                        <li class="list-group-item">✦ Use cover crops in the off-season to prevent erosion.</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close Guide</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2 -->
+    <div class="modal fade" id="guideModal2" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <div>
+                        <h5 class="modal-title fw-bold">Drip Irrigation Setup Guide</h5>
+                        <small>📂 Vegetables • 🗓️ All Seasons • ⚙️ Modern</small>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="text-muted mb-4">A complete guide to setting up a drip irrigation system for efficient water usage and better crop yields.</p>
+                    
+                    <h6 class="fw-bold mb-3">📋 Step-by-Step Instructions</h6>
+                    <ol class="list-group list-group-numbered mb-4">
+                        <li class="list-group-item">Plan the layout based on your field size and crop rows.</li>
+                        <li class="list-group-item">Install the main water supply line and connect to a water source.</li>
+                        <li class="list-group-item">Attach pressure regulators and filters to prevent clogging.</li>
+                        <li class="list-group-item">Lay out drip lines along crop rows at the base of plants.</li>
+                        <li class="list-group-item">Install emitters at appropriate spacing for your crop type.</li>
+                        <li class="list-group-item">Test the system for uniform water distribution.</li>
+                        <li class="list-group-item">Set up a timer for automated watering schedules.</li>
+                    </ol>
+
+                    <h6 class="fw-bold mb-3">💡 Tips & Best Practices</h6>
+                    <ul class="list-group">
+                        <li class="list-group-item">✦ Clean filters regularly to maintain water flow.</li>
+                        <li class="list-group-item">✦ Check emitters periodically for blockages.</li>
+                        <li class="list-group-item">✦ Adjust watering frequency based on weather conditions.</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close Guide</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 3 -->
+    <div class="modal fade" id="guideModal3" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <div>
+                        <h5 class="modal-title fw-bold">Organic Composting Techniques</h5>
+                        <small>📂 All Crops • 🗓️ All Seasons • ⚙️ Organic</small>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="text-muted mb-4">Master the art of composting to create nutrient-rich organic matter for your farm, reducing waste and improving soil health.</p>
+                    
+                    <h6 class="fw-bold mb-3">📋 Step-by-Step Instructions</h6>
+                    <ol class="list-group list-group-numbered mb-4">
+                        <li class="list-group-item">Select a shaded, well-drained spot for your compost pile.</li>
+                        <li class="list-group-item">Layer green materials (kitchen scraps, grass) with brown materials (leaves, straw).</li>
+                        <li class="list-group-item">Maintain a ratio of roughly 3 parts brown to 1 part green material.</li>
+                        <li class="list-group-item">Keep the pile moist but not waterlogged — like a damp sponge.</li>
+                        <li class="list-group-item">Turn the compost pile every 2–3 weeks for aeration.</li>
+                        <li class="list-group-item">Monitor temperature — it should heat up to 130–160°F internally.</li>
+                        <li class="list-group-item">Compost is ready when it is dark, crumbly, and earthy-smelling (8–12 weeks).</li>
+                    </ol>
+
+                    <h6 class="fw-bold mb-3">💡 Tips & Best Practices</h6>
+                    <ul class="list-group">
+                        <li class="list-group-item">✦ Avoid adding meat, dairy, or oily foods to the compost.</li>
+                        <li class="list-group-item">✦ Chop materials into smaller pieces for faster decomposition.</li>
+                        <li class="list-group-item">✦ Add a compost activator to speed up the process.</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close Guide</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 4 -->
+    <div class="modal fade" id="guideModal4" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <div>
+                        <h5 class="modal-title fw-bold">Seed Selection & Treatment</h5>
+                        <small>📂 Grains • 🗓️ Pre-Season • ⚙️ Conventional</small>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="text-muted mb-4">Choose the right seeds and treat them properly to improve germination rates and protect young seedlings from disease.</p>
+                    
+                    <h6 class="fw-bold mb-3">📋 Step-by-Step Instructions</h6>
+                    <ol class="list-group list-group-numbered mb-4">
+                        <li class="list-group-item">Select certified seeds from reputable suppliers.</li>
+                        <li class="list-group-item">Choose varieties suited to your local climate and soil type.</li>
+                        <li class="list-group-item">Inspect seeds for physical damage, discoloration, or mold.</li>
+                        <li class="list-group-item">Perform a germination test by sprouting 10 seeds in a damp paper towel.</li>
+                        <li class="list-group-item">Treat seeds with recommended fungicide or bio-agent.</li>
+                        <li class="list-group-item">Soak seeds in lukewarm water for 12–24 hours before planting if required.</li>
+                        <li class="list-group-item">Store unused seeds in a cool, dry place in airtight containers.</li>
+                    </ol>
+
+                    <h6 class="fw-bold mb-3">💡 Tips & Best Practices</h6>
+                    <ul class="list-group">
+                        <li class="list-group-item">✦ Always check the seed expiration date before purchasing.</li>
+                        <li class="list-group-item">✦ Use disease-resistant varieties whenever possible.</li>
+                        <li class="list-group-item">✦ Keep records of seed performance for future seasons.</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close Guide</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 5 -->
+    <div class="modal fade" id="guideModal5" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <div>
+                        <h5 class="modal-title fw-bold">Raised Bed Vegetable Gardening</h5>
+                        <small>📂 Vegetables • 🗓️ Spring • ⚙️ Organic</small>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="text-muted mb-4">Build and maintain raised beds for growing vegetables with better drainage, easier weed control, and higher yields per square foot.</p>
+                    
+                    <h6 class="fw-bold mb-3">📋 Step-by-Step Instructions</h6>
+                    <ol class="list-group list-group-numbered mb-4">
+                        <li class="list-group-item">Choose a location that receives at least 6–8 hours of sunlight daily.</li>
+                        <li class="list-group-item">Build frames using untreated wood, bricks, or galvanized metal (4ft wide recommended).</li>
+                        <li class="list-group-item">Line the bottom with cardboard or landscape fabric to suppress weeds.</li>
+                        <li class="list-group-item">Fill beds with a mix of topsoil, compost, and perlite or vermiculite.</li>
+                        <li class="list-group-item">Plan your planting layout using square-foot gardening principles.</li>
+                        <li class="list-group-item">Install supports for climbing vegetables like tomatoes and beans.</li>
+                        <li class="list-group-item">Mulch the surface to retain moisture and suppress weeds.</li>
+                    </ol>
+
+                    <h6 class="fw-bold mb-3">💡 Tips & Best Practices</h6>
+                    <ul class="list-group">
+                        <li class="list-group-item">✦ Keep beds no wider than 4 feet so you can reach the center from either side.</li>
+                        <li class="list-group-item">✦ Refresh soil with compost at the start of each growing season.</li>
+                        <li class="list-group-item">✦ Interplant companion crops to deter pests naturally.</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close Guide</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 6 -->
+    <div class="modal fade" id="guideModal6" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <div>
+                        <h5 class="modal-title fw-bold">Seasonal Crop Planning Calendar</h5>
+                        <small>📂 All Crops • 🗓️ All Seasons • ⚙️ Traditional</small>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="text-muted mb-4">Plan your planting, growing, and harvesting schedule throughout the year for maximum productivity and continuous harvests.</p>
+                    
+                    <h6 class="fw-bold mb-3">📋 Step-by-Step Instructions</h6>
+                    <ol class="list-group list-group-numbered mb-4">
+                        <li class="list-group-item">Determine your local climate zone and frost dates.</li>
+                        <li class="list-group-item">List crops you want to grow and their days-to-maturity.</li>
+                        <li class="list-group-item">Create a month-by-month planting calendar working backward from harvest dates.</li>
+                        <li class="list-group-item">Plan succession plantings every 2–3 weeks for continuous harvest.</li>
+                        <li class="list-group-item">Schedule soil preparation 2–4 weeks before each planting date.</li>
+                        <li class="list-group-item">Include cover crop periods during fallow seasons.</li>
+                        <li class="list-group-item">Review and adjust the plan each year based on results.</li>
+                    </ol>
+
+                    <h6 class="fw-bold mb-3">💡 Tips & Best Practices</h6>
+                    <ul class="list-group">
+                        <li class="list-group-item">✦ Use a spreadsheet or garden planner app to stay organized.</li>
+                        <li class="list-group-item">✦ Factor in crop rotation to prevent soil depletion.</li>
+                        <li class="list-group-item">✦ Keep a journal to track weather patterns and crop performance.</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close Guide</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Crop Details Section -->
+    <section id="crops" class="py-5 bg-white">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="fs-1 d-block mb-2">🌾</span>
+                <h2 class="fw-bold">Crop Details</h2>
+                <p class="text-muted mx-auto" style="max-width: 600px;">
+                    Comprehensive information on different crops including varieties, cultivation methods, soil requirements, and harvesting techniques.
+                </p>
+            </div>
+
+            <!-- Category Tabs -->
+            <div class="d-flex flex-wrap justify-content-center gap-2 mb-4">
+                <button class="btn btn-success crop-filter active" data-category="All">🌍 All</button>
+                <button class="btn btn-outline-secondary crop-filter" data-category="Grains">🌾 Grains</button>
+                <button class="btn btn-outline-secondary crop-filter" data-category="Fruits">🍎 Fruits</button>
+                <button class="btn btn-outline-secondary crop-filter" data-category="Vegetables">🥬 Vegetables</button>
+                <button class="btn btn-outline-secondary crop-filter" data-category="Cash Crops">💰 Cash Crops</button>
+            </div>
+
+            <!-- Crop Cards -->
+            <div class="row g-4" id="cropsContainer">
+                <!-- Wheat -->
+                <div class="col-sm-6 col-lg-4 crop-card" data-category="Grains">
+                    <article class="card h-100">
+                        <img src="/images/wheat.jpg" class="card-img-top crop-image" alt="Wheat">
+                        <span class="badge bg-warning position-absolute top-0 end-0 m-2">Grains</span>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Wheat</h5>
+                            <div class="mb-2">
+                                <span class="badge bg-light text-dark me-1">🗓️ Winter / Spring</span>
+                                <span class="badge bg-info-subtle text-info">💧 450–650 mm</span>
+                            </div>
+                            <p class="card-text text-muted small">Wheat is planted in rows with a seed drill at a depth of 1–2 inches...</p>
+                            <div class="mb-3">
+                                <small class="text-muted">Varieties:</small>
+                                <div class="d-flex flex-wrap gap-1 mt-1">
+                                    <span class="badge bg-success-subtle text-success">Hard Red Winter</span>
+                                    <span class="badge bg-success-subtle text-success">Soft White</span>
+                                    <span class="badge bg-success-subtle text-success">Durum</span>
+                                </div>
+                            </div>
+                            <button class="btn btn-success w-100" data-bs-toggle="modal" data-bs-target="#cropModal1">
+                                View Full Details →
+                            </button>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Rice -->
+                <div class="col-sm-6 col-lg-4 crop-card" data-category="Grains">
+                    <article class="card h-100">
+                        <img src="/images/rice.jpg" class="card-img-top crop-image" alt="Rice">
+                        <span class="badge bg-warning position-absolute top-0 end-0 m-2">Grains</span>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Rice</h5>
+                            <div class="mb-2">
+                                <span class="badge bg-light text-dark me-1">🗓️ Summer (Monsoon)</span>
+                                <span class="badge bg-info-subtle text-info">💧 1200–2000 mm</span>
+                            </div>
+                            <p class="card-text text-muted small">Rice is grown in flooded paddies or rain-fed fields...</p>
+                            <div class="mb-3">
+                                <small class="text-muted">Varieties:</small>
+                                <div class="d-flex flex-wrap gap-1 mt-1">
+                                    <span class="badge bg-success-subtle text-success">Basmati</span>
+                                    <span class="badge bg-success-subtle text-success">Jasmine</span>
+                                    <span class="badge bg-success-subtle text-success">Arborio</span>
+                                </div>
+                            </div>
+                            <button class="btn btn-success w-100" data-bs-toggle="modal" data-bs-target="#cropModal2">
+                                View Full Details →
+                            </button>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Tomato -->
+                <div class="col-sm-6 col-lg-4 crop-card" data-category="Vegetables">
+                    <article class="card h-100">
+                        <img src="/images/tomatoes.jpg" class="card-img-top crop-image" alt="Tomato">
+                        <span class="badge bg-success position-absolute top-0 end-0 m-2">Vegetables</span>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Tomato</h5>
+                            <div class="mb-2">
+                                <span class="badge bg-light text-dark me-1">🗓️ Spring / Summer</span>
+                                <span class="badge bg-info-subtle text-info">💧 600–800 mm</span>
+                            </div>
+                            <p class="card-text text-muted small">Start seeds indoors 6–8 weeks before last frost...</p>
+                            <div class="mb-3">
+                                <small class="text-muted">Varieties:</small>
+                                <div class="d-flex flex-wrap gap-1 mt-1">
+                                    <span class="badge bg-success-subtle text-success">Roma</span>
+                                    <span class="badge bg-success-subtle text-success">Cherry</span>
+                                    <span class="badge bg-success-subtle text-success">Beefsteak</span>
+                                </div>
+                            </div>
+                            <button class="btn btn-success w-100" data-bs-toggle="modal" data-bs-target="#cropModal3">
+                                View Full Details →
+                            </button>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Corn -->
+                <div class="col-sm-6 col-lg-4 crop-card" data-category="Grains">
+                    <article class="card h-100">
+                        <img src="/images/corn.jpg" class="card-img-top crop-image" alt="Corn">
+                        <span class="badge bg-warning position-absolute top-0 end-0 m-2">Grains</span>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Corn (Maize)</h5>
+                            <div class="mb-2">
+                                <span class="badge bg-light text-dark me-1">🗓️ Spring / Summer</span>
+                                <span class="badge bg-info-subtle text-info">💧 500–800 mm</span>
+                            </div>
+                            <p class="card-text text-muted small">Plant seeds directly in the ground 1–2 inches deep after last frost...</p>
+                            <div class="mb-3">
+                                <small class="text-muted">Varieties:</small>
+                                <div class="d-flex flex-wrap gap-1 mt-1">
+                                    <span class="badge bg-success-subtle text-success">Sweet Corn</span>
+                                    <span class="badge bg-success-subtle text-success">Dent Corn</span>
+                                    <span class="badge bg-success-subtle text-success">Popcorn</span>
+                                </div>
+                            </div>
+                            <button class="btn btn-success w-100" data-bs-toggle="modal" data-bs-target="#cropModal4">
+                                View Full Details →
+                            </button>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Mango -->
+                <div class="col-sm-6 col-lg-4 crop-card" data-category="Fruits">
+                    <article class="card h-100">
+                        <img src="/images/mangoes.jpg" class="card-img-top crop-image" alt="Mango">
+                        <span class="badge bg-danger position-absolute top-0 end-0 m-2">Fruits</span>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Mango</h5>
+                            <div class="mb-2">
+                                <span class="badge bg-light text-dark me-1">🗓️ Summer (Apr–Jul)</span>
+                                <span class="badge bg-info-subtle text-info">💧 Moderate</span>
+                            </div>
+                            <p class="card-text text-muted small">Propagated by grafting for true-to-type fruit...</p>
+                            <div class="mb-3">
+                                <small class="text-muted">Varieties:</small>
+                                <div class="d-flex flex-wrap gap-1 mt-1">
+                                    <span class="badge bg-success-subtle text-success">Alphonso</span>
+                                    <span class="badge bg-success-subtle text-success">Tommy Atkins</span>
+                                    <span class="badge bg-success-subtle text-success">Kent</span>
+                                </div>
+                            </div>
+                            <button class="btn btn-success w-100" data-bs-toggle="modal" data-bs-target="#cropModal5">
+                                View Full Details →
+                            </button>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Cotton -->
+                <div class="col-sm-6 col-lg-4 crop-card" data-category="Cash Crops">
+                    <article class="card h-100">
+                        <img src="/images/cotton.jpg" class="card-img-top crop-image" alt="Cotton">
+                        <span class="badge bg-purple position-absolute top-0 end-0 m-2">Cash Crops</span>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Cotton</h5>
+                            <div class="mb-2">
+                                <span class="badge bg-light text-dark me-1">🗓️ 150–180 days</span>
+                                <span class="badge bg-info-subtle text-info">💧 700–1300 mm</span>
+                            </div>
+                            <p class="card-text text-muted small">Plant seeds 1–2 inches deep after soil temperature reaches 65°F...</p>
+                            <div class="mb-3">
+                                <small class="text-muted">Varieties:</small>
+                                <div class="d-flex flex-wrap gap-1 mt-1">
+                                    <span class="badge bg-success-subtle text-success">Upland</span>
+                                    <span class="badge bg-success-subtle text-success">Egyptian</span>
+                                    <span class="badge bg-success-subtle text-success">Pima</span>
+                                </div>
+                            </div>
+                            <button class="btn btn-success w-100" data-bs-toggle="modal" data-bs-target="#cropModal6">
+                                View Full Details →
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Crop Modals (abbreviated for brevity - full content included) -->
+    <!-- Wheat Modal -->
+    <div class="modal fade" id="cropModal1" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header p-0 position-relative">
+                    <img src="/images/wheat.jpg" class="w-100" style="height: 200px; object-fit: cover;" alt="Wheat">
+                    <div class="position-absolute bottom-0 start-0 p-3 text-white" style="background: linear-gradient(transparent, rgba(0,0,0,0.7)); width: 100%;">
+                        <span class="badge bg-warning mb-1">Grains</span>
+                        <h5 class="modal-title fw-bold mb-0">Wheat</h5>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white position-absolute top-0 end-0 m-2" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-2 mb-4">
+                        <div class="col-4 text-center p-2 bg-success-subtle rounded">
+                            <small class="text-success">Season</small>
+                            <p class="fw-bold mb-0 small">Winter / Spring</p>
+                        </div>
+                        <div class="col-4 text-center p-2 bg-info-subtle rounded">
+                            <small class="text-info">Water Needs</small>
+                            <p class="fw-bold mb-0 small">450–650 mm</p>
+                        </div>
+                        <div class="col-4 text-center p-2 bg-warning-subtle rounded">
+                            <small class="text-warning">Varieties</small>
+                            <p class="fw-bold mb-0 small">4 types</p>
+                        </div>
+                    </div>
+                    <h6 class="fw-bold">🌱 Varieties</h6>
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                        <span class="badge bg-success">Hard Red Winter</span>
+                        <span class="badge bg-success">Soft White</span>
+                        <span class="badge bg-success">Durum</span>
+                        <span class="badge bg-success">Hard Red Spring</span>
+                    </div>
+                    <h6 class="fw-bold">🚜 Cultivation Method</h6>
+                    <p class="bg-light p-3 rounded small">Wheat is planted in rows with a seed drill at a depth of 1–2 inches. It requires well-drained loamy soil and moderate rainfall.</p>
+                    <h6 class="fw-bold">🌍 Soil Requirements</h6>
+                    <p class="bg-light p-3 rounded small">Loamy to clay loam soil with pH 6.0–7.5. Good drainage is essential.</p>
+                    <h6 class="fw-bold">📦 Common Uses</h6>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item small">✔ Bread and bakery products</li>
+                        <li class="list-group-item small">✔ Pasta and noodles</li>
+                        <li class="list-group-item small">✔ Animal feed</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close Details</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rice Modal -->
+    <div class="modal fade" id="cropModal2" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header p-0 position-relative">
+                    <img src="/images/rice.jpg" class="w-100" style="height: 200px; object-fit: cover;" alt="Rice">
+                    <div class="position-absolute bottom-0 start-0 p-3 text-white" style="background: linear-gradient(transparent, rgba(0,0,0,0.7)); width: 100%;">
+                        <span class="badge bg-warning mb-1">Grains</span>
+                        <h5 class="modal-title fw-bold mb-0">Rice</h5>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white position-absolute top-0 end-0 m-2" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <h6 class="fw-bold">🌱 Varieties</h6>
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                        <span class="badge bg-success">Basmati</span>
+                        <span class="badge bg-success">Jasmine</span>
+                        <span class="badge bg-success">Arborio</span>
+                        <span class="badge bg-success">Brown Rice</span>
+                    </div>
+                    <h6 class="fw-bold">🚜 Cultivation Method</h6>
+                    <p class="bg-light p-3 rounded small">Rice is grown in flooded paddies or rain-fed fields. Seeds are first raised in nursery beds, then transplanted.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close Details</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tomato Modal -->
+    <div class="modal fade" id="cropModal3" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header p-0 position-relative">
+                    <img src="/images/tomatoes.jpg" class="w-100" style="height: 200px; object-fit: cover;" alt="Tomato">
+                    <div class="position-absolute bottom-0 start-0 p-3 text-white" style="background: linear-gradient(transparent, rgba(0,0,0,0.7)); width: 100%;">
+                        <span class="badge bg-success mb-1">Vegetables</span>
+                        <h5 class="modal-title fw-bold mb-0">Tomato</h5>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white position-absolute top-0 end-0 m-2" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <h6 class="fw-bold">🌱 Varieties</h6>
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                        <span class="badge bg-success">Roma</span>
+                        <span class="badge bg-success">Cherry</span>
+                        <span class="badge bg-success">Beefsteak</span>
+                        <span class="badge bg-success">Heirloom</span>
+                    </div>
+                    <h6 class="fw-bold">🚜 Cultivation Method</h6>
+                    <p class="bg-light p-3 rounded small">Start seeds indoors 6–8 weeks before last frost. Transplant when soil reaches 60°F.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close Details</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Corn Modal -->
+    <div class="modal fade" id="cropModal4" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header p-0 position-relative">
+                    <img src="/images/corn.jpg" class="w-100" style="height: 200px; object-fit: cover;" alt="Corn">
+                    <div class="position-absolute bottom-0 start-0 p-3 text-white" style="background: linear-gradient(transparent, rgba(0,0,0,0.7)); width: 100%;">
+                        <span class="badge bg-warning mb-1">Grains</span>
+                        <h5 class="modal-title fw-bold mb-0">Corn (Maize)</h5>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white position-absolute top-0 end-0 m-2" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <h6 class="fw-bold">🌱 Varieties</h6>
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                        <span class="badge bg-success">Sweet Corn</span>
+                        <span class="badge bg-success">Dent Corn</span>
+                        <span class="badge bg-success">Flint Corn</span>
+                        <span class="badge bg-success">Popcorn</span>
+                    </div>
+                    <h6 class="fw-bold">🚜 Cultivation Method</h6>
+                    <p class="bg-light p-3 rounded small">Plant seeds 1–2 inches deep when soil is 60°F+. Plant in blocks for proper pollination.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close Details</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mango Modal -->
+    <div class="modal fade" id="cropModal5" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header p-0 position-relative">
+                    <img src="/images/mangoes.jpg" class="w-100" style="height: 200px; object-fit: cover;" alt="Mango">
+                    <div class="position-absolute bottom-0 start-0 p-3 text-white" style="background: linear-gradient(transparent, rgba(0,0,0,0.7)); width: 100%;">
+                        <span class="badge bg-danger mb-1">Fruits</span>
+                        <h5 class="modal-title fw-bold mb-0">Mango</h5>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white position-absolute top-0 end-0 m-2" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <h6 class="fw-bold">🌱 Varieties</h6>
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                        <span class="badge bg-success">Alphonso</span>
+                        <span class="badge bg-success">Tommy Atkins</span>
+                        <span class="badge bg-success">Kent</span>
+                        <span class="badge bg-success">Haden</span>
+                    </div>
+                    <h6 class="fw-bold">🚜 Cultivation Method</h6>
+                    <p class="bg-light p-3 rounded small">Propagated by grafting. Plant in well-drained soil with full sun exposure.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close Details</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cotton Modal -->
+    <div class="modal fade" id="cropModal6" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header p-0 position-relative">
+                    <img src="/images/cotton.jpg" class="w-100" style="height: 200px; object-fit: cover;" alt="Cotton">
+                    <div class="position-absolute bottom-0 start-0 p-3 text-white" style="background: linear-gradient(transparent, rgba(0,0,0,0.7)); width: 100%;">
+                        <span class="badge bg-purple mb-1">Cash Crops</span>
+                        <h5 class="modal-title fw-bold mb-0">Cotton</h5>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white position-absolute top-0 end-0 m-2" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <h6 class="fw-bold">🌱 Varieties</h6>
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                        <span class="badge bg-success">Upland Cotton</span>
+                        <span class="badge bg-success">Egyptian Cotton</span>
+                        <span class="badge bg-success">Pima Cotton</span>
+                    </div>
+                    <h6 class="fw-bold">🚜 Cultivation Method</h6>
+                    <p class="bg-light p-3 rounded small">Plant seeds 1–2 inches deep when soil reaches 65°F. Requires 150–180 frost-free days.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close Details</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pest Control Section -->
+    <section id="pest" class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="fs-1 d-block mb-2">🐛</span>
+                <h2 class="fw-bold">Pest Control Strategies</h2>
+                <p class="text-muted mx-auto" style="max-width: 600px;">
+                    Integrated pest management strategies including biological controls, organic remedies, and prevention techniques.
+                </p>
+            </div>
+
+            <!-- IPM Info -->
+            <div class="alert alert-success d-flex gap-3 mb-4">
+                <span class="fs-2">🌿</span>
+                <div>
+                    <h6 class="fw-bold mb-1">Integrated Pest Management (IPM)</h6>
+                    <p class="mb-0 small">IPM focuses on long-term prevention through biological control, habitat manipulation, and resistant varieties. Chemical pesticides are used only as a last resort.</p>
+                </div>
+            </div>
+
+            <!-- Pest Accordion -->
+            <div class="accordion" id="pestAccordion">
+                <!-- Aphids -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#pest1">
+                            <span class="pest-indicator bg-danger me-3"></span>
+                            <div>
+                                <strong>Aphids</strong>
+                                <div class="mt-1">
+                                    <span class="badge bg-danger-subtle text-danger me-1">Wheat</span>
+                                    <span class="badge bg-danger-subtle text-danger me-1">Tomatoes</span>
+                                    <span class="badge bg-danger-subtle text-danger">Cotton</span>
+                                </div>
+                            </div>
+                        </button>
+                    </h2>
+                    <div id="pest1" class="accordion-collapse collapse show" data-bs-parent="#pestAccordion">
+                        <div class="accordion-body">
+                            <p class="text-muted">Small sap-sucking insects that cluster on new growth. They reproduce rapidly and can transmit plant viruses.</p>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="bg-danger-subtle p-3 rounded">
+                                        <h6 class="fw-bold text-danger">⚠️ Symptoms</h6>
+                                        <ul class="small mb-0">
+                                            <li>Curled, yellowing leaves</li>
+                                            <li>Sticky honeydew residue</li>
+                                            <li>Stunted plant growth</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="bg-success-subtle p-3 rounded">
+                                        <h6 class="fw-bold text-success">🐞 Biological Control</h6>
+                                        <p class="small mb-0">Introduce ladybugs, lacewings, and parasitic wasps. Plant flowering borders for beneficial insects.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Corn Borer -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#pest2">
+                            <span class="pest-indicator bg-warning me-3"></span>
+                            <div>
+                                <strong>Corn Borer</strong>
+                                <div class="mt-1">
+                                    <span class="badge bg-danger-subtle text-danger me-1">Corn</span>
+                                    <span class="badge bg-danger-subtle text-danger">Sorghum</span>
+                                </div>
+                            </div>
+                        </button>
+                    </h2>
+                    <div id="pest2" class="accordion-collapse collapse" data-bs-parent="#pestAccordion">
+                        <div class="accordion-body">
+                            <p class="text-muted">Larvae that tunnel into corn stalks and ears, causing significant yield loss.</p>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="bg-danger-subtle p-3 rounded">
+                                        <h6 class="fw-bold text-danger">⚠️ Symptoms</h6>
+                                        <ul class="small mb-0">
+                                            <li>Small holes in leaves</li>
+                                            <li>Broken tassels and bent stalks</li>
+                                            <li>Tunnels inside stalks</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="bg-success-subtle p-3 rounded">
+                                        <h6 class="fw-bold text-success">🐞 Biological Control</h6>
+                                        <p class="small mb-0">Release Trichogramma wasps. Apply Bt spray during early larval stages.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tomato Hornworm -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#pest3">
+                            <span class="pest-indicator bg-success me-3"></span>
+                            <div>
+                                <strong>Tomato Hornworm</strong>
+                                <div class="mt-1">
+                                    <span class="badge bg-danger-subtle text-danger me-1">Tomatoes</span>
+                                    <span class="badge bg-danger-subtle text-danger">Peppers</span>
+                                </div>
+                            </div>
+                        </button>
+                    </h2>
+                    <div id="pest3" class="accordion-collapse collapse" data-bs-parent="#pestAccordion">
+                        <div class="accordion-body">
+                            <p class="text-muted">Large green caterpillars that can rapidly defoliate tomato plants.</p>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="bg-warning-subtle p-3 rounded">
+                                        <h6 class="fw-bold text-warning">🌿 Organic Remedy</h6>
+                                        <p class="small mb-0">Hand-pick caterpillars. Apply Bt spray. Use neem oil as deterrent.</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="bg-purple-subtle p-3 rounded">
+                                        <h6 class="fw-bold text-purple">🛡️ Prevention</h6>
+                                        <p class="small mb-0">Till soil in fall. Plant companion crops like basil and marigolds.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-5 bg-white">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="fs-1 d-block mb-2">✉️</span>
+                <h2 class="fw-bold">Contact Agricultural Experts</h2>
+                <p class="text-muted mx-auto" style="max-width: 600px;">
+                    Submit inquiries, seek advice, or request additional information from our team of experts.
+                </p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Contact Info -->
+                <div class="col-lg-4">
+                    <div class="bg-success text-white rounded p-4 mb-4">
+                        <h5 class="fw-bold mb-4">Get in Touch</h5>
+                        <div class="d-flex gap-3 mb-3">
+                            <span class="bg-success-dark rounded p-2">📍</span>
+                            <div>
+                                <p class="fw-semibold mb-0 small">Address</p>
+                                <p class="text-white-50 small mb-0">123 Farm Road, Green Valley</p>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-3 mb-3">
+                            <span class="bg-success-dark rounded p-2">📞</span>
+                            <div>
+                                <p class="fw-semibold mb-0 small">Phone</p>
+                                <p class="text-white-50 small mb-0">+1 (555) 123-4567</p>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-3">
+                            <span class="bg-success-dark rounded p-2">📧</span>
+                            <div>
+                                <p class="fw-semibold mb-0 small">Email</p>
+                                <p class="text-white-50 small mb-0">info@agrihub.example.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="col-lg-8">
+                    <div id="successMessage" class="alert alert-success d-none">
+                        <strong>✅ Message Sent!</strong> Our experts will respond within 1–2 business days.
+                    </div>
+
+                    <form id="contactForm" class="bg-light border rounded p-4">
+                        <h5 class="fw-bold mb-3">Send Us a Message</h5>
+                        <div class="row g-3">
+                            <div class="col-sm-6">
+                                <label for="name" class="form-label small">Full Name <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="name" required>
+                            </div>
+                            <div class="col-sm-6">
+                                <label for="email" class="form-label small">Email <span class="text-danger">*</span></label>
+                                <input type="email" class="form-control" id="email" required>
+                            </div>
+                            <div class="col-12">
+                                <label for="subject" class="form-label small">Subject <span class="text-danger">*</span></label>
+                                <select class="form-select" id="subject" required>
+                                    <option value="">Select a topic...</option>
+                                    <option value="general">General Inquiry</option>
+                                    <option value="crop">Crop Advice</option>
+                                    <option value="pest">Pest Control</option>
+                                    <option value="soil">Soil Testing</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label for="message" class="form-label small">Message <span class="text-danger">*</span></label>
+                                <textarea class="form-control" id="message" rows="4" required></textarea>
+                            </div>
+                            <div class="col-12">
+                                <label for="attachment" class="form-label small">Attachment <span class="text-muted">(optional)</span></label>
+                                <div class="border border-2 border-dashed rounded p-3 text-center" id="dropZone">
+                                    <input type="file" class="d-none" id="attachment" accept="image/*,.pdf">
+                                    <label for="attachment" class="mb-0 cursor-pointer">
+                                        📎 <span id="fileLabel"><span class="text-success">Click to upload</span> images or documents</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-success btn-lg">📨 Send Message</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-sm-6 col-lg-3">
+                    <h5 class="fw-bold mb-3">🌾 AgriHub</h5>
+                    <p class="text-white-50 small">Your comprehensive resource for farming guides, crop details, and expert advice.</p>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <h6 class="fw-bold mb-3">Quick Links</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="#home" class="text-white-50 text-decoration-none">→ Home</a></li>
+                        <li class="mb-2"><a href="#guides" class="text-white-50 text-decoration-none">→ Farming Guides</a></li>
+                        <li class="mb-2"><a href="#crops" class="text-white-50 text-decoration-none">→ Crop Details</a></li>
+                        <li><a href="#contact" class="text-white-50 text-decoration-none">→ Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <h6 class="fw-bold mb-3">Resources</h6>
+                    <ul class="list-unstyled small text-white-50">
+                        <li class="mb-2">📄 Soil Testing Guide</li>
+                        <li class="mb-2">📄 Crop Calendar</li>
+                        <li>📄 Weather Tools</li>
+                    </ul>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <h6 class="fw-bold mb-3">Contact</h6>
+                    <ul class="list-unstyled small text-white-50">
+                        <li class="mb-2">📍 123 Farm Road</li>
+                        <li class="mb-2">📞 +1 (555) 123-4567</li>
+                        <li>📧 info@agrihub.example.com</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4 border-secondary">
+            <p class="text-center text-white-50 small mb-0">© 2024 Agricultural Information Hub. All rights reserved. 🌱</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="btn btn-success rounded-circle position-fixed bottom-0 end-0 m-4 d-none" style="width: 50px; height: 50px;">↑</button>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="/script.js"></script>
+</body>
+</html>
